@@ -1,51 +1,29 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CornerBracket from './CornerBracket';
 import './ContactPage.css';
 
-// Edit these lists to change the form options.
-const PROJECT_TYPES = ['WEB APP', 'MOBILE APP', 'POS SYSTEM', 'CUSTOM SOFTWARE', 'DESIGN'];
-const BUDGETS = ['<$25K', '$25-60K', '$60-120K', '$120K+'];
-const TIMELINES = ['As soon as possible', 'Within 1 month', '1 to 3 months', 'Flexible / Just exploring'];
-
 const STEPS = [
   {
     title: 'We reply within one business day',
-    desc: 'A senior engineer reads your brief and asks the questions that matter.',
+    desc: 'A senior engineer reads your message and responds with clear next steps.',
   },
   {
     title: 'A free 30-minute scoping call',
-    desc: 'We talk through the product, the risks and what to build first.',
+    desc: 'We discuss what you need, demo our POS/CRM systems, or scope your custom build.',
   },
   {
-    title: 'A fixed quote for the first release',
-    desc: 'Scope, timeline and price in writing, usually within three days.',
+    title: 'Clear pricing & fast delivery',
+    desc: 'Transparent quote in writing — or instant setup for ready-to-deploy POS software.',
   },
 ];
 
-function Pill({ label, selected, onClick }) {
-  return (
-    <button
-      type="button"
-      className={`vxc-pill${selected ? ' is-selected' : ''}`}
-      onClick={onClick}
-      aria-pressed={selected}
-    >
-      <span className="vxc-box" aria-hidden="true" />
-      <span>{label}</span>
-    </button>
-  );
-}
-
 export default function ContactPage() {
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [company, setCompany] = useState('');
-  const [selectedTypes, setSelectedTypes] = useState(['WEB APP']);
-  const [budget, setBudget] = useState('$25-60K');
-  const [timeline, setTimeline] = useState(TIMELINES[0]);
   const [projectDesc, setProjectDesc] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -57,28 +35,6 @@ export default function ContactPage() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
-    // Dynamic SEO Metadata
-    document.title = 'Contact & Project Scoping | VERTEXIA';
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Start your project with Vertexia. We reply within one business day with a free 30-minute scoping call and a fixed quote.'
-    );
-
-    // Dynamic Canonical Link
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://vertexiasystem.tech/contact';
   }, []);
 
   // Live Karachi clock (24h, never shows "24:05")
@@ -98,32 +54,24 @@ export default function ContactPage() {
     return () => clearInterval(id);
   }, []);
 
-  const toggleType = (type) =>
-    setSelectedTypes((prev) =>
-      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
-    );
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name || !email || isSubmitting) return;
+    if (!name || !phone || !email || !projectDesc || isSubmitting) return;
     setIsSubmitting(true);
 
     try {
-      await fetch('https://formsubmit.co/ajax/system@vertexiasystem.tech', {
+      await fetch('https://formsubmit.co/ajax/support@vertexiaagency.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: name,
-          email: email,
-          company: company || 'N/A',
-          building: selectedTypes.join(', '),
-          budget: budget,
-          timeline: timeline,
-          projectDescription: projectDesc || 'N/A',
-          _subject: `New Project Brief from ${name} (${company || 'Individual'})`,
+          name,
+          phone,
+          email,
+          need: projectDesc,
+          _subject: `New Inquiry from ${name} — Vertexia Agency`,
           _template: 'table',
         }),
       });
@@ -137,7 +85,10 @@ export default function ContactPage() {
 
   return (
     <div className="vxc-root">
-      <div className="page-container vxc-navbar-container" style={{ paddingTop: '20px', position: 'relative', zIndex: 1000 }}>
+      <div
+        className="page-container vxc-navbar-container"
+        style={{ paddingTop: '20px', position: 'relative', zIndex: 1000 }}
+      >
         <Navbar />
       </div>
 
@@ -156,20 +107,20 @@ export default function ContactPage() {
           </h1>
 
           <p className="vxc-subtitle">
-            Tell us what you are building. A senior engineer reads every message and replies
+            Share your name, contact details, and what you need. We read every inquiry and reply
             within one business day.
           </p>
         </header>
 
         <div className="vxc-layout">
-          {/* Left: form */}
+          {/* Left: simple, focused contact form */}
           <div>
             {submitted ? (
               <div className="vxc-success" role="status">
                 <CheckCircle2 size={20} />
                 <span>
-                  Thank you, {name}! A senior engineer has received your brief and will reply
-                  within 1 business day.
+                  Thank you, {name}! We received your message and will contact you within 1 business
+                  day.
                 </span>
               </div>
             ) : (
@@ -182,96 +133,52 @@ export default function ContactPage() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Jane Doe"
+                      placeholder="Your full name"
                       className="vxc-input"
                     />
                   </label>
 
                   <label className="vxc-field">
-                    <span className="vxc-label">WORK EMAIL *</span>
+                    <span className="vxc-label">CONTACT / WHATSAPP *</span>
                     <input
-                      type="email"
+                      type="tel"
                       required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="jane@company.com"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+92 300 0000000"
                       className="vxc-input"
                     />
                   </label>
                 </div>
 
                 <label className="vxc-field">
-                  <span className="vxc-label">COMPANY</span>
+                  <span className="vxc-label">EMAIL ADDRESS *</span>
                   <input
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Acme Inc."
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
                     className="vxc-input"
                   />
                 </label>
 
-                <div className="vxc-group">
-                  <span className="vxc-group-title">WHAT ARE YOU BUILDING?</span>
-                  <div className="vxc-pills" role="group" aria-label="Project types">
-                    {PROJECT_TYPES.map((item) => (
-                      <Pill
-                        key={item}
-                        label={item}
-                        selected={selectedTypes.includes(item)}
-                        onClick={() => toggleType(item)}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="vxc-group">
-                  <span className="vxc-group-title">BUDGET</span>
-                  <div className="vxc-pills" role="group" aria-label="Budget">
-                    {BUDGETS.map((item) => (
-                      <Pill
-                        key={item}
-                        label={item}
-                        selected={budget === item}
-                        onClick={() => setBudget(item)}
-                      />
-                    ))}
-                  </div>
-                </div>
-
                 <label className="vxc-field">
-                  <span className="vxc-label">TIMELINE</span>
-                  <span className="vxc-select-wrap">
-                    <select
-                      value={timeline}
-                      onChange={(e) => setTimeline(e.target.value)}
-                      className="vxc-select"
-                    >
-                      {TIMELINES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown size={16} className="vxc-select-arrow" aria-hidden="true" />
-                  </span>
-                </label>
-
-                <label className="vxc-field">
-                  <span className="vxc-label">TELL US ABOUT THE PROJECT</span>
+                  <span className="vxc-label">YOUR REQUIREMENTS / NEED *</span>
                   <textarea
-                    rows={4}
+                    rows={5}
+                    required
                     value={projectDesc}
                     onChange={(e) => setProjectDesc(e.target.value)}
-                    placeholder="What it does, who it is for, and what already exists."
+                    placeholder="Tell us what you need (e.g. Pharmacy POS, Garage CRM, Web App, Mobile App, or Custom Software)..."
                     className="vxc-textarea"
                   />
                 </label>
 
                 <div className="vxc-submit-wrap">
-                 <CornerBracket offset={3} cornerColor="#A78BFA">
+                  <CornerBracket offset={3} cornerColor="#38bdf8">
                     <button type="submit" disabled={isSubmitting} className="vxc-submit">
-                      <span>{isSubmitting ? 'SENDING...' : 'SEND THE BRIEF'}</span>
+                      <span>{isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}</span>
                       <span className="vxc-submit-icon">
                         <ArrowUpRight size={14} strokeWidth={2.8} />
                       </span>
@@ -285,15 +192,15 @@ export default function ContactPage() {
           {/* Right: direct contact + next steps */}
           <aside className="vxc-info">
             <h2 className="vxc-kicker">WRITE DIRECTLY</h2>
-            <a href="mailto:system@vertexiasystem.tech" className="vxc-mail">
-              system@vertexiasystem.tech
+            <a href="mailto:support@vertexiaagency.com" className="vxc-mail">
+              support@vertexiaagency.com
             </a>
 
             <div className="vxc-divider" aria-hidden="true" />
 
             <div className="vxc-meta">
               <div className="vxc-meta-item">
-                <span className="vxc-label">CALL</span>
+                <span className="vxc-label">CALL / WHATSAPP</span>
                 <a
                   href="https://wa.me/923172981931"
                   target="_blank"

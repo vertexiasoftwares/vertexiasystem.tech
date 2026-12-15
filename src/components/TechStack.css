@@ -59,8 +59,12 @@
 }
 
 .stack-accent {
-  color: var(--primary-accent);
-  text-shadow: 0 0 30px rgba(182, 146, 255, 0.45);
+  background: var(--logo-gradient-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent-light-surface);
+  filter: drop-shadow(0 0 22px rgba(37, 99, 235, 0.2));
 }
 
 .stack-head-side {

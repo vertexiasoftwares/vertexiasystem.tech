@@ -8,7 +8,7 @@
   --vxc-bg: #070708;
   --vxc-field: #111214;
   --vxc-line: #26282d;
---vxc-accent: #a78bfa;
+  --vxc-accent: #38bdf8;
   --vxc-text: #ece7dd;
   --vxc-muted: #9ca0a8;
   --vxc-label: #c9c5bc;
@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 680px;
-  background: radial-gradient(ellipse 60% 75% at 14% 0%, rgba(167, 139, 250, 0.16), transparent 70%);
+  background: radial-gradient(ellipse 60% 75% at 14% 0%, rgba(0, 194, 255, 0.16), rgba(59, 130, 246, 0.08) 42%, rgba(168, 85, 247, 0.04) 65%, transparent 75%);
   pointer-events: none;
   z-index: 0;
 }
@@ -75,7 +75,7 @@
 .vxc-eyebrow-dot {
   width: 6px;
   height: 6px;
-  background: var(--vxc-accent);
+  background: var(--logo-gradient, var(--vxc-accent));
 }
 
 .vxc-eyebrow-bracket {
@@ -97,7 +97,12 @@
 }
 
 .vxc-title-accent {
+  background: var(--logo-gradient, linear-gradient(110deg, #00f0ff 0%, #3b82f6 52%, #b44cff 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--vxc-accent);
+  filter: drop-shadow(0 0 28px rgba(59, 130, 246, 0.35));
 }
 
 .vxc-subtitle {
@@ -291,7 +296,7 @@
   gap: 18px;
   height: 54px;
   padding: 0 7px 0 24px;
-  background: var(--vxc-accent);
+  background: linear-gradient(115deg, #22d3ee 0%, #60a5fa 52%, #a78bfa 100%);
   color: #070708;
   border: 0;
   border-radius: 0;
@@ -301,11 +306,12 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s ease;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .vxc-submit:hover {
   background: #fff;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
 }
 
 .vxc-submit-icon {

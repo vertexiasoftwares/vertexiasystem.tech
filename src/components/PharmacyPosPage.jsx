@@ -4,6 +4,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import CubeScene from './CubeScene';
 import { triggerDownload } from '../constants/downloadUrls';
+import { handleVideoKeyDown, attachVideoPreviewFrame } from '../utils/videoControls';
 import './PharmacyPosPage.css';
 
 const CHAPTERS = [
@@ -76,7 +77,6 @@ function PixelMedicalCross() {
 
 export default function PharmacyPosPage() {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(118);
@@ -97,7 +97,7 @@ export default function PharmacyPosPage() {
   const handleDownloadMedKit = (e) => {
     if (e && e.preventDefault) e.preventDefault();
     triggerDownload('pharmacyPos');
-    setDownloadToast('Downloading MedKit.POS.Setup.exe (v1.2.1)...');
+    setDownloadToast('Downloading MedKit.POS.Setup.exe (v1.2.2)...');
     setTimeout(() => setDownloadToast(null), 4500);
   };
 
@@ -114,66 +114,15 @@ export default function PharmacyPosPage() {
   };
 
   useEffect(() => {
-    // Scroll to top
+    // Scroll to top once on mount
     if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Dynamic SEO Metadata
-    document.title = 'Pharmacy POS — MedKit POS | VERTEXIA';
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'MedKit POS by Vertexia: offline-first pharmacy billing with batch and expiry tracking. $199 one-time or $20 per month.'
-      );
-    }
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://vertexiasystem.tech/products/pharmacy-pos';
-
-    // Initialize Video Frame (seek to 14s for clean real-software UI view before playback)
-    const v = videoRef.current;
-    if (v) {
-      const capturePoster = () => {
-        if (!hasStarted && v && !v.poster) {
-          try {
-            const canvas = document.createElement('canvas');
-            canvas.width = v.videoWidth || 1280;
-            canvas.height = v.videoHeight || 720;
-            const ctx = canvas.getContext('2d');
-            if (ctx && canvas.width > 0 && canvas.height > 0) {
-              ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
-              const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-              if (dataUrl && dataUrl.length > 500) {
-                v.poster = dataUrl;
-              }
-            }
-          } catch (err) {
-            // Ignore if security restriction applies
-          }
-        }
-      };
-
-      const initFrame = () => {
-        if (!hasStarted && v.currentTime === 0) {
-          v.currentTime = 14.0; // Clean software interface frame from actual video
-        }
-      };
-
-      v.addEventListener('seeked', capturePoster, { once: true });
-      if (v.readyState >= 2) {
-        initFrame();
-      } else {
-        v.addEventListener('loadeddata', initFrame, { once: true });
-      }
-    }
+    // Initialize clean video preview frame before playback
+    attachVideoPreviewFrame(videoRef.current, 14.0);
 
     // Scroll Reveal Intersection Observer
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,7 +143,7 @@ export default function PharmacyPosPage() {
 
       return () => observer.disconnect();
     }
-  }, [hasStarted]);
+  }, []);
 
   // Sync Video Time & Chapters
   const handleTimeUpdate = () => {
@@ -221,18 +170,26 @@ export default function PharmacyPosPage() {
     if (!videoRef.current) return;
     setHasStarted(true);
     videoRef.current.currentTime = seekTime;
-    videoRef.current.play();
-    setIsPlaying(true);
+    videoRef.current.play().catch(() => {});
     setActiveChapterIndex(idx);
+    requestAnimationFrame(() => {
+      videoRef.current?.focus({ preventScroll: true });
+    });
   };
 
-  const handleStartPlayback = () => {
+  const handleStartPlayback = (e) => {
+    if (e) {
+      e.preventDefault?.();
+      e.stopPropagation?.();
+    }
     if (!videoRef.current) return;
     setHasStarted(true);
     videoRef.current.currentTime = 0;
-    videoRef.current.play();
-    setIsPlaying(true);
+    videoRef.current.play().catch(() => {});
     setActiveChapterIndex(0);
+    requestAnimationFrame(() => {
+      videoRef.current?.focus({ preventScroll: true });
+    });
   };
 
   // Typing effect for FAQ terminal
@@ -279,7 +236,7 @@ export default function PharmacyPosPage() {
     e.preventDefault();
     if (!email) return;
     try {
-      await fetch('https://formsubmit.co/ajax/system@vertexiasystem.tech', {
+      await fetch('https://formsubmit.co/ajax/support@vertexiaagency.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -390,27 +347,33 @@ export default function PharmacyPosPage() {
           <div className="phm-demo-grid">
             {/* Left: Real Video Player with Real Software UI Frame */}
             <div className="phm-player-box phm-card-br phm-reveal">
-              <div className="phm-video-inner-container">
+              <div
+                className="phm-video-inner-container"
+                onKeyDown={(e) => handleVideoKeyDown(e, videoRef.current)}
+              >
                 <video
                   ref={videoRef}
+                  tabIndex={0}
                   src="/products/PHARMACY POS DEMO VIDEO.mp4#t=14.0"
                   controls
                   playsInline
                   preload="auto"
                   className="phm-video-tag"
+                  onClick={(e) => e.currentTarget.focus({ preventScroll: true })}
                   onTimeUpdate={handleTimeUpdate}
                   onLoadedMetadata={handleLoadedMetadata}
-                  onPlay={() => {
-                    setIsPlaying(true);
-                    setHasStarted(true);
-                  }}
-                  onPause={() => setIsPlaying(false)}
+                  onPlay={() => setHasStarted(true)}
                 />
 
                 {/* Floating Interactive Play Overlay (fades out on play) */}
                 {!hasStarted && (
                   <div className="phm-play-overlay" onClick={handleStartPlayback}>
-                    <button className="phm-play-circle" aria-label="Play video demo">
+                    <button
+                      type="button"
+                      className="phm-play-circle"
+                      aria-label="Play video demo"
+                      onClick={handleStartPlayback}
+                    >
                       <Play size={26} fill="currentColor" />
                     </button>
                     <span className="phm-play-hint">WATCH REAL SOFTWARE DEMO</span>

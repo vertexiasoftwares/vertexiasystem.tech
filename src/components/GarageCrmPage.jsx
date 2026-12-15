@@ -5,6 +5,7 @@ import Footer from './Footer';
 import PixelCar from './PixelCar';
 import CubeScene from './CubeScene';
 import { triggerDownload } from '../constants/downloadUrls';
+import { handleVideoKeyDown, attachVideoPreviewFrame } from '../utils/videoControls';
 import {
   GARAGE_CRM_PRICING,
   GARAGE_DEMO_CHAPTERS,
@@ -16,7 +17,11 @@ import {
 import './GarageCrmPage.css';
 
 export default function GarageCrmPage() {
-  // Demo video active chapter
+  // Demo video player & active chapter
+  const videoRef = useRef(null);
+  const [hasStarted, setHasStarted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(120);
   const [activeChapter, setActiveChapter] = useState(0);
 
   // FAQ Terminal Typing Effect
@@ -34,7 +39,7 @@ export default function GarageCrmPage() {
   const handleDownloadGarage = (e) => {
     if (e && e.preventDefault) e.preventDefault();
     triggerDownload('garageCrm');
-    setDownloadToast('Downloading Garage-CRM-Setup.exe (v1.0.7)...');
+    setDownloadToast('Downloading Vertexia-Garage-CRM-Suite-2.0.2-Setup.exe (v2.0.2)...');
     setTimeout(() => setDownloadToast(null), 4500);
   };
 
@@ -46,61 +51,8 @@ export default function GarageCrmPage() {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Dynamic SEO Metadata
-    document.title = 'Garage CRM & POS — Garage CRM Suite | VERTEXIA';
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Garage CRM Suite by Vertexia: offline-first workshop management with job cards, vehicle history, parts stock and automated billing. $199 one-time or $20 per month.'
-    );
-
-    // Canonical link update
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://vertexiasystem.tech/products/garage-crm';
-
-    // Dynamic JSON-LD Structured Data
-    let scriptTag = document.getElementById('garage-crm-jsonld');
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = 'garage-crm-jsonld';
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-    scriptTag.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'Garage CRM Suite',
-      operatingSystem: 'Windows',
-      applicationCategory: 'BusinessApplication',
-      offers: [
-        {
-          '@type': 'Offer',
-          name: 'One-Time License',
-          price: String(GARAGE_CRM_PRICING.oneTime),
-          priceCurrency: GARAGE_CRM_PRICING.currency,
-          description: '$199 one-time license for complete Garage CRM Suite with lifetime ownership.',
-        },
-        {
-          '@type': 'Offer',
-          name: 'Monthly Plan',
-          price: String(GARAGE_CRM_PRICING.monthly),
-          priceCurrency: GARAGE_CRM_PRICING.currency,
-          description: '$20 per month for cloud access, multi-branch sync and updates.',
-        },
-      ],
-      description:
-        'Streamlined job cards, vehicle history, customer management, inventory and invoices for automotive workshops.',
-    });
+    // Initialize clean video frame preview before playback
+    attachVideoPreviewFrame(videoRef.current, 14.0);
 
     // IntersectionObserver for scroll-reveal on below-the-fold elements
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -147,6 +99,59 @@ export default function GarageCrmPage() {
     return () => clearInterval(typingTimerRef.current);
   }, [activeFaq]);
 
+  // Video timeupdate, chapter seek & playback handlers
+  const handleTimeUpdate = () => {
+    if (!videoRef.current) return;
+    const curr = videoRef.current.currentTime;
+    setCurrentTime(curr);
+
+    let idx = 0;
+    for (let i = 0; i < GARAGE_DEMO_CHAPTERS.length; i++) {
+      if (curr >= GARAGE_DEMO_CHAPTERS[i].time) {
+        idx = i;
+      }
+    }
+    setActiveChapter(idx);
+  };
+
+  const handleLoadedMetadata = () => {
+    if (videoRef.current && videoRef.current.duration) {
+      setDuration(videoRef.current.duration);
+    }
+  };
+
+  const handleSeekChapter = (seekTime, idx) => {
+    if (!videoRef.current) return;
+    setHasStarted(true);
+    videoRef.current.currentTime = seekTime;
+    videoRef.current.play().catch(() => {});
+    setActiveChapter(idx);
+    requestAnimationFrame(() => {
+      videoRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const handleStartPlayback = (e) => {
+    if (e) {
+      e.preventDefault?.();
+      e.stopPropagation?.();
+    }
+    if (!videoRef.current) return;
+    setHasStarted(true);
+    videoRef.current.currentTime = 0;
+    videoRef.current.play().catch(() => {});
+    setActiveChapter(0);
+    requestAnimationFrame(() => {
+      videoRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const formatSecs = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
   // Navigate to contact page
   const handleContactClick = (e) => {
     e.preventDefault();
@@ -183,7 +188,7 @@ export default function GarageCrmPage() {
     e.preventDefault();
     if (!email) return;
     try {
-      await fetch('https://formsubmit.co/ajax/system@vertexiasystem.tech', {
+      await fetch('https://formsubmit.co/ajax/support@vertexiaagency.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -283,29 +288,48 @@ export default function GarageCrmPage() {
           </div>
 
           <div className="crm-demo-grid">
-            {/* Left: Video Player container with real software UI mockup & play overlay */}
+            {/* Left: Real Video Player with Clean Software UI Frame */}
             <div className="crm-player-box crm-card-br crm-reveal">
-              <div className="crm-video-inner-container">
-                <img
-                  src="/products/garage-crm.png"
-                  alt="Garage CRM Suite Interface Preview"
-                  className="crm-video-poster"
+              <div
+                className="crm-video-inner-container"
+                onKeyDown={(e) => handleVideoKeyDown(e, videoRef.current)}
+              >
+                <video
+                  ref={videoRef}
+                  tabIndex={0}
+                  src="/products/Garage CRM Demo Video New.mp4#t=14.0"
+                  controls
+                  playsInline
+                  preload="auto"
+                  className="crm-video-tag"
+                  onClick={(e) => e.currentTarget.focus({ preventScroll: true })}
+                  onTimeUpdate={handleTimeUpdate}
+                  onLoadedMetadata={handleLoadedMetadata}
+                  onPlay={() => setHasStarted(true)}
                 />
-                <div className="crm-play-overlay">
-                  <button className="crm-play-circle" aria-label="Preview video demo">
-                    <Play size={28} fill="currentColor" />
-                  </button>
-                  <span className="crm-play-hint">PREVIEW WORKSHOP DEMO</span>
-                </div>
+
+                {!hasStarted && (
+                  <div className="crm-play-overlay" onClick={handleStartPlayback}>
+                    <button
+                      type="button"
+                      className="crm-play-circle"
+                      aria-label="Play workshop video demo"
+                      onClick={handleStartPlayback}
+                    >
+                      <Play size={28} fill="currentColor" />
+                    </button>
+                    <span className="crm-play-hint">WATCH REAL WORKSHOP DEMO</span>
+                  </div>
+                )}
               </div>
 
               {/* Progress Ticker Overlay Bar */}
               <div className="crm-video-ticker">
-                <span className="crm-ticker-time">0:00</span>
+                <span className="crm-ticker-time">{formatSecs(currentTime)}</span>
                 <div className="crm-ticker-bar">
-                  <i style={{ width: '0%' }} />
+                  <i style={{ width: `${(currentTime / (duration || 120)) * 100}%` }} />
                 </div>
-                <span className="crm-ticker-time">2:00</span>
+                <span className="crm-ticker-time">{formatSecs(duration || 120)}</span>
               </div>
             </div>
 
@@ -316,7 +340,7 @@ export default function GarageCrmPage() {
                   key={idx}
                   type="button"
                   className={`crm-chapter-btn ${activeChapter === idx ? 'active' : ''}`}
-                  onClick={() => setActiveChapter(idx)}
+                  onClick={() => handleSeekChapter(ch.time, idx)}
                 >
                   <span className="ch-num">{ch.label}</span>
                   <span className="ch-info">

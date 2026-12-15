@@ -13,28 +13,7 @@ export default function NotFoundPage() {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    document.title = '404 — Page Not Found | VERTEXIA';
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        '404 Error: The page you are looking for does not exist on VERTEXIA System.'
-      );
-    }
-
-    let metaRobots = document.querySelector('meta[name="robots"]');
-    if (!metaRobots) {
-      metaRobots = document.createElement('meta');
-      metaRobots.name = 'robots';
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.setAttribute('content', 'noindex, nofollow');
-
-    return () => {
-      if (metaRobots) {
-        metaRobots.setAttribute('content', 'index, follow');
-      }
-    };
+    // SEO metadata (title, robots noindex, canonical removal) is handled centrally in App.jsx.
   }, []);
 
   const handleNavigate = (e, path) => {

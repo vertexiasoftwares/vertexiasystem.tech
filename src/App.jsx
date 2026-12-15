@@ -6,7 +6,6 @@ import SubHeader from './components/SubHeader';
 import Hero from './components/Hero';
 import Clients from './components/Clients';
 import Services from './components/Services';
-import Work from './components/Work';
 import Process from './components/Process';
 import Impact from './components/Impact';
 import TechStack from './components/TechStack';
@@ -22,8 +21,10 @@ import PricingPage from './components/PricingPage';
 import PharmacyPosPage from './components/PharmacyPosPage';
 import GarageCrmPage from './components/GarageCrmPage';
 import NotFoundPage from './components/NotFoundPage';
+import LegalPage from './components/LegalPage';
 import DownloadRedirectPage from './components/DownloadRedirectPage';
 import { DOWNLOAD_CONFIG } from './constants/downloadUrls';
+import { applyRouteSeo } from './seo/siteSeo';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
 import './App.css';
 
@@ -40,6 +41,8 @@ export default function App() {
       if (p.startsWith('/products/garage-crm') || p.startsWith('/garage-crm') || h === '#garage-crm-page') return '/products/garage-crm';
       if (p.startsWith('/download/pharmacy-pos') || p.startsWith('/download/medkit-pos')) return '/download/pharmacy-pos';
       if (p.startsWith('/download/garage-crm') || p.startsWith('/download/garage-crm-setup')) return '/download/garage-crm';
+      if (p.startsWith('/privacy-policy') || p === '/privacy') return '/privacy-policy';
+      if (p.startsWith('/terms-and-conditions') || p === '/terms' || p.startsWith('/terms-of-service')) return '/terms-and-conditions';
       if (p === '/' || p === '' || p.startsWith('/#')) return '/';
       return '/404';
     }
@@ -111,6 +114,14 @@ export default function App() {
         setCurrentPath('/download/garage-crm');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (p.startsWith('/privacy-policy') || p === '/privacy') {
+        setCurrentPath('/privacy-policy');
+        if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (p.startsWith('/terms-and-conditions') || p === '/terms' || p.startsWith('/terms-of-service')) {
+        setCurrentPath('/terms-and-conditions');
+        if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (p === '/' || p === '' || p.startsWith('/#')) {
         setCurrentPath('/');
       } else {
@@ -128,21 +139,9 @@ export default function App() {
     };
   }, []);
 
+  // Central SEO manager: title, description, canonical, Open Graph, Twitter and JSON-LD per route.
   useEffect(() => {
-    if (currentPath === '/') {
-      document.title = 'VERTEXIA — Autonomous Software & POS Systems';
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute(
-          'content',
-          'Vertexia builds modern, offline-first Point of Sale (POS) and CRM software for pharmacies, garages, restaurants, and retail businesses.'
-        );
-      }
-      let canonical = document.querySelector('link[rel="canonical"]');
-      if (canonical) {
-        canonical.href = 'https://vertexiasystem.tech/';
-      }
-    }
+    applyRouteSeo(currentPath);
   }, [currentPath]);
 
   // Dedicated Contact Page View
@@ -173,6 +172,15 @@ export default function App() {
   // Dedicated Garage CRM Product Page View
   if (currentPath === '/products/garage-crm' || currentPath === '/garage-crm') {
     return <GarageCrmPage />;
+  }
+
+  // Dedicated Legal Pages
+  if (currentPath === '/privacy-policy') {
+    return <LegalPage docKey="privacy" />;
+  }
+
+  if (currentPath === '/terms-and-conditions') {
+    return <LegalPage docKey="terms" />;
   }
 
   // Dedicated 404 Not Found Page View
@@ -244,9 +252,6 @@ export default function App() {
       {/* Screen 3: Services (Everything a Product Needs with 3D Slabs) */}
       <Services />
 
-      {/* Screen 4: Selected Work (Products We Shipped - 4 Real Products Grid) */}
-      <Work />
-
       {/* Screen 5: Process (Our Development Process - 4 Phases) */}
       <Process />
 
@@ -268,7 +273,7 @@ export default function App() {
       {/* Screen 12: Contact CTA (Let's Build Your Product - Form & 3D Isometric Modules) */}
       <ContactCTA />
 
-      {/* Screen 13: Footer (Austin Address, Nav Columns, Massive VERTEXIA Watermark) */}
+      {/* Screen 13: Footer (Karachi address, nav columns, massive VERTEXIA AGENCY watermark) */}
       <Footer />
     </div>
   );

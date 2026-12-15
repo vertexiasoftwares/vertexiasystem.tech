@@ -30,48 +30,48 @@ export default function Hero() {
         <span className="dot-core"></span>
       </div>
 
-      {/* Main Massive Editorial Headlines */}
-      <div className="hero-typography-container">
+      {/* Main Massive Editorial Headline */}
+      <h1 className="hero-typography-container" aria-label="Software that ships.">
         {/* Line 1: SOFTWARE (left-aligned) */}
-        <div className="title-row software-row">
-          <h1 className="hero-text software-text">SOFTWARE</h1>
-        </div>
+        <span className="title-row software-row">
+          <span className="hero-text software-text">SOFTWARE</span>
+        </span>{' '}
 
         {/* Line 2: THAT (white) + SHIPS. (purple #b692ff) (right-aligned) */}
-        <div className="title-row that-ships-row">
-          <div className="that-ships-wrapper">
+        <span className="title-row that-ships-row">
+          <span className="that-ships-wrapper">
             {/* Tag badge floating directly above SHIPS */}
-            <div className="shipped-badge-box">
-              <CornerBracket offset={3} cornerColor="rgba(255, 255, 255, 0.4)">
-                <div className="shipped-tag">
+            <span className="shipped-badge-box">
+              <CornerBracket as="span" offset={3} cornerColor="rgba(255, 255, 255, 0.4)">
+                <span className="shipped-tag">
                   <span className="shipped-dot"></span>
                   <span className="shipped-label">SHIPPED TO PRODUCTION</span>
-                </div>
+                </span>
               </CornerBracket>
-            </div>
+            </span>{' '}
 
             {/* The single headline line: THAT SHIPS. */}
-            <div className="that-ships-line">
-              <span className="hero-text that-text">THAT</span>
+            <span className="that-ships-line">
+              <span className="hero-text that-text">THAT</span>{' '}
               <span className="hero-text ships-text">
                 SHIPS<span className="period">.</span>
               </span>
-            </div>
-          </div>
-        </div>
-      </div>
+            </span>
+          </span>
+        </span>
+      </h1>
 
       {/* Hero Bottom Section: Left (Bio & Actions) | Right (Clean Stats) */}
       <div className="hero-bottom-section">
         {/* Left Column: Bio & Buttons */}
         <div className="hero-left-column">
           <p className="hero-bio">
-            Vertexia is a software development studio. We design, build and ship software, mobile apps and AI features for startups and growing companies, one working release every two weeks.
+            Vertexia Agency is a software development studio. We design, build and ship software, mobile apps and AI features for startups and growing companies, one working release every two weeks.
           </p>
 
           <div className="hero-buttons-row">
-            {/* Button 1: Solid Purple #b692ff */}
-            <CornerBracket offset={4} cornerColor="rgba(182, 146, 255, 0.85)">
+            {/* Button 1: Logo Cyan-Blue-Violet Gradient */}
+            <CornerBracket offset={4} cornerColor="rgba(56, 189, 248, 0.85)">
               <a href="#contact" className="action-button btn-primary-accent">
                 <span className="btn-title">START A PROJECT</span>
                 <span className="btn-icon-box box-black">
@@ -82,8 +82,8 @@ export default function Hero() {
 
             {/* Button 2: Dark Outlined */}
             <CornerBracket offset={4} cornerColor="rgba(255, 255, 255, 0.35)">
-              <a href="#work" className="action-button btn-secondary-dark">
-                <span className="btn-title">SEE OUR WORK</span>
+              <a href="#services" className="action-button btn-secondary-dark">
+                <span className="btn-title">EXPLORE SERVICES</span>
                 <span className="btn-icon-box box-white">
                   <ArrowUpRight size={14} strokeWidth={2.8} />
                 </span>

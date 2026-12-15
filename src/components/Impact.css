@@ -59,8 +59,12 @@
 }
 
 .impact-accent {
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--primary-accent);
-  text-shadow: 0 0 36px rgba(182, 146, 255, 0.45);
+  filter: drop-shadow(0 0 32px rgba(59, 130, 246, 0.45));
 }
 
 .impact-description {
@@ -107,8 +111,12 @@
 }
 
 .is-accent-stat .impact-stat-val {
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--primary-accent);
-  text-shadow: 0 0 35px rgba(182, 146, 255, 0.35);
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.38));
 }
 
 .impact-stat-lbl {
@@ -186,20 +194,20 @@
 }
 
 .heatmap-square.lvl-1 {
-  background-color: rgba(182, 146, 255, 0.24);
+  background-color: rgba(56, 189, 248, 0.24);
 }
 
 .heatmap-square.lvl-2 {
-  background-color: rgba(182, 146, 255, 0.52);
+  background-color: rgba(37, 99, 235, 0.56);
 }
 
 .heatmap-square.lvl-3 {
-  background-color: rgba(182, 146, 255, 0.8);
+  background-color: rgba(99, 102, 241, 0.82);
 }
 
 .heatmap-square.lvl-4 {
-  background-color: var(--primary-accent);
-  box-shadow: 0 0 8px rgba(182, 146, 255, 0.7);
+  background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 55%, #a855f7 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
 }
 
 .heatmap-square:hover {
@@ -247,10 +255,10 @@
 }
 
 .legend-square.lvl-0 { background-color: rgba(255, 255, 255, 0.08); }
-.legend-square.lvl-1 { background-color: rgba(182, 146, 255, 0.28); }
-.legend-square.lvl-2 { background-color: rgba(182, 146, 255, 0.52); }
-.legend-square.lvl-3 { background-color: rgba(182, 146, 255, 0.8); }
-.legend-square.lvl-4 { background-color: var(--primary-accent); }
+.legend-square.lvl-1 { background-color: rgba(56, 189, 248, 0.28); }
+.legend-square.lvl-2 { background-color: rgba(37, 99, 235, 0.56); }
+.legend-square.lvl-3 { background-color: rgba(99, 102, 241, 0.82); }
+.legend-square.lvl-4 { background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 55%, #a855f7 100%); }
 
 /* Responsive Media Queries */
 @media (max-width: 1099px) {

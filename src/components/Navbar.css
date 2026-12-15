@@ -13,32 +13,27 @@
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
+  flex-shrink: 0;
 }
 
-.logo-icon {
-  display: grid;
-  grid-template-columns: repeat(2, 9px);
-  grid-template-rows: repeat(2, 9px);
-  gap: 2.5px;
+.brand-logo-img {
+  display: block;
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 12px rgba(0, 194, 255, 0.35));
 }
 
-.logo-square {
-  width: 9px;
-  height: 9px;
-  border-radius: 1px;
-}
-
-.logo-square.orange {
-  background-color: var(--primary-accent);
-  box-shadow: 0 0 10px rgba(182, 146, 255, 0.6);
-}
-
-.logo-square.white {
-  background-color: #ffffff;
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1;
 }
 
 .brand-name {
@@ -46,7 +41,21 @@
   font-size: 19px;
   font-weight: 800;
   letter-spacing: 1.5px;
+  line-height: 1;
   color: #ffffff;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.44em;
+  line-height: 1;
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--primary-accent);
 }
 
 /* Navigation Menu */
@@ -121,7 +130,7 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   padding: 16px;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(182, 146, 255, 0.2);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(59, 130, 246, 0.22);
   animation: fadeInDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 99999 !important;
 }
@@ -162,10 +171,10 @@
 }
 
 .mega-product-card:hover {
-  background: rgba(182, 146, 255, 0.08);
-  border-color: rgba(182, 146, 255, 0.35);
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.38);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(182, 146, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(59, 130, 246, 0.22);
 }
 
 .mega-product-header {
@@ -211,8 +220,8 @@
   font-weight: 600;
   text-transform: uppercase;
   color: var(--primary-accent);
-  background: rgba(182, 146, 255, 0.12);
-  border: 1px solid rgba(182, 146, 255, 0.35);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   padding: 2px 7px;
   border-radius: 2px;
   line-height: 1.2;
@@ -336,8 +345,8 @@
 
 .cta-header-btn:hover {
   background-color: #17171d;
-  border-color: rgba(182, 146, 255, 0.6);
-  box-shadow: 0 0 16px rgba(182, 146, 255, 0.3);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
 }
 
 .cta-btn-text {
@@ -432,5 +441,38 @@
   .cta-header-btn.full-width {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-header {
+    padding: 16px 0 14px 0;
+  }
+  .brand-logo {
+    gap: 8px;
+  }
+  .brand-logo-img {
+    height: 34px;
+  }
+  .brand-name {
+    font-size: 16px;
+    letter-spacing: 1.2px;
+  }
+  .brand-sub {
+    font-size: 8px;
+    letter-spacing: 0.38em;
+  }
+  .navbar-actions {
+    gap: 8px;
+  }
+  .cta-header-btn {
+    padding: 8px 10px;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+  .cta-icon-box {
+    width: 18px;
+    height: 18px;
   }
 }

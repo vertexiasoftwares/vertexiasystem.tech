@@ -133,7 +133,7 @@ export default function Services() {
 
               {/* CTA Button */}
               <div className="service-btn-wrap">
-                <CornerBracket offset={4} cornerColor="rgba(182, 146, 255, 0.8)">
+                <CornerBracket offset={4} cornerColor="rgba(56, 189, 248, 0.8)">
                   <a href="#contact" className="action-button btn-primary-accent">
                     <span className="btn-title">EXPLORE THE SERVICE</span>
                     <span className="btn-icon-box box-black">

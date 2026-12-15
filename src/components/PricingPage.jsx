@@ -24,22 +24,6 @@ export default function PricingPage() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
-    document.title = 'Pricing — Clear Prices, No Surprises | VERTEXIA';
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Transparent software engineering pricing: fixed-price MVP sprints, dedicated teams, and retainers. No lock-in, cancel anytime.'
-      );
-    }
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://vertexiasystem.tech/pricing';
   }, []);
 
   const handleStartProject = () => {
@@ -87,7 +71,7 @@ export default function PricingPage() {
               </div>
 
               <h1 className="prc-hero-title">
-                CLEAR PRICES,<br />
+                CLEAR PRICES,<br />{' '}
                 NO <span className="prc-hero-accent">SURPRISES.</span>
               </h1>
 
@@ -216,7 +200,7 @@ export default function PricingPage() {
             {/* -------------------------------------------------------------
                 CARD 2: CENTER CARD (CUSTOM SOFTWARE & DESIGN - FEATURED DARK)
                 ------------------------------------------------------------- */}
-            <CornerBracket offset={6} cornerColor="#b692ff" className="prc-card-bracket-frame featured-frame">
+            <CornerBracket offset={6} cornerColor="#38bdf8" className="prc-card-bracket-frame featured-frame">
               <div className="prc-card prc-card-featured">
                 <div className="prc-card-top">
                   <div className="prc-card-header-row prc-card-header-between">
@@ -314,7 +298,7 @@ export default function PricingPage() {
                 </ul>
 
                 <div className="prc-card-action">
-                  <CornerBracket offset={3} cornerColor="#b692ff">
+                  <CornerBracket offset={3} cornerColor="#38bdf8">
                     <button className="prc-btn prc-btn-accent" onClick={handleStartProject}>
                       <span className="prc-btn-label">BOOK A TEAM</span>
                       <span className="prc-btn-icon-box box-accent">

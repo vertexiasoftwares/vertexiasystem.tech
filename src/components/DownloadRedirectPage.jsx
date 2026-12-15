@@ -13,7 +13,7 @@ export default function DownloadRedirectPage({
   backLabel,
 }) {
   useEffect(() => {
-    document.title = `Downloading ${title} | VERTEXIA`;
+    // Title, noindex robots and canonical removal are handled centrally in App.jsx.
 
     // Initiate automatic download
     const timer = setTimeout(() => {
@@ -27,7 +27,7 @@ export default function DownloadRedirectPage({
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [downloadUrl, fileName, title]);
+  }, [downloadUrl, fileName]);
 
   const handleBack = (e) => {
     e.preventDefault();
@@ -45,7 +45,7 @@ export default function DownloadRedirectPage({
 
       <main className="dl-main-sec">
         <div className="dl-card">
-          <div className="dl-eb">[ VERTEXIA / OFFICIAL RELEASE ]</div>
+          <div className="dl-eb">[ VERTEXIA AGENCY / OFFICIAL RELEASE ]</div>
           <h1 className="dl-h1">
             DOWNLOADING <em>{title.toUpperCase()}</em>
           </h1>

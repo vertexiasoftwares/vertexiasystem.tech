@@ -81,8 +81,12 @@
 }
 
 .services-accent {
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--primary-accent);
-  text-shadow: 0 0 36px rgba(182, 146, 255, 0.4);
+  filter: drop-shadow(0 0 32px rgba(59, 130, 246, 0.4));
 }
 
 /* Body: 2 columns - top aligned to lift WEB APPS higher */
@@ -317,8 +321,8 @@
 }
 
 .iso-slab.is-active-slab .slab-top {
-  background: var(--primary-accent);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 35px rgba(182, 146, 255, 0.35);
+  background: linear-gradient(135deg, #00d4ff 0%, #2563eb 52%, #9333ea 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 0 38px rgba(59, 130, 246, 0.45);
 }
 
 .slab-grid-mesh {
@@ -366,7 +370,8 @@
 
 .iso-slab.is-active-slab .slab-num,
 .iso-slab.is-active-slab .slab-title {
-  color: #0c0a14;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
 }
 
 /* Front Edge */
@@ -384,7 +389,7 @@
 }
 
 .iso-slab.is-active-slab .slab-front {
-  background: color-mix(in srgb, var(--primary-accent) 64%, #000);
+  background: #1e40af;
 }
 
 /* Right Edge */
@@ -402,7 +407,7 @@
 }
 
 .iso-slab.is-active-slab .slab-right {
-  background: color-mix(in srgb, var(--primary-accent) 46%, #000);
+  background: #311068;
 }
 
 /* Layer Caption Indicator */

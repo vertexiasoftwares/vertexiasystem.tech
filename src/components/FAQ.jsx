@@ -10,7 +10,7 @@ export default function FAQ() {
     {
       id: '01',
       question: 'How much does it cost to use the software?',
-      answer: 'Pharmacy POS and Garage CRM are available at $10/month or $100/year for standard licenses. Custom enterprise solutions are quoted based on specific multi-branch requirements.',
+      answer: 'Pharmacy POS and Garage CRM are available for $199 as a one-time license, or $20 per month for cloud access with sync, backups and updates. Custom enterprise solutions are quoted based on your multi-branch requirements.',
     },
     {
       id: '02',

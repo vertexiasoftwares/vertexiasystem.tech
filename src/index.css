@@ -7,16 +7,22 @@
   --bg-glass: rgba(14, 14, 18, 0.75);
   --border-color: rgba(255, 255, 255, 0.08);
   --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-active: rgba(182, 146, 255, 0.6);
-  
-  --primary-accent: #b692ff;
-  --primary-accent-hover: #c8adff;
-  --accent-glow: rgba(182, 146, 255, 0.35);
+  --border-active: rgba(56, 189, 248, 0.6);
+
+  /* Vertexia Logo Palette: Cyan -> Electric Blue -> Violet */
+  --primary-accent: #38bdf8;
+  --primary-accent-hover: #67e8f9;
+  --primary-blue: #3b82f6;
+  --primary-violet: #9333ea;
+  --accent-light-surface: #2563eb;
+  --logo-gradient: linear-gradient(110deg, #00f0ff 0%, #3b82f6 52%, #b44cff 100%);
+  --logo-gradient-light: linear-gradient(110deg, #0284c7 0%, #2563eb 52%, #7c3aed 100%);
+  --accent-glow: rgba(56, 189, 248, 0.35);
 
   /* Aliases for backwards compatibility */
-  --primary-orange: #b692ff;
-  --primary-orange-hover: #c8adff;
-  --orange-glow: rgba(182, 146, 255, 0.35);
+  --primary-orange: #38bdf8;
+  --primary-orange-hover: #67e8f9;
+  --orange-glow: rgba(56, 189, 248, 0.35);
 
   --text-white: #ffffff;
   --text-light: #f0f0f3;
@@ -59,8 +65,9 @@ body {
   pointer-events: none;
   z-index: 0;
   background: 
-    radial-gradient(circle at 62% 48%, rgba(182, 146, 255, 0.12) 0%, rgba(182, 146, 255, 0.03) 38%, transparent 72%),
-    radial-gradient(circle at 85% 75%, rgba(182, 146, 255, 0.07) 0%, transparent 45%);
+    radial-gradient(circle at 32% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 52%),
+    radial-gradient(circle at 62% 48%, rgba(59, 130, 246, 0.13) 0%, rgba(124, 58, 237, 0.05) 40%, transparent 72%),
+    radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.09) 0%, transparent 45%);
 }
 
 .ambient-noise {

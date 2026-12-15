@@ -29,7 +29,7 @@ export default function SubHeader() {
       {/* Left indicator */}
       <div className="subheader-item subheader-left">
         <span className="mono-badge">[01]</span>
-        <span className="mono-text">SOFTWARE DEVELOPMENT STUDIO</span>
+        <span className="mono-text">SOFTWARE DEVELOPMENT AGENCY</span>
       </div>
 
       {/* Middle status beacon */}

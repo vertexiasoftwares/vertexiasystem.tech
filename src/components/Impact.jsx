@@ -79,7 +79,7 @@ export default function Impact() {
           </div>
 
           <p className="impact-description">
-            Commits to client repositories over the last 12 months. Every purple square is working software going out.
+            Commits to client repositories over the last 12 months. Every glowing square is working software going out.
           </p>
         </div>
 

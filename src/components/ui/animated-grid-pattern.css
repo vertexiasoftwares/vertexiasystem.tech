@@ -2,7 +2,7 @@
   pointer-events: none;
   position: absolute;
   overflow: visible;
-  color: rgba(182, 146, 255, 0.4);
+  color: rgba(56, 189, 248, 0.4);
 }
 
 .grid-path-line {
@@ -10,7 +10,7 @@
 }
 
 .animated-grid-square {
-  fill: var(--primary-accent, #b692ff);
+  fill: var(--primary-accent, #38bdf8);
   stroke-width: 0;
   opacity: 0;
   animation: pulseGridSquare infinite ease-in-out;

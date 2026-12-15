@@ -2,11 +2,11 @@
 .pxcar {
   display: grid;
   grid-template-columns: repeat(62, 1fr);
-  gap: 2px;
+  gap: 2.5px;
   width: 100%;
-  max-width: 640px;
+  max-width: clamp(480px, 46vw, 840px);
   margin-left: auto;
-  filter: drop-shadow(0 25px 50px rgba(183, 148, 255, 0.25));
+  filter: drop-shadow(0 25px 50px rgba(0, 194, 255, 0.25));
   animation: car-float 6s ease-in-out infinite alternate;
   user-select: none;
 }
@@ -14,11 +14,11 @@
 @keyframes car-float {
   0% {
     transform: translateY(0px);
-    filter: drop-shadow(0 25px 45px rgba(183, 148, 255, 0.2));
+    filter: drop-shadow(0 25px 45px rgba(56, 189, 248, 0.2));
   }
   100% {
     transform: translateY(-8px);
-    filter: drop-shadow(0 35px 65px rgba(183, 148, 255, 0.35));
+    filter: drop-shadow(0 35px 65px rgba(59, 130, 246, 0.38));
   }
 }
 
@@ -42,21 +42,21 @@
 }
 
 .pxcar .cell-muted {
-  background-color: #827E96;
+  background-color: #6b7b96;
 }
 
 .pxcar .cell-glass {
-  background-color: #D2BCFF;
+  background-color: #bae6fd;
 }
 
 .pxcar .cell-purple {
-  background-color: #B794FF;
-  box-shadow: 0 0 4px rgba(183, 148, 255, 0.7);
+  background-color: #38bdf8;
+  box-shadow: 0 0 4px rgba(56, 189, 248, 0.75);
 }
 
 .pxcar .cell-underglow {
-  background-color: #5C468C;
-  box-shadow: 0 0 6px rgba(92, 70, 140, 0.8);
+  background-color: #2563eb;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.85);
 }
 
 @media (max-width: 900px) {

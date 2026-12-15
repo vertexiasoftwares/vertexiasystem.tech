@@ -19,7 +19,7 @@
   max-width: 620px;
   width: 100%;
   background: #0d0d10;
-  border: 1px solid rgba(183, 148, 255, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.3);
   padding: 44px 36px;
   text-align: center;
   display: flex;
@@ -27,7 +27,7 @@
   align-items: center;
   gap: 16px;
   position: relative;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(183, 148, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.12);
 }
 
 .dl-card::before {
@@ -35,7 +35,7 @@
   position: absolute;
   inset: -5px;
   pointer-events: none;
-  color: #B794FF;
+  color: #38bdf8;
   opacity: 0.7;
   background:
     linear-gradient(currentColor, currentColor) 0 0/10px 1px,
@@ -53,7 +53,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: #B794FF;
+  color: #38bdf8;
   text-transform: uppercase;
 }
 
@@ -68,7 +68,11 @@
 
 .dl-h1 em {
   font-style: normal;
-  color: #B794FF;
+  background: var(--logo-gradient, linear-gradient(110deg, #00f0ff 0%, #3b82f6 52%, #b44cff 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #38bdf8;
 }
 
 .dl-desc {
@@ -86,8 +90,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(183, 148, 255, 0.06);
-  border: 1px solid rgba(183, 148, 255, 0.2);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.24);
   padding: 8px 16px;
   font-family: var(--font-mono, monospace);
   font-size: 12px;
@@ -123,14 +127,14 @@
 }
 
 .dl-btn-primary {
-  background: #B794FF;
+  background: linear-gradient(115deg, #22d3ee 0%, #60a5fa 52%, #a78bfa 100%);
   color: #070708;
-  border: 1px solid #B794FF;
+  border: 1px solid #38bdf8;
 }
 
 .dl-btn-primary:hover {
-  background: #a074ff;
-  box-shadow: 0 0 20px rgba(183, 148, 255, 0.5);
+  background: linear-gradient(115deg, #67e8f9 0%, #93c5fd 52%, #c4b5fd 100%);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
 }
 
 .dl-btn-back {
@@ -140,8 +144,8 @@
 }
 
 .dl-btn-back:hover {
-  border-color: #B794FF;
-  color: #B794FF;
+  border-color: #38bdf8;
+  color: #38bdf8;
 }
 
 @media (max-width: 600px) {

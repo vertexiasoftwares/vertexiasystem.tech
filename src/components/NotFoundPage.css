@@ -21,7 +21,7 @@
   align-items: center;
   justify-content: center;
   padding: clamp(70px, 10vw, 120px) 0;
-  background: radial-gradient(55% 50% at 50% 40%, rgba(183, 148, 255, 0.18), transparent 75%), #070708;
+  background: radial-gradient(55% 50% at 50% 40%, rgba(0, 194, 255, 0.16), rgba(59, 130, 246, 0.08) 45%, rgba(168, 85, 247, 0.03) 65%, transparent 75%), #070708;
   position: relative;
 }
 
@@ -52,7 +52,7 @@
   content: "";
   width: 7px;
   height: 7px;
-  background-color: #b794ff;
+  background: var(--logo-gradient, #38bdf8);
   border-radius: 1px;
 }
 
@@ -66,7 +66,7 @@
 .nf-digits-glow {
   position: absolute;
   inset: -20px;
-  background: radial-gradient(circle at center, rgba(183, 148, 255, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.3) 0%, rgba(147, 51, 234, 0.15) 45%, transparent 72%);
   filter: blur(28px);
   pointer-events: none;
 }
@@ -74,7 +74,7 @@
 .nf-pixel-digits {
   --px-cell: clamp(16px, 3.2vw, 36px);
   --px-light: #ffffff;
-  --px-accent: #b794ff;
+  --px-accent: #38bdf8;
   --px-off: #131317;
   position: relative;
   z-index: 1;
@@ -102,8 +102,12 @@
 
 .nf-title em {
   font-style: normal;
-  color: #b794ff;
-  text-shadow: 0 0 35px rgba(183, 148, 255, 0.45);
+  background: var(--logo-gradient, linear-gradient(110deg, #00f0ff 0%, #3b82f6 52%, #b44cff 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #38bdf8;
+  filter: drop-shadow(0 0 32px rgba(59, 130, 246, 0.45));
 }
 
 .nf-desc {
@@ -161,7 +165,7 @@
   align-items: center;
   gap: 14px;
   padding: 6px 6px 6px 20px;
-  background: #b794ff;
+  background: linear-gradient(115deg, #22d3ee 0%, #60a5fa 52%, #a78bfa 100%);
   color: #0d0d0f;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 12px;
@@ -175,8 +179,8 @@
 }
 
 .nf-btn:hover {
-  background: #c8aaff;
-  box-shadow: 0 0 25px rgba(183, 148, 255, 0.55);
+  background: linear-gradient(115deg, #67e8f9 0%, #93c5fd 52%, #c4b5fd 100%);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.55);
   transform: translateY(-2px);
 }
 
@@ -255,7 +259,7 @@
 }
 
 .nf-dir-links a:hover {
-  color: #b794ff;
+  color: #38bdf8;
   transform: translateX(2px);
 }
 

@@ -71,8 +71,29 @@ export default function Footer() {
       return;
     }
 
+    if (href === '/privacy-policy' || href === '/terms-and-conditions') {
+      e.preventDefault();
+      window.history.pushState({}, '', href);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
     const current = window.location.pathname.toLowerCase();
-    if (current === '/contact' || current === '/about' || current === '/process' || current === '/pricing' || current === '/products/pharmacy-pos' || current === '/pharmacy-pos' || current === '/products/garage-crm' || current === '/garage-crm' || current === '/work') {
+    if (
+      current === '/contact' ||
+      current === '/about' ||
+      current === '/process' ||
+      current === '/pricing' ||
+      current === '/products/pharmacy-pos' ||
+      current === '/pharmacy-pos' ||
+      current === '/products/garage-crm' ||
+      current === '/garage-crm' ||
+      current === '/privacy-policy' ||
+      current === '/terms-and-conditions' ||
+      current === '/work'
+    ) {
       e.preventDefault();
       window.history.pushState({}, '', '/' + href);
       window.dispatchEvent(new PopStateEvent('popstate'));
@@ -103,13 +124,36 @@ export default function Footer() {
         <div className="footer-top-row">
           {/* Lead Left: Mail & Booking Status */}
           <div className="footer-lead-col">
+            <a
+              href="/"
+              onClick={(e) => {
+                if (window.location.pathname === '/') scrollToTop(e);
+              }}
+              className="footer-brand-lockup"
+              aria-label="Vertexia Agency — home"
+            >
+              <img
+                src="/logo/vertexia-logo.png?v=3"
+                alt=""
+                className="footer-logo-img"
+                width="66"
+                height="46"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="footer-brand-text">
+                <span className="footer-brand-name">VERTEXIA</span>
+                <span className="footer-brand-sub">AGENCY</span>
+              </span>
+            </a>
+
             <p className="footer-kick">
               <span className="footer-kick-cube" aria-hidden="true"></span>
               <span>HAVE A PRODUCT IN MIND?</span>
             </p>
 
-            <a href="mailto:system@vertexiasystem.tech" className="footer-mail-link">
-              <span className="mail-text">system@vertexiasystem.tech</span>
+            <a href="mailto:support@vertexiaagency.com" className="footer-mail-link">
+              <span className="mail-text">support@vertexiaagency.com</span>
               <span className="mail-arrow-box" aria-hidden="true">
                 <ArrowUpRight size={18} strokeWidth={2.4} />
               </span>
@@ -240,15 +284,19 @@ export default function Footer() {
 
         {/* Massive Brand Watermark */}
         <div className="footer-watermark-band" aria-hidden="true">
-          <span className="footer-watermark-text">VERTEXIA SYSTEM</span>
+          <span className="footer-watermark-text">VERTEXIA AGENCY</span>
         </div>
 
         {/* Bottom Legal Row */}
         <div className="footer-legal-row">
           <div className="legal-left">
-            <span>© 2026 VERTEXIA</span>
-            <a href="#contact">PRIVACY</a>
-            <a href="#contact">TERMS</a>
+            <span>© 2026 VERTEXIA AGENCY</span>
+            <a href="/privacy-policy" onClick={(e) => handleNavClick(e, '/privacy-policy')}>
+              PRIVACY POLICY
+            </a>
+            <a href="/terms-and-conditions" onClick={(e) => handleNavClick(e, '/terms-and-conditions')}>
+              TERMS &amp; CONDITIONS
+            </a>
           </div>
 
           <div className="legal-right">

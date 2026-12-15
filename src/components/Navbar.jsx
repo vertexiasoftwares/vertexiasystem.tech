@@ -140,14 +140,19 @@ export default function Navbar() {
   return (
     <header className="navbar-header">
       {/* Brand Logo */}
-      <a href="/" onClick={handleGoHome} className="brand-logo">
-        <div className="logo-icon" aria-hidden="true">
-          <span className="logo-square orange"></span>
-          <span className="logo-square white"></span>
-          <span className="logo-square orange"></span>
-          <span className="logo-square white"></span>
-        </div>
-        <span className="brand-name">VERTEXIA</span>
+      <a href="/" onClick={handleGoHome} className="brand-logo" aria-label="Vertexia Agency — home">
+        <img
+          src="/logo/vertexia-logo.png?v=3"
+          alt=""
+          className="brand-logo-img"
+          width="57"
+          height="40"
+          decoding="async"
+        />
+        <span className="brand-text">
+          <span className="brand-name">VERTEXIA</span>
+          <span className="brand-sub">AGENCY</span>
+        </span>
       </a>
 
       {/* Desktop Navigation Links */}

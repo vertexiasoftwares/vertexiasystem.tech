@@ -10,8 +10,8 @@ export default function Team() {
       indexLabel: '01 / 04',
       name: 'TAHA AWAN',
       role: 'FOUNDER & CEO',
-      bio: "Leads Vertexia's vision and technical direction, building practical business management systems and POS solutions.",
-      img: 'https://framerusercontent.com/images/f1K8uX0R20TR08SVHFRVMcUYynQ.webp?scale-down-to=512',
+      bio: "Leads Vertexia Agency's vision and technical direction, building practical business management systems and POS solutions.",
+      img: '/team/role-founder.jpg',
     },
     {
       id: '02',
@@ -19,7 +19,7 @@ export default function Team() {
       name: 'MUHAMMAD AMMAR',
       role: 'CO-FOUNDER & CTO',
       bio: 'Directs technical infrastructure and core architecture across POS and business CRM deployments.',
-      img: '/team/ammar.jpg',
+      img: '/team/role-cto.jpg',
     },
     {
       id: '03',
@@ -27,7 +27,7 @@ export default function Team() {
       name: 'MUZAMMIL',
       role: 'LEAD FULL-STACK ENGINEER',
       bio: 'Builds responsive dashboards, desktop engines, and seamless inventory management workflows.',
-      img: 'https://framerusercontent.com/images/ttEI0xj8oO9R62yUVgqNYC5iI.webp?scale-down-to=512',
+      img: '/team/role-engineer.jpg',
     },
     {
       id: '04',
@@ -35,7 +35,7 @@ export default function Team() {
       name: 'EXPANDING SOON',
       role: 'JOIN OUR TEAM',
       bio: 'We are always looking for exceptional engineers and designers to join us in Karachi.',
-      img: 'https://framerusercontent.com/images/r5DWwmgFNES10VnTX6UQQJmYXI4.webp?scale-down-to=512',
+      img: '/team/role-expanding.jpg',
       defaultHover: true, // As shown in screenshot
     },
   ];

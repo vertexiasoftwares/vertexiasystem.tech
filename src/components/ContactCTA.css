@@ -20,7 +20,7 @@
   aspect-ratio: 1;
   transform: translateY(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle closest-side, rgba(182, 146, 255, 0.16), transparent 75%);
+  background: radial-gradient(circle closest-side, rgba(0, 194, 255, 0.16), rgba(59, 130, 246, 0.1) 45%, rgba(168, 85, 247, 0.05) 65%, transparent 78%);
   pointer-events: none;
   z-index: 1;
 }
@@ -64,13 +64,13 @@
 .cta-pill .pill-cube {
   width: 7px;
   height: 7px;
-  background-color: #b692ff;
+  background: var(--logo-gradient);
   display: inline-block;
   margin-right: 4px;
 }
 
 .cta-pill .pill-bracket {
-  color: #b692ff;
+  color: var(--primary-accent);
   opacity: 0.85;
 }
 
@@ -92,8 +92,12 @@
 }
 
 .cta-headline .cta-accent {
-  color: #b692ff;
-  text-shadow: 0 0 35px rgba(182, 146, 255, 0.45);
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--primary-accent);
+  filter: drop-shadow(0 0 32px rgba(59, 130, 246, 0.45));
 }
 
 .cta-subtitle {
@@ -138,20 +142,20 @@
 }
 
 .cta-input:focus {
-  border-color: #b692ff;
-  box-shadow: 0 0 0 1px #b692ff, 0 0 18px rgba(182, 146, 255, 0.25);
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 1px var(--primary-accent), 0 0 18px rgba(56, 189, 248, 0.25);
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* CTA submit button with #b692ff fill */
+/* CTA submit button with logo gradient fill */
 .btn-cta-submit {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   padding: 0 6px 0 22px;
   height: 50px;
-  background-color: #b692ff;
-  border: 1px solid #b692ff;
+  background: linear-gradient(115deg, #22d3ee 0%, #60a5fa 52%, #a78bfa 100%);
+  border: 1px solid #38bdf8;
   border-radius: 2px;
   color: #070708;
   font-family: 'JetBrains Mono', monospace;
@@ -167,10 +171,11 @@
 
 .btn-cta-submit:hover {
   background-color: #ECE7DD;
+  background: #ECE7DD;
   border-color: #ECE7DD;
   color: #070708;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(182, 146, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
 }
 
 .box-cta-arrow {
@@ -186,7 +191,7 @@
 
 .btn-cta-submit:hover .box-cta-arrow {
   background-color: #070708;
-  color: #b692ff;
+  color: var(--primary-accent);
 }
 
 .btn-cta-submit:hover .box-cta-arrow svg {
@@ -203,8 +208,8 @@
   align-items: center;
   gap: 12px;
   padding: 16px 20px;
-  background: rgba(182, 146, 255, 0.12);
-  border: 1px solid rgba(182, 146, 255, 0.4);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.4);
   border-radius: 2px;
   color: #ECE7DD;
   font-family: 'JetBrains Mono', monospace;
@@ -213,7 +218,7 @@
 }
 
 .cta-success-message .success-icon {
-  color: #b692ff;
+  color: var(--primary-accent);
   flex-shrink: 0;
 }
 
@@ -241,7 +246,7 @@
 .trust-cube {
   width: 7px;
   height: 7px;
-  background-color: #b692ff;
+  background: var(--logo-gradient);
   display: inline-block;
   flex-shrink: 0;
 }

@@ -11,7 +11,7 @@ const TESTIMONIALS = [
     client: 'Medkit Pharmacy',
     category: 'PHARMACY POS & INVENTORY',
     quote:
-      'Vertexia felt like our own engineering team from week one. They shipped our pharmacy POS with full expiry tracking and barcode sync in under 4 weeks without a single bug on launch day.',
+      'Vertexia Agency felt like our own engineering team from week one. They shipped our pharmacy POS with full expiry tracking and barcode sync in under 4 weeks without a single bug on launch day.',
     author: 'Dr. Tariq Mansoor',
     role: 'MANAGING DIRECTOR · MEDKIT PHARMA',
   },
@@ -62,7 +62,7 @@ const TIMELINE = [
   {
     year: '2024',
     title: 'STUDIO FOUNDED',
-    desc: 'Formally established Vertexia as an independent software development studio in Karachi with a core engineering pod.',
+    desc: 'Formally established Vertexia Agency as an independent software development studio in Karachi with a core engineering pod.',
   },
   {
     year: '2025',
@@ -87,28 +87,6 @@ export default function AboutPage() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
-    // Dynamic SEO Metadata
-    document.title = 'About Us — Senior Engineers & Proven Delivery | VERTEXIA';
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Meet Vertexia System: senior software engineers building reliable offline-first point-of-sale and enterprise tools with 2-week delivery sprints.'
-    );
-
-    // Dynamic Canonical Link
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://vertexiasystem.tech/about';
   }, []);
 
   const currentTestimonial =
@@ -124,13 +102,13 @@ export default function AboutPage() {
       {/* =========================================================================
           SECTION 1: HERO / STORY (Dark Canvas #070708)
           ========================================================================= */}
-      <section className="abt-hero-section" aria-label="About Vertexia">
+      <section className="abt-hero-section" aria-label="About Vertexia Agency">
         <div className="abt-hero-glow" aria-hidden="true" />
 
         <div className="abt-eyebrow">
           <span className="abt-eyebrow-dot" aria-hidden="true" />
           <span className="abt-eyebrow-bracket">[</span>
-          <span>ABOUT VERTEXIA</span>
+          <span>ABOUT VERTEXIA AGENCY</span>
           <span className="abt-eyebrow-bracket">]</span>
         </div>
 
@@ -141,7 +119,7 @@ export default function AboutPage() {
         <div className="abt-hero-grid">
           <div className="abt-story-copy">
             <p className="abt-lead-text">
-              Vertexia started in Karachi in 2024 with engineers who were tired of returning sprint ideas from slow agencies. We wanted to build like the people who run the work are the people who write the code.
+              Vertexia Agency started in Karachi in 2024 with engineers who were tired of returning sprint ideas from slow agencies. We wanted to build like the people who run the work are the people who write the code.
             </p>
             <p className="abt-sub-text">
               Today our studio engineers production-grade software, full-stack web apps, and automated point-of-sale systems for startups and scaling businesses across Pakistan and internationally.
@@ -154,8 +132,8 @@ export default function AboutPage() {
           <div className="abt-photo-wrap">
             <div className="abt-photo-frame">
               <img
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
-                alt="Vertexia engineering team working on production code in Karachi"
+                src="/team/studio-floor.jpg"
+                alt="Vertexia Agency minimalist engineering studio workstation in Karachi"
                 className="abt-photo-img"
                 loading="eager"
               />

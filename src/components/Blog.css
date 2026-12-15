@@ -46,7 +46,7 @@
 .blog-pill .pill-cube {
   width: 7px;
   height: 7px;
-  background-color: #b692ff;
+  background: var(--logo-gradient-light);
   display: inline-block;
   margin-right: 4px;
 }
@@ -109,7 +109,7 @@
 }
 
 .btn-blog-all:hover .box-black {
-  background: #b692ff;
+  background: linear-gradient(125deg, #22d3ee 0%, #3b82f6 55%, #8b5cf6 100%);
   color: #070708;
 }
 
@@ -195,7 +195,7 @@
 }
 
 .blog-card-link:hover .blog-chip {
-  background-color: #b692ff;
+  background: linear-gradient(125deg, #22d3ee 0%, #3b82f6 55%, #8b5cf6 100%);
   color: #070708;
   transform: scale(1.04);
 }
@@ -238,7 +238,7 @@
 }
 
 .blog-category {
-  color: #6a3ebd;
+  color: #2563eb;
   font-weight: 600;
 }
 
@@ -305,7 +305,7 @@
 
 .blog-card-link:hover .blog-read-line {
   width: 44px;
-  background-color: #6a3ebd;
+  background-color: #2563eb;
 }
 
 /* ==========================================================================

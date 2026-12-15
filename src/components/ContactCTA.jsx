@@ -15,7 +15,7 @@ export default function ContactCTA() {
     setIsSubmitting(true);
 
     try {
-      await fetch('https://formsubmit.co/ajax/system@vertexiasystem.tech', {
+      await fetch('https://formsubmit.co/ajax/support@vertexiaagency.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -23,7 +23,7 @@ export default function ContactCTA() {
         },
         body: JSON.stringify({
           email: email,
-          _subject: 'New Quote Request from Vertexia Website (Home CTA)',
+          _subject: 'New Quote Request from Vertexia Agency Website (Home CTA)',
           _template: 'table',
         }),
       });

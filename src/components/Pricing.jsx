@@ -121,7 +121,7 @@ export default function Pricing() {
             </ul>
 
             <div className="card-action-wrap">
-              <CornerBracket offset={3} cornerColor="rgba(182, 146, 255, 0.8)">
+              <CornerBracket offset={3} cornerColor="rgba(56, 189, 248, 0.8)">
                 <a href="#contact" className="action-button btn-primary-accent btn-full-card">
                   <span className="btn-title">GET ANNUAL PASS</span>
                   <span className="btn-icon-box box-black">

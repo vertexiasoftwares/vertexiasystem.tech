@@ -50,9 +50,9 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side circle at 50% 50%,
-    rgba(182, 146, 255, 0.16) 0%,
-    rgba(182, 146, 255, 0.08) 35%,
-    rgba(182, 146, 255, 0.02) 65%,
+    rgba(0, 194, 255, 0.15) 0%,
+    rgba(59, 130, 246, 0.09) 35%,
+    rgba(168, 85, 247, 0.04) 65%,
     transparent 100%
   );
   filter: blur(44px);
@@ -117,9 +117,9 @@
 .prc-eyebrow-dot {
   width: 6px;
   height: 6px;
-  background-color: var(--primary-accent, #b692ff);
+  background: var(--logo-gradient, #38bdf8);
   display: inline-block;
-  box-shadow: 0 0 10px rgba(182, 146, 255, 0.7);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
 }
 
 .prc-eyebrow-bracket {
@@ -140,8 +140,12 @@
 }
 
 .prc-hero-accent {
-  color: var(--primary-accent, #b692ff);
-  text-shadow: 0 0 35px rgba(182, 146, 255, 0.45);
+  background: var(--logo-gradient, linear-gradient(110deg, #00f0ff 0%, #3b82f6 52%, #b44cff 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--primary-accent, #38bdf8);
+  filter: drop-shadow(0 0 32px rgba(59, 130, 246, 0.45));
 }
 
 .prc-hero-sub {
@@ -187,8 +191,12 @@
 }
 
 .prc-stat-accent {
-  color: var(--primary-accent, #b692ff);
-  text-shadow: 0 0 20px rgba(182, 146, 255, 0.4);
+  background: var(--logo-gradient, linear-gradient(110deg, #00f0ff 0%, #3b82f6 52%, #b44cff 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--primary-accent, #38bdf8);
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
 }
 
 .prc-stat-divider {
@@ -276,8 +284,8 @@
   position: relative;
   width: 44px;
   height: 28px;
-  background-color: var(--primary-accent, #b692ff);
-  box-shadow: 0 0 12px rgba(182, 146, 255, 0.45);
+  background: linear-gradient(135deg, #00d4ff 0%, #2563eb 55%, #7c3aed 100%);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.45);
   border-radius: 1px;
   margin-top: 4px;
 }
@@ -288,7 +296,7 @@
   top: 6px;
   width: 6px;
   height: 6px;
-  background-color: #070708;
+  background-color: #ffffff;
   border-radius: 1px;
 }
 

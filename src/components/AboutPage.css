@@ -33,7 +33,7 @@
   left: 20%;
   width: min(800px, 70vw);
   height: 500px;
-  background: radial-gradient(circle at 40% 30%, rgba(182, 146, 255, 0.14) 0%, rgba(182, 146, 255, 0.03) 45%, transparent 70%);
+  background: radial-gradient(circle at 40% 30%, rgba(0, 194, 255, 0.14) 0%, rgba(59, 130, 246, 0.06) 45%, rgba(168, 85, 247, 0.03) 65%, transparent 72%);
   pointer-events: none;
   z-index: 1;
 }
@@ -54,9 +54,9 @@
 .abt-eyebrow-dot {
   width: 6px;
   height: 6px;
-  background-color: var(--primary-accent, #b692ff);
+  background: var(--logo-gradient, #38bdf8);
   display: inline-block;
-  box-shadow: 0 0 10px rgba(182, 146, 255, 0.7);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
 }
 
 .abt-eyebrow-bracket {
@@ -78,8 +78,12 @@
 }
 
 .abt-hero-title-accent {
-  color: var(--primary-accent, #b692ff);
-  text-shadow: 0 0 35px rgba(182, 146, 255, 0.45);
+  background: var(--logo-gradient, linear-gradient(110deg, #00f0ff 0%, #3b82f6 52%, #b44cff 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--primary-accent, #38bdf8);
+  filter: drop-shadow(0 0 32px rgba(59, 130, 246, 0.45));
 }
 
 /* Hero Content Grid (Left Story Copy & Right Photo) */
@@ -263,7 +267,7 @@
 .abt-rule-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
-  border-color: rgba(182, 146, 255, 0.6);
+  border-color: rgba(37, 99, 235, 0.55);
 }
 
 .abt-rule-top {
@@ -289,7 +293,7 @@
 }
 
 .abt-rule-card:hover .abt-rule-square {
-  background-color: var(--primary-accent, #b692ff);
+  background-color: #2563eb;
 }
 
 .abt-rule-body {
@@ -353,7 +357,11 @@
 }
 
 .abt-timeline-accent {
-  color: #7c4dff;
+  background: var(--logo-gradient-light, linear-gradient(110deg, #0284c7 0%, #2563eb 52%, #7c3aed 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #2563eb;
 }
 
 /* Timeline Horizontal Strip */
@@ -397,7 +405,7 @@
 }
 
 .abt-milestone:hover .abt-milestone-dot {
-  background: #7c4dff;
+  background: #2563eb;
   transform: scale(1.3);
 }
 
@@ -411,7 +419,7 @@
 }
 
 .abt-milestone.is-current .abt-milestone-year {
-  color: #7c4dff;
+  color: #2563eb;
 }
 
 .abt-milestone-title {
@@ -502,8 +510,8 @@
 }
 
 .abt-client-tab.is-active {
-  background: rgba(182, 146, 255, 0.08);
-  border-color: var(--primary-accent, #b692ff);
+  background: rgba(56, 189, 248, 0.08);
+  border-color: var(--primary-accent, #38bdf8);
   color: #ffffff;
 }
 
@@ -523,7 +531,7 @@
 }
 
 .abt-client-tab.is-active .abt-tab-cat {
-  color: var(--primary-accent, #b692ff);
+  color: var(--primary-accent, #38bdf8);
 }
 
 /* Terminal / Quote Window */
@@ -536,7 +544,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(182, 146, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(59, 130, 246, 0.1);
 }
 
 .abt-terminal-top {
@@ -561,8 +569,8 @@
 }
 
 .abt-tl-dot.purple {
-  background: var(--primary-accent, #b692ff);
-  box-shadow: 0 0 8px rgba(182, 146, 255, 0.6);
+  background: var(--primary-accent, #38bdf8);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
 }
 
 .abt-terminal-tag {

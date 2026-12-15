@@ -66,8 +66,8 @@
 .pill-cube {
   width: 6.5px;
   height: 6.5px;
-  background-color: var(--primary-accent);
-  box-shadow: 0 0 8px rgba(182, 146, 255, 0.6);
+  background: var(--logo-gradient);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
   border-radius: 1px;
   margin-right: 2px;
 }
@@ -95,9 +95,12 @@
 }
 
 .headline-accent {
-  color: var(--primary-accent);
-  /* slight dark outline or contrast on cream */
-  text-shadow: 0 0 30px rgba(182, 146, 255, 0.5);
+  background: var(--logo-gradient-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent-light-surface);
+  filter: drop-shadow(0 0 22px rgba(37, 99, 235, 0.2));
 }
 
 /* Description Text */
@@ -191,9 +194,9 @@
 
 .solution-subtitle.badge-soon {
   display: inline-block;
-  color: #4a2890;
-  background: rgba(182, 146, 255, 0.18);
-  border: 1px solid rgba(182, 146, 255, 0.4);
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.35);
   padding: 2px 8px;
   border-radius: 2px;
   font-size: 9.5px;
@@ -311,8 +314,8 @@
   justify-content: center;
   gap: 8px;
   padding: 16px 20px;
-  background-color: var(--primary-accent);
-  color: #0E0C16;
+  background: linear-gradient(125deg, #0284c7 0%, #2563eb 52%, #7c3aed 100%);
+  color: #ffffff;
   clip-path: inset(100% 0 0 0);
   transition: clip-path 0.38s cubic-bezier(0.65, 0, 0.25, 1);
   pointer-events: none;
@@ -333,7 +336,7 @@
   letter-spacing: -0.015em;
   text-transform: uppercase;
   line-height: 1.15;
-  color: #0E0C16;
+  color: #ffffff;
   max-width: 95%;
 }
 
@@ -343,7 +346,7 @@
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: rgba(14, 12, 22, 0.88);
+  color: rgba(255, 255, 255, 0.92);
   max-width: 92%;
   line-height: 1.3;
 }

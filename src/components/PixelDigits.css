@@ -1,7 +1,7 @@
 .pxd {
   --px-cell: clamp(14px, 2.2vw, 32px);
   --px-light: #ffffff;   /* first digit */
-  --px-accent: #b692ff;  /* second digit (site purple) */
+  --px-accent: #38bdf8;  /* second digit (logo cyan-blue accent) */
   --px-off: transparent; /* seamless transparent unlit cells - no black border */
 
   display: flex;

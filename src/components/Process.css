@@ -59,8 +59,12 @@
 }
 
 .process-accent {
-  color: var(--primary-accent);
-  text-shadow: 0 0 30px rgba(182, 146, 255, 0.45);
+  background: var(--logo-gradient-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent-light-surface);
+  filter: drop-shadow(0 0 22px rgba(37, 99, 235, 0.2));
 }
 
 .process-description {
@@ -97,8 +101,8 @@
   position: relative;
   width: 44px;
   height: 28px;
-  background-color: var(--primary-accent);
-  box-shadow: 0 0 10px rgba(182, 146, 255, 0.4);
+  background: linear-gradient(135deg, #00d4ff 0%, #2563eb 55%, #7c3aed 100%);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
   border-radius: 1px;
   margin-top: 4px;
 }
@@ -109,7 +113,7 @@
   top: 6px;
   width: 6px;
   height: 6px;
-  background-color: #14121B;
+  background-color: #ffffff;
   border-radius: 1px;
 }
 
@@ -131,7 +135,7 @@
 }
 
 .step-id {
-  color: var(--primary-accent);
+  color: var(--accent-light-surface);
   font-weight: 700;
 }
 

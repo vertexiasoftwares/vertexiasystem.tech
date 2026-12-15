@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-const ACCENT = '#b692ff'; // site purple
+const ACCENT = '#38bdf8'; // logo electric cyan-blue
+const VIOLET = '#9333ea'; // logo violet accent
 const GRAY = '#232323';   // dark cubes
 
 export default function CubeScene() {
@@ -49,9 +50,11 @@ export default function CubeScene() {
 
     const key = new THREE.DirectionalLight(0xffffff, 0.55);
     key.position.set(3, 5, 4);
-    const rim = new THREE.DirectionalLight(ACCENT, 1.6); // rich purple glow from below
-    rim.position.set(0, -4, 2);
-    scene.add(key, rim);
+    const rim = new THREE.DirectionalLight(ACCENT, 1.5); // cyan-blue glow from below
+    rim.position.set(-2, -4, 2);
+    const rimViolet = new THREE.DirectionalLight(VIOLET, 1.2); // logo violet secondary rim
+    rimViolet.position.set(3, 2, -2);
+    scene.add(key, rim, rimViolet);
 
     // Rounded cube: subdivided box pushed onto a rounded shape, with analytic normals
     function roundedBox(size, radius, seg) {
