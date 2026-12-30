@@ -62,6 +62,15 @@ export default function Footer() {
       return;
     }
 
+    if (href === '#chatmate' || href === '/chatmate' || href === '/products/chatmate') {
+      e.preventDefault();
+      window.history.pushState({}, '', '/products/chatmate');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
     if (href === '#process' || href === '/process' || href === '#work' || href === '/work') {
       e.preventDefault();
       window.history.pushState({}, '', '/process');
@@ -90,6 +99,8 @@ export default function Footer() {
       current === '/pharmacy-pos' ||
       current === '/products/garage-crm' ||
       current === '/garage-crm' ||
+      current === '/products/chatmate' ||
+      current === '/chatmate' ||
       current === '/privacy-policy' ||
       current === '/terms-and-conditions' ||
       current === '/work'
@@ -204,6 +215,7 @@ export default function Footer() {
                 <li><a href="/products/pharmacy-pos" onClick={(e) => handleNavClick(e, '/products/pharmacy-pos')}>Pharmacy POS</a></li>
                 <li><a href="#services">Restaurant ERP</a></li>
                 <li><a href="/products/garage-crm" onClick={(e) => handleNavClick(e, '/products/garage-crm')}>Garage CRM</a></li>
+                <li><a href="/products/chatmate" onClick={(e) => handleNavClick(e, '/products/chatmate')}>ChatMate CRM</a></li>
                 <li><a href="#services">Retail POS</a></li>
                 <li><a href="#services">Custom Software</a></li>
                 <li><a href="#services">Cloud &amp; Support</a></li>

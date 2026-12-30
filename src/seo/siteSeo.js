@@ -39,6 +39,17 @@ export const ROUTE_SEO = {
     ogType: 'product',
     schemaType: 'GarageCRM',
   },
+  '/products/chatmate': {
+    title: 'ChatMate CRM — WhatsApp Business CRM & Automation | Vertexia',
+    description:
+      'ChatMate CRM by Vertexia: shared WhatsApp Business inbox, lead pipelines, broadcasts, automated follow-ups, AI chatbot (BYOK), and POS invoice delivery. Currently in internal testing.',
+    keywords:
+      'ChatMate CRM, WhatsApp Business CRM Pakistan, shared WhatsApp inbox, POS WhatsApp receipt delivery, Vertexia ChatMate',
+    canonical: `${SITE_URL}/products/chatmate`,
+    robots: 'noindex, follow',
+    ogType: 'product',
+    schemaType: 'ChatMateCRM',
+  },
   '/process': {
     title: 'Engineering Process — Rapid Scoping & Releases | Vertexia Agency',
     description:

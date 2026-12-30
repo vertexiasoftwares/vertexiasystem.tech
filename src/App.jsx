@@ -20,6 +20,7 @@ import ProcessPage from './components/ProcessPage';
 import PricingPage from './components/PricingPage';
 import PharmacyPosPage from './components/PharmacyPosPage';
 import GarageCrmPage from './components/GarageCrmPage';
+import ChatMatePage from './components/ChatMatePage';
 import NotFoundPage from './components/NotFoundPage';
 import LegalPage from './components/LegalPage';
 import DownloadRedirectPage from './components/DownloadRedirectPage';
@@ -39,6 +40,7 @@ export default function App() {
       if (p.startsWith('/pricing') || h === '#pricing-page') return '/pricing';
       if (p.startsWith('/products/pharmacy-pos') || p.startsWith('/pharmacy-pos') || h === '#pharmacy-pos-page') return '/products/pharmacy-pos';
       if (p.startsWith('/products/garage-crm') || p.startsWith('/garage-crm') || h === '#garage-crm-page') return '/products/garage-crm';
+      if (p.startsWith('/products/chatmate') || p.startsWith('/chatmate') || h === '#chatmate-page') return '/products/chatmate';
       if (p.startsWith('/download/pharmacy-pos') || p.startsWith('/download/medkit-pos')) return '/download/pharmacy-pos';
       if (p.startsWith('/download/garage-crm') || p.startsWith('/download/garage-crm-setup')) return '/download/garage-crm';
       if (p.startsWith('/privacy-policy') || p === '/privacy') return '/privacy-policy';
@@ -104,6 +106,10 @@ export default function App() {
         else window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (p.startsWith('/products/garage-crm') || p.startsWith('/garage-crm') || h === '#garage-crm-page') {
         setCurrentPath('/products/garage-crm');
+        if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (p.startsWith('/products/chatmate') || p.startsWith('/chatmate') || h === '#chatmate-page') {
+        setCurrentPath('/products/chatmate');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (p.startsWith('/download/pharmacy-pos') || p.startsWith('/download/medkit-pos')) {
@@ -172,6 +178,11 @@ export default function App() {
   // Dedicated Garage CRM Product Page View
   if (currentPath === '/products/garage-crm' || currentPath === '/garage-crm') {
     return <GarageCrmPage />;
+  }
+
+  // Dedicated ChatMate CRM Product Page View
+  if (currentPath === '/products/chatmate' || currentPath === '/chatmate') {
+    return <ChatMatePage />;
   }
 
   // Dedicated Legal Pages

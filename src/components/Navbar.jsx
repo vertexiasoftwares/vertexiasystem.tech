@@ -48,6 +48,12 @@ export default function Navbar() {
       href: '/products/garage-crm',
     },
     {
+      title: 'CHATMATE CRM',
+      desc: 'Shared WhatsApp Business inbox, broadcasts, AI chatbot & POS receipts',
+      href: '/products/chatmate',
+      badge: 'INTERNAL TESTING',
+    },
+    {
       title: 'RETAIL POS',
       desc: 'Fast multi-branch retail checkout, thermal receipt printing & ledgers',
       href: '#services',
@@ -103,6 +109,14 @@ export default function Navbar() {
       else window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
+    if (href === '/products/chatmate' || href === '/chatmate') {
+      e.preventDefault();
+      window.history.pushState({}, '', '/products/chatmate');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     if (href === '/process' || href === '/work') {
       e.preventDefault();
       window.history.pushState({}, '', '/process');
@@ -112,7 +126,7 @@ export default function Navbar() {
       return;
     }
     const current = window.location.pathname.toLowerCase();
-    if (current === '/contact' || current === '/about' || current === '/process' || current === '/pricing' || current === '/products/pharmacy-pos' || current === '/pharmacy-pos' || current === '/products/garage-crm' || current === '/garage-crm' || current === '/work') {
+    if (current === '/contact' || current === '/about' || current === '/process' || current === '/pricing' || current === '/products/pharmacy-pos' || current === '/pharmacy-pos' || current === '/products/garage-crm' || current === '/garage-crm' || current === '/products/chatmate' || current === '/chatmate' || current === '/work') {
       e.preventDefault();
       window.history.pushState({}, '', '/' + (href || ''));
       window.dispatchEvent(new PopStateEvent('popstate'));
