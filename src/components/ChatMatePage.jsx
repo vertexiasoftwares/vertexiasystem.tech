@@ -7,11 +7,11 @@ import {
   FileText,
   Maximize2,
   MessageSquare,
+  Play,
   Plug,
   Radio,
   Send,
   Users,
-  Video,
   X,
   Zap,
 } from 'lucide-react';
@@ -29,6 +29,8 @@ import {
   CHATMATE_WORKFLOW_STEPS,
 } from '../constants/chatMateData';
 import './ChatMatePage.css';
+
+const CHATMATE_YT_ID = 'eeOKIl9LnVc';
 
 const FEATURE_ICONS = {
   inbox: MessageSquare,
@@ -374,7 +376,8 @@ export default function ChatMatePage() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [countersActive, setCountersActive] = useState(false);
-  const [hasDemoVideo, setHasDemoVideo] = useState(false);
+  const [hasVideoStarted, setHasVideoStarted] = useState(false);
+  const [thumbSrc, setThumbSrc] = useState(`https://i.ytimg.com/vi/${CHATMATE_YT_ID}/maxresdefault.jpg`);
   const [previewShot, setPreviewShot] = useState(null);
 
   const countersRef = useRef(null);
@@ -390,13 +393,6 @@ export default function ChatMatePage() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
-    fetch('/products/chatmate-demo.mp4', { method: 'HEAD' })
-      .then((res) => {
-        const ct = res.headers.get('content-type') || '';
-        if (res.ok && ct.includes('video')) setHasDemoVideo(true);
-      })
-      .catch(() => {});
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const els = document.querySelectorAll('.cm2-reveal');
@@ -521,38 +517,48 @@ export default function ChatMatePage() {
 
           <div className="cm2-video-shell cm2-reveal">
             <div className="cm2-video-aspect">
-              {hasDemoVideo ? (
-                <video
-                  src="/products/chatmate-demo.mp4"
-                  poster="/products/chatmate-hero.png"
-                  controls
-                  playsInline
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              {hasVideoStarted ? (
+                <iframe
+                  src={`https://www.youtube.com/embed/${CHATMATE_YT_ID}?autoplay=1&rel=0`}
+                  title="ChatMate CRM by Vertexia — Product Walkthrough"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
                 />
               ) : (
                 <>
                   <img
-                    src="/products/chatmate-hero.png"
-                    alt="ChatMate CRM dashboard preview"
+                    src={thumbSrc}
+                    alt="ChatMate CRM Product Walkthrough Thumbnail"
+                    loading="lazy"
                     className="cm2-video-poster"
+                    onError={() => setThumbSrc(`https://i.ytimg.com/vi/${CHATMATE_YT_ID}/hqdefault.jpg`)}
                   />
-                  <div className="cm2-video-overlay">
-                    <div className="cm2-badge" style={{ background: 'rgba(255,255,255,0.16)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.3)', marginBottom: 0 }}>
-                      <Video size={14} />
-                      <span>Demo video coming soon</span>
-                    </div>
-                    <p style={{ maxWidth: '480px', margin: 0, fontSize: '15px', color: 'rgba(255,255,255,0.9)' }}>
-                      We are preparing the recorded walkthrough for ChatMate CRM. Request a live guided demo with our team today.
-                    </p>
-                    <a
-                      href="#demo-request"
-                      onClick={scrollToDemo}
-                      className="cm2-btn-primary"
-                      style={{ background: '#ffffff', color: '#4c1d95', boxShadow: 'none' }}
+                  <div
+                    className="cm2-video-overlay"
+                    onClick={() => setHasVideoStarted(true)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Play ChatMate CRM YouTube walkthrough"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setHasVideoStarted(true);
+                      }
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="cm2-play-circle"
+                      aria-label="Play YouTube video walkthrough"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setHasVideoStarted(true);
+                      }}
                     >
-                      <span>Request Demo</span>
-                      <ArrowRight size={16} className="cm2-btn-arrow" />
-                    </a>
+                      <Play size={28} fill="currentColor" />
+                    </button>
+                    <span className="cm2-play-hint">WATCH YOUTUBE WALKTHROUGH</span>
                   </div>
                 </>
               )}

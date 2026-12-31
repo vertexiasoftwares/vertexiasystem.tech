@@ -376,6 +376,21 @@ export function buildStructuredData(routePath) {
     });
   }
 
+  if (routePath === '/products/chatmate') {
+    graph.push({
+      '@type': 'VideoObject',
+      '@id': `${SITE_URL}/products/chatmate#demo-video`,
+      name: 'ChatMate CRM — WhatsApp Business CRM Walkthrough',
+      description:
+        'Live walkthrough of ChatMate CRM by Vertexia showing shared WhatsApp inbox, broadcast campaigns, keyword automations, BYOK AI assistant, and POS invoicing integration.',
+      thumbnailUrl: ['https://i.ytimg.com/vi/eeOKIl9LnVc/maxresdefault.jpg', DEFAULT_OG_IMAGE],
+      uploadDate: '2026-12-31T00:00:00+05:00',
+      contentUrl: 'https://youtu.be/eeOKIl9LnVc',
+      embedUrl: 'https://www.youtube.com/embed/eeOKIl9LnVc',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': graph,
