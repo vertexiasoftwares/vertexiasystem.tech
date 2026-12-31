@@ -41,7 +41,7 @@ export default function Team() {
   ];
 
   return (
-    <section className="team-section" id="about" aria-label="The people who ship it">
+    <section className="team-section home-reveal" id="about" aria-label="The people who ship it">
       <div className="team-container">
         {/* Section Header */}
         <div className="team-head">

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatedCounter } from '../utils/homeAnimations';
 import './TechStack.css';
 
 export default function TechStack() {
@@ -45,7 +46,7 @@ export default function TechStack() {
   });
 
   return (
-    <section className="stack-section" id="stack" aria-label="The stack we build with">
+    <section className="stack-section home-reveal" id="stack" aria-label="The stack we build with">
       <div className="stack-container">
         {/* Section Header */}
         <div className="stack-head">
@@ -68,7 +69,9 @@ export default function TechStack() {
             </p>
 
             <div className="stack-counter-badge">
-              <span className="stack-counter-num">24</span>
+              <span className="stack-counter-num">
+                <AnimatedCounter value={24} />
+              </span>
               <span className="stack-counter-lbl">TOOLS IN PRODUCTION</span>
             </div>
           </div>
@@ -96,10 +99,11 @@ export default function TechStack() {
 
         {/* 24 Tech Stack Tools Grid (6 columns x 4 rows) */}
         <div className="stack-grid" role="list">
-          {filteredTools.map((tool) => (
+          {filteredTools.map((tool, idx) => (
             <div
               key={tool.name}
-              className={`stack-cell ${tool.isVisible ? 'is-visible' : 'is-dimmed'}`}
+              className={`stack-cell home-reveal ${tool.isVisible ? 'is-visible' : 'is-dimmed'}`}
+              style={{ '--reveal-delay': `${(idx % 6) * 40}ms` }}
               role="listitem"
             >
               <div className="stack-chip">

@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Check, Download } from 'lucide-react';
+import { Play, Check, Download, Car, ClipboardList, Wrench, Receipt } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import PixelCar from './PixelCar';
 import CubeScene from './CubeScene';
 import { triggerDownload } from '../constants/downloadUrls';
-import { handleVideoKeyDown, attachVideoPreviewFrame } from '../utils/videoControls';
+import { AnimatedCounter, FlowConnectorArrow } from '../utils/homeAnimations';
+import { useSequentialPipeline } from '../utils/pipelineHook';
 import {
   GARAGE_CRM_PRICING,
   GARAGE_DEMO_CHAPTERS,
@@ -16,12 +17,47 @@ import {
 } from '../constants/garageCrmData';
 import './GarageCrmPage.css';
 
+const GARAGE_YT_ID = 'RsQPO8FWn4M';
+
+const GARAGE_PIPELINE_NODES = [
+  {
+    step: '01',
+    title: 'Plate Check-In',
+    caption: 'Returning car opens with prior service log',
+    telemetry: 'PLATE KHI-4821 · CULTUS 2018',
+    icon: Car,
+  },
+  {
+    step: '02',
+    title: 'Parts & Estimate',
+    caption: 'Reserve stock items & send quote before repair',
+    telemetry: 'BRAKE PADS + OIL · RS 14,200',
+    icon: ClipboardList,
+  },
+  {
+    step: '03',
+    title: 'Bay Repair',
+    caption: 'Assign mechanic and track live shop status',
+    telemetry: 'BAY #02 · MECHANIC: IMRAN',
+    icon: Wrench,
+  },
+  {
+    step: '04',
+    title: 'Invoice & Reminder',
+    caption: 'Close bill and schedule next 5,000 km visit',
+    telemetry: 'PAID · NEXT DUE: +5,000 KM',
+    icon: Receipt,
+  },
+];
+
 export default function GarageCrmPage() {
   // Demo video player & active chapter
-  const videoRef = useRef(null);
+  const bayPipelineRef = useRef(null);
+  const bayTimeline = useSequentialPipeline(GARAGE_PIPELINE_NODES.length, bayPipelineRef, 2000);
   const [hasStarted, setHasStarted] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(120);
+  const [startAt, setStartAt] = useState(0);
+  const [playerKey, setPlayerKey] = useState(0);
+  const [thumbSrc, setThumbSrc] = useState(`https://i.ytimg.com/vi/${GARAGE_YT_ID}/maxresdefault.jpg`);
   const [activeChapter, setActiveChapter] = useState(0);
 
   // FAQ Terminal Typing Effect
@@ -50,9 +86,6 @@ export default function GarageCrmPage() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
-    // Initialize clean video frame preview before playback
-    attachVideoPreviewFrame(videoRef.current, 14.0);
 
     // IntersectionObserver for scroll-reveal on below-the-fold elements
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,36 +132,12 @@ export default function GarageCrmPage() {
     return () => clearInterval(typingTimerRef.current);
   }, [activeFaq]);
 
-  // Video timeupdate, chapter seek & playback handlers
-  const handleTimeUpdate = () => {
-    if (!videoRef.current) return;
-    const curr = videoRef.current.currentTime;
-    setCurrentTime(curr);
-
-    let idx = 0;
-    for (let i = 0; i < GARAGE_DEMO_CHAPTERS.length; i++) {
-      if (curr >= GARAGE_DEMO_CHAPTERS[i].time) {
-        idx = i;
-      }
-    }
-    setActiveChapter(idx);
-  };
-
-  const handleLoadedMetadata = () => {
-    if (videoRef.current && videoRef.current.duration) {
-      setDuration(videoRef.current.duration);
-    }
-  };
-
+  // Chapter seek & YouTube playback handlers
   const handleSeekChapter = (seekTime, idx) => {
-    if (!videoRef.current) return;
     setHasStarted(true);
-    videoRef.current.currentTime = seekTime;
-    videoRef.current.play().catch(() => {});
+    setStartAt(seekTime);
+    setPlayerKey((k) => k + 1);
     setActiveChapter(idx);
-    requestAnimationFrame(() => {
-      videoRef.current?.focus({ preventScroll: true });
-    });
   };
 
   const handleStartPlayback = (e) => {
@@ -136,20 +145,10 @@ export default function GarageCrmPage() {
       e.preventDefault?.();
       e.stopPropagation?.();
     }
-    if (!videoRef.current) return;
     setHasStarted(true);
-    videoRef.current.currentTime = 0;
-    videoRef.current.play().catch(() => {});
+    setStartAt(0);
+    setPlayerKey((k) => k + 1);
     setActiveChapter(0);
-    requestAnimationFrame(() => {
-      videoRef.current?.focus({ preventScroll: true });
-    });
-  };
-
-  const formatSecs = (sec) => {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s < 10 ? '0' : ''}${s}`;
   };
 
   // Navigate to contact page
@@ -205,10 +204,10 @@ export default function GarageCrmPage() {
   };
 
   return (
-    <div className="crm-page-root">
+    <div className="crm-page-root home-chatmate-theme">
       {/* Real Site Navbar */}
       <div className="page-container" style={{ paddingTop: '16px' }}>
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       {/* =========================================================================
@@ -255,15 +254,15 @@ export default function GarageCrmPage() {
           {/* 3 Stats Bar */}
           <div className="crm-stats-row">
             <div className="crm-stat-box">
-              <b className="crm-stat-val">${GARAGE_CRM_PRICING.oneTime}</b>
+              <b className="crm-stat-val"><AnimatedCounter value={GARAGE_CRM_PRICING.oneTime} prefix="$" /></b>
               <span className="crm-stat-label">One-time license</span>
             </div>
             <div className="crm-stat-box">
-              <b className="crm-stat-val">${GARAGE_CRM_PRICING.monthly}</b>
+              <b className="crm-stat-val"><AnimatedCounter value={GARAGE_CRM_PRICING.monthly} prefix="$" /></b>
               <span className="crm-stat-label">Per month, cloud</span>
             </div>
             <div className="crm-stat-box">
-              <b className="crm-stat-val">0</b>
+              <b className="crm-stat-val"><AnimatedCounter value={0} /></b>
               <span className="crm-stat-label">Surprise fees</span>
             </div>
           </div>
@@ -288,48 +287,40 @@ export default function GarageCrmPage() {
           </div>
 
           <div className="crm-demo-grid">
-            {/* Left: Real Video Player with Clean Software UI Frame */}
-            <div className="crm-player-box crm-card-br crm-reveal">
-              <div
-                className="crm-video-inner-container"
-                onKeyDown={(e) => handleVideoKeyDown(e, videoRef.current)}
-              >
-                <video
-                  ref={videoRef}
-                  tabIndex={0}
-                  src="/products/Garage CRM Demo Video New.mp4#t=14.0"
-                  controls
-                  playsInline
-                  preload="auto"
-                  className="crm-video-tag"
-                  onClick={(e) => e.currentTarget.focus({ preventScroll: true })}
-                  onTimeUpdate={handleTimeUpdate}
-                  onLoadedMetadata={handleLoadedMetadata}
-                  onPlay={() => setHasStarted(true)}
-                />
-
-                {!hasStarted && (
-                  <div className="crm-play-overlay" onClick={handleStartPlayback}>
-                    <button
-                      type="button"
-                      className="crm-play-circle"
-                      aria-label="Play workshop video demo"
-                      onClick={handleStartPlayback}
-                    >
-                      <Play size={28} fill="currentColor" />
-                    </button>
-                    <span className="crm-play-hint">WATCH REAL WORKSHOP DEMO</span>
-                  </div>
+            {/* Left: Lightweight Click-to-Load YouTube Player */}
+            <div className="crm-player-box crm-reveal">
+              <div className="crm-video-inner-container">
+                {hasStarted ? (
+                  <iframe
+                    key={playerKey}
+                    src={`https://www.youtube.com/embed/${GARAGE_YT_ID}?autoplay=1&start=${startAt}&rel=0`}
+                    title="Vertexia Garage CRM Suite Demo Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="crm-yt-iframe"
+                  />
+                ) : (
+                  <>
+                    <img
+                      src={thumbSrc}
+                      alt="Vertexia Garage CRM Suite Software Demo"
+                      loading="lazy"
+                      className="crm-yt-thumb"
+                      onError={() => setThumbSrc(`https://i.ytimg.com/vi/${GARAGE_YT_ID}/hqdefault.jpg`)}
+                    />
+                    <div className="crm-play-overlay" onClick={handleStartPlayback}>
+                      <button
+                        type="button"
+                        className="crm-play-circle"
+                        aria-label="Play YouTube workshop video demo"
+                        onClick={handleStartPlayback}
+                      >
+                        <Play size={28} fill="currentColor" />
+                      </button>
+                      <span className="crm-play-hint">WATCH YOUTUBE WORKSHOP DEMO</span>
+                    </div>
+                  </>
                 )}
-              </div>
-
-              {/* Progress Ticker Overlay Bar */}
-              <div className="crm-video-ticker">
-                <span className="crm-ticker-time">{formatSecs(currentTime)}</span>
-                <div className="crm-ticker-bar">
-                  <i style={{ width: `${(currentTime / (duration || 120)) * 100}%` }} />
-                </div>
-                <span className="crm-ticker-time">{formatSecs(duration || 120)}</span>
               </div>
             </div>
 
@@ -355,9 +346,9 @@ export default function GarageCrmPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: JOB BOARD (Dark #070708 - Live 4-Column Board)
+          SECTION 3: JOB BOARD (Live Bay Pipeline + 4-Column Board)
           ========================================================================= */}
-      <section className="crm-sec crm-sec-dark" id="board">
+      <section className="crm-sec crm-sec-dark" id="board" ref={bayPipelineRef}>
         <div className="crm-wrap">
           <div className="crm-sec-head crm-reveal">
             <div>
@@ -371,13 +362,64 @@ export default function GarageCrmPage() {
             </p>
           </div>
 
+          <div className="sys-flow-panel crm-reveal" style={{ marginBottom: '28px', marginTop: 0 }} aria-label="Live workshop job card lifecycle">
+            <div className="sys-flow-header">
+              <span className="sys-flow-badge">
+                <span className="sys-live-dot" aria-hidden="true" />
+                <span>LIVE WORKSHOP LIFECYCLE · SAMPLE VEHICLE TRACKER</span>
+              </span>
+              <span className="sys-flow-meta">
+                Stage {bayTimeline.stage + 1}/4: {GARAGE_PIPELINE_NODES[bayTimeline.stage]?.title}
+              </span>
+            </div>
+
+            <div className="sys-flow-row">
+              {GARAGE_PIPELINE_NODES.map((node, idx) => {
+                const IconComp = node.icon;
+                const isActive = bayTimeline.stage === idx;
+                return (
+                  <React.Fragment key={node.step}>
+                    <button
+                      type="button"
+                      className={`sys-flow-node ${isActive ? 'is-active' : ''}`}
+                      onClick={() => bayTimeline.setManualStage(idx)}
+                      onMouseLeave={() => bayTimeline.setManualStage(null)}
+                    >
+                      <div className="sys-node-top">
+                        <span className="sys-node-icon" aria-hidden="true">
+                          <IconComp size={16} />
+                        </span>
+                        <span className="sys-node-step">STAGE {node.step}</span>
+                      </div>
+                      <h3 className="sys-node-title">{node.title}</h3>
+                      <p className="sys-node-caption">{node.caption}</p>
+                      <div className="sys-node-telemetry">{node.telemetry}</div>
+                    </button>
+                    {idx < GARAGE_PIPELINE_NODES.length - 1 ? (
+                      <FlowConnectorArrow
+                        state={
+                          bayTimeline.stage > idx
+                            ? 'completed'
+                            : bayTimeline.stage === idx && bayTimeline.traveling
+                              ? 'traveling'
+                              : 'idle'
+                        }
+                        progress={bayTimeline.stage === idx ? bayTimeline.progress : 0}
+                      />
+                    ) : null}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Kanban Job Board */}
           <div
             className="crm-kanban-board crm-card-br crm-reveal"
             role="img"
             aria-label="Sample job board with four columns: Checked in, In repair, Ready, Delivered"
           >
-            {JOB_BOARD_COLUMNS.map((col) => (
+            {JOB_BOARD_COLUMNS.map((col, colIdx) => (
               <div key={col.id} className="crm-kanban-col">
                 <h4 className="crm-kanban-col-head">
                   <span>{col.title}</span>
@@ -387,7 +429,9 @@ export default function GarageCrmPage() {
                   {col.cards.map((card, idx) => (
                     <div
                       key={idx}
-                      className={`crm-job-card ${card.isHot ? 'crm-card-hot' : ''}`}
+                      className={`crm-job-card ${
+                        (card.isHot || (bayTimeline.stage === colIdx && idx === 0)) ? 'crm-card-hot' : ''
+                      }`}
                     >
                       <span className="crm-card-plate">{card.plate}</span>
                       <strong className="crm-card-car">{card.car}</strong>
@@ -696,7 +740,7 @@ export default function GarageCrmPage() {
 
           {/* Right: 3D Interactive Three.js Cube */}
           <div className="crm-cta-cube-col crm-reveal">
-            <CubeScene />
+            <CubeScene variant="light" />
           </div>
         </div>
       </section>
@@ -710,7 +754,7 @@ export default function GarageCrmPage() {
       )}
 
       {/* Real Site Footer */}
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

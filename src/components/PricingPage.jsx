@@ -1,22 +1,58 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, Zap, Check } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowUpRight, Zap, Check, KeyRound, Cpu, ShieldCheck } from 'lucide-react';
 import Navbar from './Navbar';
 import PixelDigits from './PixelDigits';
 import FAQ from './FAQ';
 import ContactCTA from './ContactCTA';
 import Footer from './Footer';
 import CornerBracket from './CornerBracket';
+import { AnimatedCounter, FlowConnectorArrow } from '../utils/homeAnimations';
+import { useSequentialPipeline } from '../utils/pipelineHook';
 import './PricingPage.css';
+
+const ENGAGEMENT_STEPS = [
+  {
+    step: '01',
+    title: 'Pick Plan or Squad',
+    caption: 'Lifetime POS ($199), Cloud ($20/mo), or Dedicated Team',
+    telemetry: 'ZERO HIDDEN FEES',
+    icon: Zap,
+  },
+  {
+    step: '02',
+    title: '30-Day Setup & Migration',
+    caption: 'Stock sheets, thermal printers & branches configured',
+    telemetry: 'ASSISTED ONBOARDING',
+    icon: Cpu,
+  },
+  {
+    step: '03',
+    title: 'Full Source & Data Ownership',
+    caption: 'Keep local backups, licenses & IP permanently',
+    telemetry: '100% YOUR ASSETS',
+    icon: KeyRound,
+  },
+  {
+    step: '04',
+    title: 'Continuous Support',
+    caption: 'Updates, remote help & 30-day flexible cancellation',
+    telemetry: 'NO LOCK-IN GUARANTEE',
+    icon: ShieldCheck,
+  },
+];
 
 export default function PricingPage() {
   // Center card interactive team configuration (matches Image 1 reference)
   const [engineers, setEngineers] = useState(2); // 1, 2, 3, or 4
   const [addDesigner, setAddDesigner] = useState(false);
+  const flowRef = useRef(null);
+  const engageTimeline = useSequentialPipeline(ENGAGEMENT_STEPS.length, flowRef, 2100);
 
   // Pricing formula for custom squad
   const baseRatePerEngineer = 4500;
   const designerRate = 3500;
   const customMonthlyPrice = engineers * baseRatePerEngineer + (addDesigner ? designerRate : 0);
+  const squadVelocityPct = Math.min(100, engineers * 22 + (addDesigner ? 12 : 0));
 
   useEffect(() => {
     if (window.__lenis) {
@@ -37,10 +73,10 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="pricing-page-root">
+    <div className="pricing-page-root home-chatmate-theme">
       {/* Top Navbar */}
       <div className="page-container" style={{ paddingTop: '16px' }}>
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       {/* =========================================================================
@@ -82,17 +118,17 @@ export default function PricingPage() {
               <div className="prc-stats-strip">
                 <div className="prc-stat-col">
                   <span className="prc-stat-label">MONTHLY FROM</span>
-                  <span className="prc-stat-num prc-stat-accent">$20</span>
+                  <span className="prc-stat-num prc-stat-accent"><AnimatedCounter value={20} prefix="$" /></span>
                 </div>
                 <div className="prc-stat-divider" aria-hidden="true" />
                 <div className="prc-stat-col">
                   <span className="prc-stat-label">ONE-TIME PASS</span>
-                  <span className="prc-stat-num">$199</span>
+                  <span className="prc-stat-num"><AnimatedCounter value={199} prefix="$" /></span>
                 </div>
                 <div className="prc-stat-divider" aria-hidden="true" />
                 <div className="prc-stat-col">
                   <span className="prc-stat-label">SURPRISE FEES</span>
-                  <span className="prc-stat-num">0</span>
+                  <span className="prc-stat-num"><AnimatedCounter value={0} /></span>
                 </div>
               </div>
             </div>
@@ -265,6 +301,17 @@ export default function PricingPage() {
                       </label>
                       <span className="prc-toggle-price">+$3,500</span>
                     </div>
+
+                    {/* Live Squad Sprint Throughput Meter */}
+                    <div className="prc-velocity-meter" aria-label="Estimated sprint throughput">
+                      <div className="prc-velocity-row">
+                        <span>SPRINT VELOCITY</span>
+                        <span>{squadVelocityPct}% CAPACITY</span>
+                      </div>
+                      <div className="prc-velocity-track">
+                        <div className="prc-velocity-fill" style={{ width: `${squadVelocityPct}%` }} />
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -378,6 +425,57 @@ export default function PricingPage() {
           <div className="prc-footer-disclaimer">
             <span>PRICES IN USD. FIXED QUOTES AFTER A FREE SCOPING CALL. NO LOCK-IN: PLANS PAUSE OR CANCEL WITH 30 DAYS NOTICE.</span>
           </div>
+
+          <div className="sys-flow-panel home-reveal" ref={flowRef} aria-label="License and squad onboarding lifecycle">
+            <div className="sys-flow-header">
+              <span className="sys-flow-badge">
+                <span className="sys-live-dot" aria-hidden="true" />
+                <span>HOW BILLING &amp; DELIVERY WORK</span>
+              </span>
+              <span className="sys-flow-meta">
+                Stage {engageTimeline.stage + 1}/4: {ENGAGEMENT_STEPS[engageTimeline.stage]?.title}
+              </span>
+            </div>
+
+            <div className="sys-flow-row">
+              {ENGAGEMENT_STEPS.map((step, idx) => {
+                const IconComp = step.icon;
+                const isActive = engageTimeline.stage === idx;
+                return (
+                  <React.Fragment key={step.step}>
+                    <button
+                      type="button"
+                      className={`sys-flow-node ${isActive ? 'is-active' : ''}`}
+                      onClick={() => engageTimeline.setManualStage(idx)}
+                      onMouseLeave={() => engageTimeline.setManualStage(null)}
+                    >
+                      <div className="sys-node-top">
+                        <span className="sys-node-icon" aria-hidden="true">
+                          <IconComp size={16} />
+                        </span>
+                        <span className="sys-node-step">STEP {step.step}</span>
+                      </div>
+                      <h3 className="sys-node-title">{step.title}</h3>
+                      <p className="sys-node-caption">{step.caption}</p>
+                      <div className="sys-node-telemetry">{step.telemetry}</div>
+                    </button>
+                    {idx < ENGAGEMENT_STEPS.length - 1 ? (
+                      <FlowConnectorArrow
+                        state={
+                          engageTimeline.stage > idx
+                            ? 'completed'
+                            : engageTimeline.stage === idx && engageTimeline.traveling
+                              ? 'traveling'
+                              : 'idle'
+                        }
+                        progress={engageTimeline.stage === idx ? engageTimeline.progress : 0}
+                      />
+                    ) : null}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -389,12 +487,12 @@ export default function PricingPage() {
       {/* =========================================================================
           SECTION 4: CONTACT CTA (Interactive 3D Three.js Cube)
           ========================================================================= */}
-      <ContactCTA />
+      <ContactCTA cubeVariant="light" />
 
       {/* =========================================================================
           SECTION 5: FOOTER
           ========================================================================= */}
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

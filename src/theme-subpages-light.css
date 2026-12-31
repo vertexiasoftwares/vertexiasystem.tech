@@ -1,0 +1,1586 @@
+/* ==========================================================================
+   VERTEXIA SUBPAGES — UNIFIED LIGHT & ROYAL VIOLET THEME + SYSTEM ANIMATIONS
+   Matches Homepage & ChatMate CRM palette (#ffffff, #faf9fd, #f5f3ff,
+   #18181b, #52525b, #eceaf4, #7c3aed) across every product and studio route.
+   ========================================================================== */
+
+/* Shared Overrides when .home-chatmate-theme is on any page root */
+.home-chatmate-theme .c-mark {
+  border-color: rgba(124, 58, 237, 0.42) !important;
+}
+
+.home-chatmate-theme .pxd {
+  --px-light: #18181b;
+  --px-accent: #7c3aed;
+  --px-off: rgba(124, 58, 237, 0.08);
+}
+
+.cm2-nav-shell {
+  background: #ffffff;
+  border-bottom: 1px solid #eceaf4;
+  padding: 0;
+}
+
+/* ==========================================================================
+   SHARED SYSTEM-EXPLANATORY ANIMATION COMPONENTS (.sys-*)
+   Used to visually demonstrate how each software & process system operates.
+   ========================================================================== */
+
+.sys-flow-panel {
+  margin-top: 36px;
+  padding: clamp(20px, 2.5vw, 28px);
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  box-shadow: 0 18px 42px -28px rgba(24, 24, 27, 0.14);
+}
+
+.sys-flow-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sys-flow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #6d28d9;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sys-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7c3aed;
+  box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.65);
+  animation: sysPulseDot 1.8s ease-out infinite;
+}
+
+@keyframes sysPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+}
+
+.sys-flow-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: #52525b;
+  letter-spacing: 0.04em;
+}
+
+.sys-flow-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.sys-flow-node {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+  padding: 16px;
+  border-radius: 12px;
+  background: #faf9fd;
+  border: 1px solid #eceaf4;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sys-flow-node:hover {
+  border-color: #c4b5fd;
+  transform: translateY(-2px);
+}
+
+.sys-flow-node.is-active {
+  background: #ffffff;
+  border-color: #7c3aed;
+  box-shadow: 0 12px 28px -16px rgba(124, 58, 237, 0.45);
+}
+
+.sys-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sys-node-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f5f3ff;
+  color: #7c3aed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.sys-flow-node.is-active .sys-node-icon {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.sys-node-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #71717a;
+}
+
+.sys-flow-node.is-active .sys-node-step {
+  color: #7c3aed;
+}
+
+.sys-node-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 4px 0 0;
+}
+
+.sys-node-caption {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #52525b;
+  margin: 0;
+}
+
+.sys-node-telemetry {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed #e4dff5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #6d28d9;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .sys-flow-row {
+    flex-direction: column;
+  }
+  .sys-flow-row .hm-seq-arrow {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   PHARMACY POS PAGE (/products/pharmacy-pos) — LIGHT VIOLET THEME
+   ========================================================================== */
+
+.phm-page-root.home-chatmate-theme {
+  --phm-k: #ffffff;
+  --phm-c: #faf9fd;
+  --phm-p: #7c3aed;
+  --phm-p-dark: #6d28d9;
+  --phm-d: #52525b;
+  --phm-ln: #eceaf4;
+  --phm-lc: #eceaf4;
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-hero-sec {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(167, 139, 250, 0.2), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(124, 58, 237, 0.08), transparent 42%),
+    #ffffff;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.phm-page-root.home-chatmate-theme .phm-h1,
+.phm-page-root.home-chatmate-theme .phm-sec-dark .phm-h2,
+.phm-page-root.home-chatmate-theme .phm-sec-light .phm-h2 {
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-h1 em,
+.phm-page-root.home-chatmate-theme .phm-sec-dark .phm-h2 em,
+.phm-page-root.home-chatmate-theme .phm-sec-light .phm-h2 em {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.phm-page-root.home-chatmate-theme .phm-lead,
+.phm-page-root.home-chatmate-theme .phm-head-p,
+.phm-page-root.home-chatmate-theme .phm-eb,
+.phm-page-root.home-chatmate-theme .phm-stat-label {
+  color: #52525b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-sec-dark {
+  background-color: #ffffff;
+  color: #18181b;
+  border-top: 1px solid #eceaf4;
+}
+
+.phm-page-root.home-chatmate-theme .phm-sec-light {
+  background-color: #faf9fd;
+  color: #18181b;
+  border-top: 1px solid #eceaf4;
+}
+
+.phm-page-root.home-chatmate-theme .phm-stats-row {
+  border-top: 1px solid #eceaf4;
+}
+
+.phm-page-root.home-chatmate-theme .phm-stat-val {
+  color: #7c3aed;
+}
+
+.phm-page-root.home-chatmate-theme .phm-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.phm-page-root.home-chatmate-theme .phm-btn:hover {
+  background: #6d28d9;
+  box-shadow: 0 12px 24px -10px rgba(124, 58, 237, 0.55);
+}
+
+.phm-page-root.home-chatmate-theme .phm-btn i {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.phm-page-root.home-chatmate-theme .phm-btn-outline {
+  background: #ffffff;
+  color: #18181b;
+  box-shadow: inset 0 0 0 1px #e4dff5;
+}
+
+.phm-page-root.home-chatmate-theme .phm-btn-outline:hover {
+  background: #f5f3ff;
+  color: #6d28d9;
+  box-shadow: inset 0 0 0 1px #c4b5fd;
+}
+
+.phm-page-root.home-chatmate-theme .phm-btn-outline i {
+  background: #f5f3ff;
+  color: #7c3aed;
+  box-shadow: none;
+}
+
+.phm-page-root.home-chatmate-theme .phm-btn-br::before,
+.phm-page-root.home-chatmate-theme .phm-card-br::before {
+  color: rgba(124, 58, 237, 0.38);
+}
+
+/* Light Pixel Medical Cross */
+.phm-page-root.home-chatmate-theme .phm-pixel-cross .px-on {
+  background-color: #18181b;
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.16);
+}
+
+.phm-page-root.home-chatmate-theme .phm-pixel-cross .px-v {
+  background-color: #7c3aed;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.42);
+}
+
+.phm-page-root.home-chatmate-theme .phm-cross-ambient {
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.28) 0%, transparent 70%);
+}
+
+/* Chapters & Demo Player */
+.phm-page-root.home-chatmate-theme .phm-player-box {
+  background: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 0;
+  box-shadow: 0 24px 56px -24px rgba(24, 24, 27, 0.24);
+}
+
+.phm-page-root.home-chatmate-theme .phm-video-inner-container,
+.crm-page-root.home-chatmate-theme .crm-video-inner-container {
+  aspect-ratio: 16 / 9;
+  background: transparent;
+}
+
+.phm-yt-iframe,
+.crm-yt-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.phm-yt-thumb,
+.crm-yt-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.phm-page-root.home-chatmate-theme .phm-play-circle {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.phm-page-root.home-chatmate-theme .phm-chapter-btn {
+  border-bottom-color: #eceaf4;
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-chapter-btn:first-child {
+  border-top-color: #eceaf4;
+}
+
+.phm-page-root.home-chatmate-theme .phm-chapter-btn .ch-desc {
+  color: #52525b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-chapter-btn.active {
+  background: #f5f3ff;
+  box-shadow: inset 3px 0 #7c3aed;
+}
+
+.phm-page-root.home-chatmate-theme .phm-chapter-btn.active .ch-num,
+.phm-page-root.home-chatmate-theme .phm-chapter-btn:hover .ch-num {
+  color: #7c3aed;
+}
+
+/* Workflow, Feature Cards, Pricing Cards & FAQ */
+.phm-page-root.home-chatmate-theme .phm-flow-grid {
+  border-top-color: #eceaf4;
+}
+
+.phm-page-root.home-chatmate-theme .phm-flow-step + .phm-flow-step {
+  border-left-color: #eceaf4;
+}
+
+.phm-page-root.home-chatmate-theme .phm-flow-title,
+.phm-page-root.home-chatmate-theme .phm-card-light .phm-card-title,
+.phm-page-root.home-chatmate-theme .phm-price-light .phm-price-title,
+.phm-page-root.home-chatmate-theme .phm-price-light .phm-price-amount {
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-flow-desc,
+.phm-page-root.home-chatmate-theme .phm-card-light .phm-card-desc,
+.phm-page-root.home-chatmate-theme .phm-tick-list li {
+  color: #3f3f46;
+}
+
+.phm-page-root.home-chatmate-theme .phm-card-light,
+.phm-page-root.home-chatmate-theme .phm-price-light {
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  border-radius: 16px;
+}
+
+.phm-page-root.home-chatmate-theme .phm-card-dark,
+.phm-page-root.home-chatmate-theme .phm-price-dark {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #6d28d9;
+}
+
+.phm-page-root.home-chatmate-theme .phm-card-dark .phm-card-tag,
+.phm-page-root.home-chatmate-theme .phm-price-dark .phm-price-tag {
+  color: #ddd6fe;
+}
+
+.phm-page-root.home-chatmate-theme .phm-card-dark .phm-card-desc,
+.phm-page-root.home-chatmate-theme .phm-price-dark .phm-price-sub,
+.phm-page-root.home-chatmate-theme .phm-price-dark .phm-price-amount small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.phm-page-root.home-chatmate-theme .phm-price-dark .phm-btn {
+  background: #ffffff;
+  color: #4c1d95;
+}
+
+.phm-page-root.home-chatmate-theme .phm-price-dark .phm-btn i {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.phm-page-root.home-chatmate-theme .phm-terminal-box {
+  background: #18181b;
+  color: #f4f4f5;
+  border: 1px solid #27272a;
+  border-radius: 14px;
+}
+
+.phm-page-root.home-chatmate-theme .phm-faq-btn {
+  background: #faf9fd;
+  border-color: #eceaf4;
+  color: #3f3f46;
+}
+
+.phm-page-root.home-chatmate-theme .phm-faq-btn.active {
+  background: #f5f3ff;
+  box-shadow: inset 3px 0 #7c3aed;
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-faq-btn .faq-num {
+  color: #7c3aed;
+}
+
+.phm-page-root.home-chatmate-theme .phm-closing-cta-sec {
+  background: linear-gradient(180deg, #faf9fd 0%, #f5f3ff 100%);
+  border-top: 1px solid #eceaf4;
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-closing-cta-sec .phm-h2 {
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-closing-cta-sec .phm-h2 em {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.phm-page-root.home-chatmate-theme .phm-cta-desc {
+  color: #52525b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-email-input {
+  background: #ffffff;
+  border: 1px solid #e4dff5;
+  color: #18181b;
+}
+
+.phm-page-root.home-chatmate-theme .phm-flow-num,
+.phm-page-root.home-chatmate-theme .phm-card-light .phm-card-tag,
+.phm-page-root.home-chatmate-theme .phm-price-light .phm-price-tag {
+  color: #7c3aed;
+}
+
+.phm-page-root.home-chatmate-theme .phm-flow-corner,
+.phm-page-root.home-chatmate-theme .phm-ticker-bar i,
+.phm-page-root.home-chatmate-theme .phm-price-light .phm-price-bullets li::before,
+.phm-page-root.home-chatmate-theme .phm-tick-list li::before {
+  background: #7c3aed;
+}
+
+.phm-page-root.home-chatmate-theme .phm-price-dark .phm-price-bullets li::before {
+  background: #ddd6fe;
+}
+
+.phm-page-root.home-chatmate-theme .phm-price-light .phm-price-amount small {
+  color: #71717a;
+}
+
+.phm-page-root.home-chatmate-theme .phm-price-light .phm-price-bullets li {
+  color: #3f3f46;
+}
+
+.phm-page-root.home-chatmate-theme .phm-price-dark .phm-price-bullets li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.phm-page-root.home-chatmate-theme .phm-pricing-footnote {
+  color: #71717a;
+}
+
+.phm-page-root.home-chatmate-theme .phm-download-toast {
+  background: #18181b;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.phm-page-root.home-chatmate-theme .phm-toast-icon {
+  color: #a78bfa;
+}
+
+/* ==========================================================================
+   GARAGE CRM PAGE (/products/garage-crm) — LIGHT VIOLET THEME
+   ========================================================================== */
+
+.crm-page-root.home-chatmate-theme {
+  --crm-k: #ffffff;
+  --crm-c: #faf9fd;
+  --crm-p: #7c3aed;
+  --crm-p-dark: #6d28d9;
+  --crm-d: #52525b;
+  --crm-ln: #eceaf4;
+  --crm-lc: #eceaf4;
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-hero-sec {
+  background:
+    radial-gradient(circle at 84% 18%, rgba(167, 139, 250, 0.2), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(124, 58, 237, 0.08), transparent 42%),
+    #ffffff;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-h1,
+.crm-page-root.home-chatmate-theme .crm-sec-dark .crm-h2,
+.crm-page-root.home-chatmate-theme .crm-sec-light .crm-h2 {
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-h1 em,
+.crm-page-root.home-chatmate-theme .crm-sec-dark .crm-h2 em,
+.crm-page-root.home-chatmate-theme .crm-sec-light .crm-h2 em {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.crm-page-root.home-chatmate-theme .crm-lead,
+.crm-page-root.home-chatmate-theme .crm-head-p,
+.crm-page-root.home-chatmate-theme .crm-eb,
+.crm-page-root.home-chatmate-theme .crm-stat-label {
+  color: #52525b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-sec-dark {
+  background-color: #ffffff;
+  color: #18181b;
+  border-top: 1px solid #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-sec-light {
+  background-color: #faf9fd;
+  color: #18181b;
+  border-top: 1px solid #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-stats-row {
+  border-top-color: #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-stat-val {
+  color: #7c3aed;
+}
+
+.crm-page-root.home-chatmate-theme .crm-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.crm-page-root.home-chatmate-theme .crm-btn:hover {
+  background: #6d28d9;
+  box-shadow: 0 12px 24px -10px rgba(124, 58, 237, 0.55);
+}
+
+.crm-page-root.home-chatmate-theme .crm-btn i {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.crm-page-root.home-chatmate-theme .crm-btn-outline {
+  background: #ffffff;
+  color: #18181b;
+  box-shadow: inset 0 0 0 1px #e4dff5;
+}
+
+.crm-page-root.home-chatmate-theme .crm-btn-outline:hover {
+  background: #f5f3ff;
+  color: #6d28d9;
+  box-shadow: inset 0 0 0 1px #c4b5fd;
+}
+
+.crm-page-root.home-chatmate-theme .crm-btn-outline i {
+  background: #f5f3ff;
+  color: #7c3aed;
+  box-shadow: none;
+}
+
+.crm-page-root.home-chatmate-theme .crm-btn-br::before,
+.crm-page-root.home-chatmate-theme .crm-card-br::before {
+  color: rgba(124, 58, 237, 0.38);
+}
+
+/* Light-Theme Pixel Sports Car */
+.crm-page-root.home-chatmate-theme .pxcar {
+  filter: drop-shadow(0 24px 40px rgba(124, 58, 237, 0.2));
+}
+
+.crm-page-root.home-chatmate-theme .pxcar .cell-cream {
+  background-color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .pxcar .cell-mid {
+  background-color: #3f3f46;
+}
+
+.crm-page-root.home-chatmate-theme .pxcar .cell-muted {
+  background-color: #71717a;
+}
+
+.crm-page-root.home-chatmate-theme .pxcar .cell-glass {
+  background-color: #c4b5fd;
+}
+
+.crm-page-root.home-chatmate-theme .pxcar .cell-purple {
+  background-color: #7c3aed;
+  box-shadow: 0 0 4px rgba(124, 58, 237, 0.7);
+}
+
+.crm-page-root.home-chatmate-theme .pxcar .cell-underglow {
+  background-color: #a78bfa;
+  box-shadow: 0 0 6px rgba(167, 139, 250, 0.75);
+}
+
+/* Video & Chapters */
+.crm-page-root.home-chatmate-theme .crm-player-box {
+  background: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 0;
+  box-shadow: 0 24px 56px -24px rgba(24, 24, 27, 0.24);
+}
+
+.crm-page-root.home-chatmate-theme .crm-play-circle {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.crm-page-root.home-chatmate-theme .crm-chapter-btn {
+  border-bottom-color: #eceaf4;
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-chapter-btn:first-child {
+  border-top-color: #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-chapter-btn .ch-desc {
+  color: #52525b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-chapter-btn.active {
+  background: #f5f3ff;
+  box-shadow: inset 3px 0 #7c3aed;
+}
+
+.crm-page-root.home-chatmate-theme .crm-chapter-btn.active .ch-num,
+.crm-page-root.home-chatmate-theme .crm-chapter-btn:hover .ch-num {
+  color: #7c3aed;
+}
+
+/* Kanban Board in Light Theme */
+.crm-page-root.home-chatmate-theme .crm-kanban-board {
+  background: #faf9fd;
+  color: #18181b;
+  border: 1px solid #e4dff5;
+  border-radius: 16px;
+}
+
+.crm-page-root.home-chatmate-theme .crm-kanban-col + .crm-kanban-col {
+  border-left-color: #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-kanban-col-head {
+  color: #52525b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-kanban-col-head b {
+  color: #7c3aed;
+}
+
+.crm-page-root.home-chatmate-theme .crm-job-card {
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  border-radius: 12px;
+  color: #18181b;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.crm-page-root.home-chatmate-theme .crm-job-card.crm-card-hot {
+  border-color: #7c3aed;
+  box-shadow: inset 3px 0 #7c3aed, 0 12px 24px -14px rgba(124, 58, 237, 0.35);
+}
+
+.crm-page-root.home-chatmate-theme .crm-card-plate {
+  color: #7c3aed;
+}
+
+.crm-page-root.home-chatmate-theme .crm-card-details {
+  color: #52525b;
+}
+
+/* Workflow, Features, Pricing & FAQ */
+.crm-page-root.home-chatmate-theme .crm-flow-grid {
+  border-top-color: #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-flow-step + .crm-flow-step {
+  border-left-color: #eceaf4;
+}
+
+.crm-page-root.home-chatmate-theme .crm-flow-title,
+.crm-page-root.home-chatmate-theme .crm-card-light .crm-feat-title,
+.crm-page-root.home-chatmate-theme .crm-price-light .crm-price-title,
+.crm-page-root.home-chatmate-theme .crm-price-light .crm-price-amount {
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-flow-desc,
+.crm-page-root.home-chatmate-theme .crm-card-light .crm-feat-desc,
+.crm-page-root.home-chatmate-theme .crm-tick-list li {
+  color: #3f3f46;
+}
+
+.crm-page-root.home-chatmate-theme .crm-card-light,
+.crm-page-root.home-chatmate-theme .crm-price-light {
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  border-radius: 16px;
+}
+
+.crm-page-root.home-chatmate-theme .crm-card-dark,
+.crm-page-root.home-chatmate-theme .crm-price-dark {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #6d28d9;
+}
+
+.crm-page-root.home-chatmate-theme .crm-card-dark .crm-card-tag,
+.crm-page-root.home-chatmate-theme .crm-price-dark .crm-price-tag {
+  color: #ddd6fe;
+}
+
+.crm-page-root.home-chatmate-theme .crm-card-dark .crm-feat-desc,
+.crm-page-root.home-chatmate-theme .crm-price-dark .crm-price-sub,
+.crm-page-root.home-chatmate-theme .crm-price-dark .crm-price-amount small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.crm-page-root.home-chatmate-theme .crm-price-dark .crm-btn {
+  background: #ffffff;
+  color: #4c1d95;
+}
+
+.crm-page-root.home-chatmate-theme .crm-price-dark .crm-btn i {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.crm-page-root.home-chatmate-theme .crm-terminal-box {
+  background: #18181b;
+  color: #f4f4f5;
+  border: 1px solid #27272a;
+  border-radius: 14px;
+}
+
+.crm-page-root.home-chatmate-theme .crm-faq-btn {
+  background: #ffffff;
+  border-color: #eceaf4;
+  color: #3f3f46;
+}
+
+.crm-page-root.home-chatmate-theme .crm-faq-btn.active {
+  background: #f5f3ff;
+  box-shadow: inset 3px 0 #7c3aed;
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-faq-btn .faq-num {
+  color: #7c3aed;
+}
+
+.crm-page-root.home-chatmate-theme .crm-closing-cta-sec {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  border-top: 1px solid #eceaf4;
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-closing-cta-sec .crm-h2 {
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-closing-cta-sec .crm-h2 em {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.crm-page-root.home-chatmate-theme .crm-cta-desc {
+  color: #52525b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-email-input {
+  background: #ffffff;
+  border: 1px solid #e4dff5;
+  color: #18181b;
+}
+
+.crm-page-root.home-chatmate-theme .crm-flow-num,
+.crm-page-root.home-chatmate-theme .crm-card-light .crm-card-tag,
+.crm-page-root.home-chatmate-theme .crm-price-light .crm-price-tag {
+  color: #7c3aed;
+}
+
+.crm-page-root.home-chatmate-theme .crm-flow-corner,
+.crm-page-root.home-chatmate-theme .crm-ticker-bar i,
+.crm-page-root.home-chatmate-theme .crm-price-light .crm-price-bullets li::before,
+.crm-page-root.home-chatmate-theme .crm-tick-list li::before {
+  background: #7c3aed;
+}
+
+.crm-page-root.home-chatmate-theme .crm-price-dark .crm-price-bullets li::before {
+  background: #ddd6fe;
+}
+
+.crm-page-root.home-chatmate-theme .crm-price-light .crm-price-amount small {
+  color: #71717a;
+}
+
+.crm-page-root.home-chatmate-theme .crm-price-light .crm-price-bullets li {
+  color: #3f3f46;
+}
+
+.crm-page-root.home-chatmate-theme .crm-price-dark .crm-price-bullets li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.crm-page-root.home-chatmate-theme .crm-pricing-footnote,
+.crm-page-root.home-chatmate-theme .crm-board-footnote {
+  color: #71717a;
+}
+
+.crm-page-root.home-chatmate-theme .crm-download-toast {
+  background: #18181b;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.crm-page-root.home-chatmate-theme .crm-toast-icon {
+  color: #a78bfa;
+}
+
+/* ==========================================================================
+   PROCESS & PRICING SHARED HERO + SPECIFIC SECTIONS — LIGHT VIOLET THEME
+   ========================================================================== */
+
+.process-page-root.home-chatmate-theme,
+.pricing-page-root.home-chatmate-theme {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.process-page-root.home-chatmate-theme .prc-hero-section,
+.pricing-page-root.home-chatmate-theme .prc-hero-section {
+  background:
+    radial-gradient(circle at 82% 16%, rgba(167, 139, 250, 0.2), transparent 46%),
+    radial-gradient(circle at 12% 84%, rgba(124, 58, 237, 0.07), transparent 44%),
+    #ffffff;
+}
+
+.process-page-root.home-chatmate-theme .prc-hero-glow,
+.pricing-page-root.home-chatmate-theme .prc-hero-glow {
+  background: radial-gradient(
+    closest-side circle at 50% 50%,
+    rgba(124, 58, 237, 0.16) 0%,
+    rgba(167, 139, 250, 0.1) 45%,
+    transparent 100%
+  );
+}
+
+.process-page-root.home-chatmate-theme .prc-breadcrumb,
+.pricing-page-root.home-chatmate-theme .prc-breadcrumb,
+.process-page-root.home-chatmate-theme .prc-eyebrow,
+.pricing-page-root.home-chatmate-theme .prc-eyebrow,
+.process-page-root.home-chatmate-theme .prc-stat-label,
+.pricing-page-root.home-chatmate-theme .prc-stat-label {
+  color: #52525b;
+}
+
+.process-page-root.home-chatmate-theme .prc-eyebrow-dot,
+.pricing-page-root.home-chatmate-theme .prc-eyebrow-dot {
+  background: #7c3aed;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.45);
+}
+
+.process-page-root.home-chatmate-theme .prc-eyebrow-bracket,
+.pricing-page-root.home-chatmate-theme .prc-eyebrow-bracket {
+  color: #7c3aed;
+}
+
+.process-page-root.home-chatmate-theme .prc-hero-title,
+.pricing-page-root.home-chatmate-theme .prc-hero-title,
+.process-page-root.home-chatmate-theme .prc-stat-num,
+.pricing-page-root.home-chatmate-theme .prc-stat-num {
+  color: #18181b;
+}
+
+.process-page-root.home-chatmate-theme .prc-hero-accent,
+.pricing-page-root.home-chatmate-theme .prc-hero-accent,
+.process-page-root.home-chatmate-theme .prc-stat-accent,
+.pricing-page-root.home-chatmate-theme .prc-stat-accent {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.process-page-root.home-chatmate-theme .prc-hero-sub,
+.pricing-page-root.home-chatmate-theme .prc-hero-sub {
+  color: #52525b;
+}
+
+.process-page-root.home-chatmate-theme .prc-stats-strip,
+.pricing-page-root.home-chatmate-theme .prc-stats-strip {
+  border-top-color: #eceaf4;
+}
+
+.process-page-root.home-chatmate-theme .prc-stat-divider,
+.pricing-page-root.home-chatmate-theme .prc-stat-divider {
+  background-color: #eceaf4;
+}
+
+/* Process Page Phases Section */
+.process-page-root.home-chatmate-theme .prc-phases-section {
+  background-color: #faf9fd;
+  border-top-color: #eceaf4;
+}
+
+.process-page-root.home-chatmate-theme .prc-phase-flag {
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.45);
+}
+
+.process-page-root.home-chatmate-theme .prc-phase-row {
+  border-top-color: #eceaf4;
+  border-radius: 12px;
+  padding-inline: 18px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.process-page-root.home-chatmate-theme .prc-phase-row.is-active-phase {
+  background-color: #ffffff;
+  box-shadow: 0 12px 28px -18px rgba(124, 58, 237, 0.32);
+}
+
+.process-page-root.home-chatmate-theme .prc-phase-tag {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+/* Pricing Page Cards & Featured Card */
+.pricing-page-root.home-chatmate-theme .prc-plans-section {
+  background-color: #faf9fd;
+  border-top: 1px solid #eceaf4;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-phase-dot,
+.pricing-page-root.home-chatmate-theme .prc-feat-bullet {
+  background: #7c3aed;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-phase-bracket,
+.pricing-page-root.home-chatmate-theme .prc-card-index {
+  color: #7c3aed;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-sprint-badge {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-sprint-badge-icon {
+  color: #7c3aed;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-card-light {
+  background: #ffffff;
+  border-color: #eceaf4;
+  border-radius: 16px;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-card-featured {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #7c3aed 100%);
+  border: 1px solid #7c3aed;
+  border-radius: 16px;
+  box-shadow: 0 24px 56px -22px rgba(76, 29, 149, 0.52);
+}
+
+.pricing-page-root.home-chatmate-theme .prc-card-badge-right {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.pricing-page-root.home-chatmate-theme .prc-card-index.accent {
+  color: #ddd6fe;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-interactive-panel {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-panel-label,
+.pricing-page-root.home-chatmate-theme .prc-panel-val,
+.pricing-page-root.home-chatmate-theme .prc-toggle-price {
+  color: #ffffff;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-slider-input::-webkit-slider-thumb {
+  background: #ffffff;
+  border-color: #6d28d9;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.pricing-page-root.home-chatmate-theme .step-dot.active {
+  background: #ffffff;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-toggle-checkbox:checked + .prc-toggle-custom {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #6d28d9;
+  box-shadow: none;
+}
+
+.pricing-page-root.home-chatmate-theme .bullet-purple {
+  background: #ddd6fe;
+  box-shadow: none;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-btn-light {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #18181b;
+  border-radius: 10px;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-btn-light:hover {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-btn-icon-box {
+  background: #7c3aed;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.pricing-page-root.home-chatmate-theme .prc-btn-accent {
+  background: #ffffff;
+  color: #4c1d95;
+  border-color: #ffffff;
+  border-radius: 10px;
+}
+
+.pricing-page-root.home-chatmate-theme .box-accent {
+  background: #6d28d9;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+/* Live Sprint Capacity Gauge on Pricing Center Card */
+.prc-velocity-meter {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prc-velocity-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.prc-velocity-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.prc-velocity-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ddd6fe 0%, #ffffff 100%);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   ABOUT PAGE (/about) — LIGHT VIOLET THEME
+   ========================================================================== */
+
+.about-page-root.home-chatmate-theme {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.about-page-root.home-chatmate-theme .abt-hero-glow {
+  background: radial-gradient(circle at 40% 30%, rgba(167, 139, 250, 0.2) 0%, transparent 72%);
+}
+
+.about-page-root.home-chatmate-theme .abt-eyebrow,
+.about-page-root.home-chatmate-theme .abt-sub-text,
+.about-page-root.home-chatmate-theme .abt-stat-label,
+.about-page-root.home-chatmate-theme .abt-photo-caption {
+  color: #52525b;
+}
+
+.about-page-root.home-chatmate-theme .abt-eyebrow-dot {
+  background: #7c3aed;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.45);
+}
+
+.about-page-root.home-chatmate-theme .abt-hero-title,
+.about-page-root.home-chatmate-theme .abt-stat-num {
+  color: #18181b;
+}
+
+.about-page-root.home-chatmate-theme .abt-hero-title-accent,
+.about-page-root.home-chatmate-theme .abt-timeline-accent {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.about-page-root.home-chatmate-theme .abt-lead-text {
+  color: #27272a;
+}
+
+.about-page-root.home-chatmate-theme .abt-photo-frame {
+  background: #faf9fd;
+  border: 1px solid #e4dff5;
+  border-radius: 16px;
+  box-shadow: 0 24px 52px -24px rgba(76, 29, 149, 0.22);
+}
+
+.about-page-root.home-chatmate-theme .abt-stats-row {
+  border-top-color: #eceaf4;
+}
+
+.about-page-root.home-chatmate-theme .abt-rules-section {
+  background-color: #faf9fd;
+  border-top: 1px solid #eceaf4;
+}
+
+.about-page-root.home-chatmate-theme .abt-rule-card {
+  border-radius: 16px;
+  border-color: #eceaf4;
+}
+
+.about-page-root.home-chatmate-theme .abt-rule-card:hover {
+  border-color: #7c3aed;
+  box-shadow: 0 20px 44px -22px rgba(124, 58, 237, 0.3);
+}
+
+.about-page-root.home-chatmate-theme .abt-rule-card:hover .abt-rule-square {
+  background-color: #7c3aed;
+}
+
+.about-page-root.home-chatmate-theme .abt-timeline-section {
+  background-color: #ffffff;
+  border-top: 1px solid #eceaf4;
+  padding-top: clamp(72px, 8vw, 110px);
+}
+
+.about-page-root.home-chatmate-theme .abt-milestone-dot {
+  border-color: #ffffff;
+}
+
+.about-page-root.home-chatmate-theme .abt-milestone.is-active .abt-milestone-dot,
+.about-page-root.home-chatmate-theme .abt-milestone:hover .abt-milestone-dot {
+  background: #7c3aed;
+  box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.16);
+  transform: scale(1.25);
+}
+
+.about-page-root.home-chatmate-theme .abt-milestone.is-current .abt-milestone-year,
+.about-page-root.home-chatmate-theme .abt-milestone.is-active .abt-milestone-year {
+  color: #7c3aed;
+}
+
+.about-page-root.home-chatmate-theme .abt-proof-section {
+  background-color: #faf9fd;
+  color: #18181b;
+  border-top: 1px solid #eceaf4;
+}
+
+.about-page-root.home-chatmate-theme .abt-proof-title {
+  color: #18181b;
+}
+
+.about-page-root.home-chatmate-theme .abt-client-tab {
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  border-radius: 12px;
+  color: #52525b;
+}
+
+.about-page-root.home-chatmate-theme .abt-client-tab:hover {
+  background: #f5f3ff;
+  color: #18181b;
+}
+
+.about-page-root.home-chatmate-theme .abt-client-tab.is-active {
+  background: #f5f3ff;
+  border-color: #7c3aed;
+  color: #18181b;
+}
+
+.about-page-root.home-chatmate-theme .abt-client-tab.is-active .abt-tab-cat {
+  color: #7c3aed;
+}
+
+.about-page-root.home-chatmate-theme .abt-quote-terminal {
+  background: #18181b;
+  border-radius: 16px;
+}
+
+/* ==========================================================================
+   CONTACT PAGE (/contact) — LIGHT VIOLET THEME
+   ========================================================================== */
+
+.vxc-root.home-chatmate-theme {
+  --vxc-bg: #ffffff;
+  --vxc-field: #faf9fd;
+  --vxc-line: #e4dff5;
+  --vxc-accent: #7c3aed;
+  --vxc-text: #18181b;
+  --vxc-muted: #52525b;
+  --vxc-label: #52525b;
+  background: #ffffff;
+  color: #18181b;
+}
+
+.vxc-root.home-chatmate-theme::before {
+  background: radial-gradient(ellipse 60% 75% at 14% 0%, rgba(167, 139, 250, 0.2), rgba(124, 58, 237, 0.08) 48%, transparent 75%);
+}
+
+.vxc-root.home-chatmate-theme .vxc-title {
+  color: #18181b;
+}
+
+.vxc-root.home-chatmate-theme .vxc-title-accent {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.vxc-root.home-chatmate-theme .vxc-field {
+  background: #faf9fd;
+  border: 1px solid #e4dff5;
+  border-radius: 12px;
+}
+
+.vxc-root.home-chatmate-theme .vxc-field:focus-within {
+  background: #ffffff;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.vxc-root.home-chatmate-theme .vxc-input,
+.vxc-root.home-chatmate-theme .vxc-select,
+.vxc-root.home-chatmate-theme .vxc-textarea,
+.vxc-root.home-chatmate-theme .vxc-mail,
+.vxc-root.home-chatmate-theme .vxc-meta-val,
+.vxc-root.home-chatmate-theme .vxc-clock,
+.vxc-root.home-chatmate-theme .vxc-step-title {
+  color: #18181b;
+}
+
+.vxc-root.home-chatmate-theme .vxc-input::placeholder,
+.vxc-root.home-chatmate-theme .vxc-textarea::placeholder {
+  color: #a1a1aa;
+}
+
+.vxc-root.home-chatmate-theme .vxc-submit {
+  background: #7c3aed;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.vxc-root.home-chatmate-theme .vxc-submit:hover {
+  background: #6d28d9;
+  box-shadow: 0 12px 24px -10px rgba(124, 58, 237, 0.55);
+}
+
+.vxc-root.home-chatmate-theme .vxc-submit-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.vxc-root.home-chatmate-theme .vxc-divider {
+  background: #eceaf4;
+}
+
+.vxc-root.home-chatmate-theme .vxc-step {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.vxc-root.home-chatmate-theme .vxc-step.is-active-step {
+  background: #faf9fd;
+  border-color: #ddd6fe;
+}
+
+.vxc-root.home-chatmate-theme .vxc-success {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   LEGAL PAGES (/privacy-policy, /terms-and-conditions) — LIGHT VIOLET THEME
+   ========================================================================== */
+
+.legal-page-root.home-chatmate-theme {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.legal-page-root.home-chatmate-theme .lg-hero-sec {
+  background:
+    radial-gradient(circle at 84% 16%, rgba(167, 139, 250, 0.18), transparent 46%),
+    #ffffff;
+  border-bottom-color: #eceaf4;
+}
+
+.legal-page-root.home-chatmate-theme .lg-hero-glow {
+  background: radial-gradient(closest-side circle at 50% 50%, rgba(124, 58, 237, 0.16) 0%, transparent 100%);
+}
+
+.legal-page-root.home-chatmate-theme .lg-hero-title,
+.legal-page-root.home-chatmate-theme .lg-meta-value {
+  color: #18181b;
+}
+
+.legal-page-root.home-chatmate-theme .lg-hero-accent {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.legal-page-root.home-chatmate-theme .lg-hero-sub,
+.legal-page-root.home-chatmate-theme .lg-breadcrumb a,
+.legal-page-root.home-chatmate-theme .lg-eyebrow {
+  color: #52525b;
+}
+
+.legal-page-root.home-chatmate-theme .lg-eyebrow-dot {
+  background-color: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.45);
+}
+
+.legal-page-root.home-chatmate-theme .lg-meta-strip {
+  border-top-color: #eceaf4;
+}
+
+.legal-page-root.home-chatmate-theme .lg-meta-link,
+.legal-page-root.home-chatmate-theme .lg-breadcrumb a:hover,
+.legal-page-root.home-chatmate-theme .lg-toc-num,
+.legal-page-root.home-chatmate-theme .lg-clause-num,
+.legal-page-root.home-chatmate-theme .lg-toc-link:hover {
+  color: #7c3aed;
+}
+
+.legal-page-root.home-chatmate-theme .lg-body-sec {
+  background-color: #faf9fd;
+  color: #18181b;
+}
+
+.legal-page-root.home-chatmate-theme .lg-toc-card,
+.legal-page-root.home-chatmate-theme .lg-switcher-card,
+.legal-page-root.home-chatmate-theme .lg-clause-card {
+  border-radius: 16px;
+  border-color: #eceaf4;
+}
+
+.legal-page-root.home-chatmate-theme .lg-switch-link.is-active {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+  border-radius: 8px;
+}
+
+.legal-page-root.home-chatmate-theme .lg-help-box {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+  border-radius: 18px;
+  border: 0;
+}
+
+.legal-page-root.home-chatmate-theme .lg-help-eyebrow {
+  color: #ddd6fe;
+}
+
+.legal-page-root.home-chatmate-theme .lg-help-desc {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.legal-page-root.home-chatmate-theme .lg-help-btn {
+  background: #ffffff;
+  color: #4c1d95;
+  border-radius: 10px;
+}
+
+.legal-page-root.home-chatmate-theme .lg-help-arrow {
+  background: #6d28d9;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   404 & DOWNLOAD PAGES (/404, /download/*) — LIGHT VIOLET THEME
+   ========================================================================== */
+
+.nf-page-root.home-chatmate-theme,
+.dl-page-root.home-chatmate-theme {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.nf-page-root.home-chatmate-theme .nf-main-sec,
+.dl-page-root.home-chatmate-theme .dl-main-sec {
+  background:
+    radial-gradient(55% 50% at 50% 40%, rgba(167, 139, 250, 0.2), rgba(124, 58, 237, 0.06) 50%, transparent 75%),
+    #ffffff;
+}
+
+.nf-page-root.home-chatmate-theme .nf-title,
+.dl-page-root.home-chatmate-theme .dl-h1,
+.dl-page-root.home-chatmate-theme .dl-desc strong {
+  color: #18181b;
+}
+
+.nf-page-root.home-chatmate-theme .nf-title em,
+.dl-page-root.home-chatmate-theme .dl-h1 em {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.nf-page-root.home-chatmate-theme .nf-desc,
+.nf-page-root.home-chatmate-theme .nf-eb,
+.dl-page-root.home-chatmate-theme .dl-desc {
+  color: #52525b;
+}
+
+.nf-page-root.home-chatmate-theme .nf-btn,
+.dl-page-root.home-chatmate-theme .dl-btn-primary {
+  background: #7c3aed;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.nf-page-root.home-chatmate-theme .nf-btn i {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.nf-page-root.home-chatmate-theme .nf-btn-outline,
+.dl-page-root.home-chatmate-theme .dl-btn-back {
+  background: #ffffff;
+  color: #18181b;
+  box-shadow: inset 0 0 0 1px #e4dff5;
+  border-radius: 10px;
+}
+
+.nf-page-root.home-chatmate-theme .nf-directory-card,
+.dl-page-root.home-chatmate-theme .dl-card {
+  background: #faf9fd;
+  border: 1px solid #e4dff5;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px -24px rgba(24, 24, 27, 0.16);
+}
+
+.nf-page-root.home-chatmate-theme .nf-dir-links a {
+  color: #18181b;
+}
+
+.nf-page-root.home-chatmate-theme .nf-dir-links a:hover,
+.dl-page-root.home-chatmate-theme .dl-eb {
+  color: #7c3aed;
+}
+
+.dl-page-root.home-chatmate-theme .dl-meta-pill {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #4c1d95;
+  border-radius: 999px;
+}
+
+.dl-transfer-progress {
+  width: 100%;
+  height: 6px;
+  background: #e9e5f5;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.dl-transfer-bar {
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #a78bfa, #7c3aed);
+  border-radius: 999px;
+  animation: dlTransferSweep 1.6s ease-in-out infinite;
+}
+
+@keyframes dlTransferSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-live-dot,
+  .dl-transfer-bar {
+    animation: none !important;
+  }
+}

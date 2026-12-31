@@ -28,6 +28,8 @@ import { DOWNLOAD_CONFIG } from './constants/downloadUrls';
 import { applyRouteSeo } from './seo/siteSeo';
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern';
 import './App.css';
+import './theme-vertexia-light.css';
+import './theme-subpages-light.css';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => {
@@ -150,6 +152,34 @@ export default function App() {
     applyRouteSeo(currentPath);
   }, [currentPath]);
 
+  // Apply Vertexia light theme across all routes and observe .home-reveal blocks
+  useEffect(() => {
+    document.body.classList.add('is-home-light');
+
+    const els = document.querySelectorAll('.home-reveal');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      els.forEach((el) => el.classList.add('home-in'));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('home-in');
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    els.forEach((el) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+    };
+  }, [currentPath]);
+
   // Dedicated Contact Page View
   if (currentPath === '/contact') {
     return <ContactPage />;
@@ -230,8 +260,8 @@ export default function App() {
 
   // Home Page View
   return (
-    <div className="app-root">
-      {/* Background ambient lighting and subtle texture for dark sections */}
+    <div className="app-root home-chatmate-theme">
+      {/* Background ambient lighting for ChatMate light theme */}
       <div className="ambient-bg" aria-hidden="true" />
       <div className="ambient-noise" aria-hidden="true" />
 
@@ -240,8 +270,8 @@ export default function App() {
         {/* Animated Grid Pattern Background */}
         <div className="hero-grid-bg-container" aria-hidden="true">
           <AnimatedGridPattern
-            numSquares={32}
-            maxOpacity={0.16}
+            numSquares={38}
+            maxOpacity={0.26}
             duration={3}
             repeatDelay={1}
             className="hero-grid-pattern"
@@ -249,7 +279,7 @@ export default function App() {
         </div>
 
         <div className="page-container hero-page-container">
-          <Navbar />
+          <Navbar theme="light" />
           <SubHeader />
           <main className="hero-main-area">
             <Hero />
@@ -282,10 +312,10 @@ export default function App() {
       <Blog />
 
       {/* Screen 12: Contact CTA (Let's Build Your Product - Form & 3D Isometric Modules) */}
-      <ContactCTA />
+      <ContactCTA cubeVariant="light" />
 
       {/* Screen 13: Footer (Karachi address, nav columns, massive VERTEXIA AGENCY watermark) */}
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

@@ -38,9 +38,9 @@ export default function DownloadRedirectPage({
   };
 
   return (
-    <div className="dl-page-root">
+    <div className="dl-page-root home-chatmate-theme">
       <div className="page-container" style={{ paddingTop: '16px' }}>
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       <main className="dl-main-sec">
@@ -52,6 +52,10 @@ export default function DownloadRedirectPage({
           <p className="dl-desc">
             Your download for <strong>{fileName}</strong> ({version}) should start automatically.
           </p>
+
+          <div className="dl-transfer-progress" aria-hidden="true">
+            <div className="dl-transfer-bar" />
+          </div>
 
           <div className="dl-meta-pill">
             <ShieldCheck size={16} className="dl-shield-icon" />
@@ -71,7 +75,7 @@ export default function DownloadRedirectPage({
         </div>
       </main>
 
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

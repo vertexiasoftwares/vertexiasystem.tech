@@ -1,0 +1,1897 @@
+/* ==========================================================================
+   VERTEXIA HOMEPAGE — CHATMATE LIGHT & VIOLET THEME + EXPLANATORY ANIMATIONS
+   Scoped to `.home-chatmate-theme` so subpages preserve their own layouts.
+   Palette: #ffffff, #faf9fd, #f5f3ff, #18181b, #52525b, #eceaf4, #7c3aed
+   ========================================================================== */
+
+body.is-home-light,
+html:has(body.is-home-light) {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.home-chatmate-theme {
+  --primary-accent: #7c3aed;
+  --primary-accent-hover: #6d28d9;
+  --accent-light-surface: #7c3aed;
+  --logo-gradient: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  --logo-gradient-light: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  --bg-color: #ffffff;
+  --text-white: #18181b;
+  --text-light: #3f3f46;
+  --text-muted: #52525b;
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.home-chatmate-theme .ambient-bg {
+  background:
+    radial-gradient(circle at 82% 14%, rgba(167, 139, 250, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 10% 82%, rgba(124, 58, 237, 0.08) 0%, transparent 44%);
+}
+
+.home-chatmate-theme .ambient-noise {
+  opacity: 0.015;
+}
+
+/* ==========================================================================
+   SCROLL REVEALS & SHARED PIPELINE CONNECTOR ANIMATIONS
+   ========================================================================== */
+
+.home-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.home-reveal.home-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hm-seq-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal,
+  .hero-text,
+  .hero-bio,
+  .hero-buttons-row,
+  .hero-stats-row,
+  .heatmap-col,
+  .heatmap-square,
+  .service-active-icon-badge,
+  .step-icon-ring,
+  .step-lucide-icon,
+  .pipe-num svg,
+  .hero-orbit-ring,
+  .hero-orbit-beacon,
+  .hero-float-chip {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   NAVBAR & SUBHEADER (CRISP CHATMATE LIGHT HEADER)
+   ========================================================================== */
+
+.home-chatmate-theme .navbar-header {
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .brand-logo-img {
+  filter: none;
+}
+
+.home-chatmate-theme .brand-name {
+  color: #18181b;
+}
+
+.home-chatmate-theme .brand-sub {
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .nav-link {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .nav-link:hover {
+  color: #18181b;
+}
+
+.home-chatmate-theme .nav-num {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .chevron-icon {
+  color: #71717a;
+}
+
+.home-chatmate-theme .chevron-icon.rotate {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .dropdown-panel {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #e4dff5;
+  border-radius: 16px;
+  box-shadow: 0 28px 64px -20px rgba(76, 29, 149, 0.24);
+}
+
+.home-chatmate-theme .mega-product-card {
+  background: #faf9fd;
+  border: 1px solid #eceaf4;
+  border-radius: 12px;
+}
+
+.home-chatmate-theme .mega-product-card:hover {
+  background: #f5f3ff;
+  border-color: #7c3aed;
+  box-shadow: 0 12px 26px -16px rgba(124, 58, 237, 0.35);
+}
+
+.home-chatmate-theme .mega-product-title {
+  color: #18181b;
+}
+
+.home-chatmate-theme .mega-product-card:hover .mega-product-title {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .mega-product-desc,
+.home-chatmate-theme .mega-product-card:hover .mega-product-desc {
+  color: #52525b;
+}
+
+.home-chatmate-theme .mega-product-badge {
+  color: #5b21b6;
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.25);
+  border-radius: 999px;
+}
+
+.home-chatmate-theme .mega-dropdown-footer {
+  border-top-color: #eceaf4;
+}
+
+.home-chatmate-theme .mega-footer-link {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .mega-footer-link:hover {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .cta-header-btn {
+  background-color: #7c3aed;
+  border: 1px solid #7c3aed;
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.5);
+}
+
+.home-chatmate-theme .cta-header-btn:hover {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(124, 58, 237, 0.58);
+}
+
+.home-chatmate-theme .cta-header-btn .cta-btn-text {
+  color: #ffffff;
+}
+
+.home-chatmate-theme .cta-header-btn .cta-icon-box {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.home-chatmate-theme .cta-header-btn:hover .cta-icon-box {
+  background-color: #ffffff;
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .mobile-hamburger .bar {
+  background-color: #18181b;
+}
+
+.home-chatmate-theme .mobile-drawer {
+  background: #ffffff;
+  border: 1px solid #e4dff5;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(76, 29, 149, 0.2);
+}
+
+.home-chatmate-theme .mobile-nav-link {
+  color: #18181b;
+  border-bottom-color: #eceaf4;
+}
+
+.home-chatmate-theme .corner-frame .c-mark {
+  display: none;
+}
+
+/* SubHeader */
+.home-chatmate-theme .subheader-bar {
+  color: #3f3f46;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .subheader-left .mono-badge {
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+.home-chatmate-theme .subheader-left .mono-text,
+.home-chatmate-theme .subheader-center .mono-text.bold,
+.home-chatmate-theme .subheader-right .time-val {
+  color: #18181b;
+}
+
+.home-chatmate-theme .subheader-center .mono-text,
+.home-chatmate-theme .subheader-right {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .beacon-square {
+  background-color: #7c3aed;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.65);
+}
+
+/* ==========================================================================
+   SCREEN 1: HERO (CLEAN WHITE + VIOLET GLOW + STAGGER REVEAL)
+   ========================================================================== */
+
+.home-chatmate-theme .hero-screen-wrapper {
+  background:
+    radial-gradient(ellipse 72% 62% at 80% 18%, rgba(124, 58, 237, 0.17), rgba(167, 139, 250, 0.09) 46%, transparent 72%),
+    radial-gradient(ellipse 64% 56% at 12% 88%, rgba(124, 58, 237, 0.13), rgba(56, 189, 248, 0.07) 44%, transparent 72%),
+    radial-gradient(circle at 52% 48%, rgba(233, 224, 255, 0.55) 0%, transparent 62%),
+    linear-gradient(155deg, #f3eeff 0%, #ffffff 48%, #efe9fe 100%);
+  border-bottom: 1px solid #e4dff5;
+}
+
+.home-chatmate-theme .hero-grid-pattern {
+  color: rgba(124, 58, 237, 0.28);
+  mask-image: radial-gradient(circle at 55% 48%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 58%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 55% 48%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 58%, transparent 82%);
+}
+
+.home-chatmate-theme .grid-path-line {
+  stroke: rgba(124, 58, 237, 0.13);
+}
+
+.home-chatmate-theme .animated-grid-square {
+  fill: #7c3aed;
+}
+
+.home-chatmate-theme .hero-center-glow {
+  background: radial-gradient(
+    closest-side,
+    rgba(124, 58, 237, 0.22) 0%,
+    rgba(167, 139, 250, 0.14) 45%,
+    transparent 78%
+  );
+}
+
+/* Architectural Hero Orbital Layers (visible on light homepage hero) */
+.hero-bg-architecture {
+  display: none;
+}
+
+.home-chatmate-theme .hero-bg-architecture {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.home-chatmate-theme .hero-orbit-ring {
+  position: absolute;
+  right: 8%;
+  top: 44%;
+  translate: 0 -50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(124, 58, 237, 0.22);
+  pointer-events: none;
+}
+
+.home-chatmate-theme .hero-orbit-ring.ring-outer {
+  width: clamp(320px, 34vw, 520px);
+  aspect-ratio: 1;
+  animation: heroOrbitSpin 42s linear infinite;
+}
+
+.home-chatmate-theme .hero-orbit-ring.ring-inner {
+  width: clamp(210px, 22vw, 340px);
+  aspect-ratio: 1;
+  right: calc(8% + clamp(55px, 6vw, 90px));
+  border-style: solid;
+  border-color: rgba(124, 58, 237, 0.11);
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.08) 0%, transparent 70%);
+  animation: heroOrbitSpinReverse 28s linear infinite;
+}
+
+.home-chatmate-theme .hero-orbit-beacon {
+  position: absolute;
+  right: calc(8% + clamp(150px, 16vw, 250px));
+  top: 44%;
+  width: clamp(210px, 22vw, 340px);
+  height: 2px;
+  translate: 50% -50%;
+  animation: heroOrbitSpin 14s linear infinite;
+}
+
+.home-chatmate-theme .orbit-beacon-dot {
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7c3aed;
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.75);
+}
+
+.home-chatmate-theme .hero-float-chip {
+  position: absolute;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  color: #5b21b6;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 24px -12px rgba(124, 58, 237, 0.35);
+}
+
+.home-chatmate-theme .hero-float-chip.chip-top {
+  right: 11%;
+  top: 16%;
+  animation: heroChipFloat 5s ease-in-out infinite;
+}
+
+.home-chatmate-theme .hero-float-chip.chip-mid {
+  right: 26%;
+  top: 46%;
+  animation: heroChipFloat 6s ease-in-out infinite 1.2s;
+}
+
+.home-chatmate-theme .hero-float-chip.chip-low {
+  left: 6%;
+  top: 48%;
+  animation: heroChipFloat 5.5s ease-in-out infinite 0.6s;
+}
+
+@keyframes heroOrbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heroOrbitSpinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes heroChipFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 900px) {
+  .home-chatmate-theme .hero-bg-architecture {
+    display: none;
+  }
+}
+
+.home-chatmate-theme .dot-core {
+  background: #7c3aed;
+  box-shadow: 0 0 14px 2px rgba(124, 58, 237, 0.45);
+  border-radius: 50%;
+}
+
+.home-chatmate-theme .software-text,
+.home-chatmate-theme .that-text {
+  color: #18181b;
+}
+
+.home-chatmate-theme .ships-text,
+.home-chatmate-theme .period {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #7c3aed;
+  filter: drop-shadow(0 0 28px rgba(124, 58, 237, 0.22));
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-chatmate-theme .software-row {
+  animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-chatmate-theme .that-ships-row {
+  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.home-chatmate-theme .hero-left-column {
+  animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.home-chatmate-theme .hero-stats-row {
+  animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+.home-chatmate-theme .shipped-tag {
+  background: #f5f3ff;
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.home-chatmate-theme .shipped-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.55);
+  animation: pulseBeacon 2s infinite ease-in-out;
+}
+
+.home-chatmate-theme .shipped-label {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .hero-bio {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .action-button {
+  border-radius: 12px;
+}
+
+.home-chatmate-theme .btn-primary-accent {
+  background: #7c3aed;
+  border: 1px solid #7c3aed;
+  color: #ffffff;
+  box-shadow: 0 10px 25px -8px rgba(124, 58, 237, 0.48);
+}
+
+.home-chatmate-theme .btn-primary-accent .btn-title {
+  color: #ffffff;
+}
+
+.home-chatmate-theme .btn-primary-accent:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  box-shadow: 0 14px 28px -8px rgba(124, 58, 237, 0.55);
+}
+
+.home-chatmate-theme .btn-primary-accent .btn-icon-box.box-black {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.home-chatmate-theme .btn-primary-accent:hover .btn-icon-box.box-black {
+  background-color: #ffffff;
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .btn-secondary-dark {
+  background-color: #ffffff;
+  border: 1px solid #d4d0e5;
+  color: #18181b;
+}
+
+.home-chatmate-theme .btn-secondary-dark .btn-title {
+  color: #18181b;
+}
+
+.home-chatmate-theme .btn-secondary-dark:hover {
+  background-color: #faf8ff;
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .btn-secondary-dark:hover .btn-title {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .btn-secondary-dark .btn-icon-box.box-white {
+  background-color: #f3f0ff;
+  color: #7c3aed;
+  border: 1px solid #e4dff5;
+  border-radius: 6px;
+}
+
+.home-chatmate-theme .btn-secondary-dark:hover .btn-icon-box.box-white {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .stat-cell {
+  border-left: 2px solid #dfd9f3;
+}
+
+.home-chatmate-theme .stat-number {
+  color: #18181b;
+}
+
+.home-chatmate-theme .stat-caption {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .vertexia-mini-badge {
+  background-color: #f5f3ff;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 999px;
+}
+
+.home-chatmate-theme .mini-cube {
+  background-color: #7c3aed;
+  border-radius: 50%;
+}
+
+.home-chatmate-theme .mini-text {
+  color: #5b21b6;
+}
+
+/* ==========================================================================
+   SCREEN 2: SOLUTIONS / CLIENTS (SOFT LAVENDER-WHITE #faf9fd)
+   ========================================================================== */
+
+.home-chatmate-theme .clients-section {
+  height: auto;
+  min-height: auto;
+  max-height: none;
+  padding: clamp(72px, 7.5vw, 112px) 0;
+  background-color: #faf9fd;
+  color: #18181b;
+  border-bottom: 1px solid #eceaf4;
+  overflow: visible;
+}
+
+.home-chatmate-theme .clients-pill .pill-cube,
+.home-chatmate-theme .services-badge .badge-cube,
+.home-chatmate-theme .process-pill .pill-cube,
+.home-chatmate-theme .impact-pill .pill-cube,
+.home-chatmate-theme .stack-pill .pill-cube,
+.home-chatmate-theme .team-pill .pill-cube,
+.home-chatmate-theme .faq-pill .pill-cube,
+.home-chatmate-theme .blog-pill .pill-cube,
+.home-chatmate-theme .cta-pill .pill-cube {
+  background: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.45);
+  border-radius: 50%;
+}
+
+.home-chatmate-theme .clients-section .pill-label,
+.home-chatmate-theme .clients-headline,
+.home-chatmate-theme .services-headline,
+.home-chatmate-theme .process-headline,
+.home-chatmate-theme .impact-headline,
+.home-chatmate-theme .stack-headline,
+.home-chatmate-theme .team-headline,
+.home-chatmate-theme .faq-headline,
+.home-chatmate-theme .blog-headline,
+.home-chatmate-theme .cta-headline {
+  color: #18181b;
+}
+
+.home-chatmate-theme .clients-description,
+.home-chatmate-theme .process-description,
+.home-chatmate-theme .impact-description,
+.home-chatmate-theme .stack-description,
+.home-chatmate-theme .team-description,
+.home-chatmate-theme .faq-description,
+.home-chatmate-theme .blog-description,
+.home-chatmate-theme .cta-subtitle {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .headline-accent,
+.home-chatmate-theme .services-accent,
+.home-chatmate-theme .process-accent,
+.home-chatmate-theme .impact-accent,
+.home-chatmate-theme .stack-accent,
+.home-chatmate-theme .team-accent,
+.home-chatmate-theme .faq-accent,
+.home-chatmate-theme .cta-accent {
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #7c3aed;
+  filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.16));
+}
+
+.home-chatmate-theme .clients-grid {
+  border: 0;
+  background-color: transparent;
+  gap: 16px;
+}
+
+.home-chatmate-theme .client-cell {
+  background-color: #ffffff;
+  border: 1px solid #eceaf4;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-chatmate-theme .client-cell:hover {
+  transform: translateY(-4px);
+  border-color: #7c3aed;
+  box-shadow: 0 22px 44px -24px rgba(124, 58, 237, 0.35);
+}
+
+.home-chatmate-theme .cell-index {
+  color: #7c3aed;
+  transition: color 0.25s ease;
+}
+
+.home-chatmate-theme .client-cell:hover .cell-index {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.home-chatmate-theme .cell-live-dot {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  z-index: 5;
+}
+
+.home-chatmate-theme .cell-live-dot.is-soon {
+  background: #d4d4d8;
+  box-shadow: none;
+}
+
+.home-chatmate-theme .cell-content {
+  gap: 10px;
+}
+
+.home-chatmate-theme .cell-icon-pill {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #f3f0ff;
+  border: 1px solid #ddd6fe;
+  color: #7c3aed;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.home-chatmate-theme .client-cell:hover .cell-icon-pill {
+  transform: scale(1.1) rotate(-4deg);
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .solution-title {
+  color: #18181b;
+}
+
+.home-chatmate-theme .cell-hover-overlay {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+}
+
+/* ==========================================================================
+   SCREEN 3: SERVICES (WHITE #ffffff + VIOLET 3D SLABS + LIVE DATA FLOW)
+   ========================================================================== */
+
+.home-chatmate-theme .services-section {
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
+  padding: clamp(72px, 8vw, 112px) 0;
+  background-color: #ffffff;
+  color: #18181b;
+  border-top: 0;
+  border-bottom: 1px solid #eceaf4;
+  overflow: visible;
+}
+
+.home-chatmate-theme .services-badge {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .services-badge .badge-bracket,
+.home-chatmate-theme .pill-bracket {
+  color: rgba(124, 58, 237, 0.45);
+}
+
+.home-chatmate-theme .service-counter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.home-chatmate-theme .service-active-icon-badge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #f3f0ff;
+  border: 1px solid #ddd6fe;
+  color: #7c3aed;
+  box-shadow: 0 8px 18px -10px rgba(124, 58, 237, 0.4);
+  animation: iconFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+.home-chatmate-theme .service-counter {
+  color: #52525b;
+  margin-bottom: 0;
+}
+
+.home-chatmate-theme .counter-current {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .service-title {
+  color: #18181b;
+}
+
+.home-chatmate-theme .service-desc {
+  color: #52525b;
+}
+
+.home-chatmate-theme .service-metric-num {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .service-metric-label {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .service-tool-tag {
+  background: #f3f0ff;
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.home-chatmate-theme .tag-bracket {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .services-nav-index {
+  border-top-color: #eceaf4;
+}
+
+.home-chatmate-theme .service-tab-btn {
+  color: #52525b;
+}
+
+.home-chatmate-theme .service-tab-btn .tab-num {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .service-tab-btn:hover,
+.home-chatmate-theme .service-tab-btn.is-active {
+  color: #18181b;
+}
+
+.home-chatmate-theme .service-tab-btn:hover .tab-num,
+.home-chatmate-theme .service-tab-btn.is-active .tab-num {
+  color: #6d28d9;
+}
+
+.home-chatmate-theme .services-right-col {
+  gap: 20px;
+  min-height: auto;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.home-chatmate-theme .isometric-stage {
+  height: auto;
+  min-height: 360px;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Light ChatMate 3D Isometric Slabs */
+.home-chatmate-theme .slab-top {
+  background: #f3f1fb;
+  box-shadow: inset 0 0 0 1px #d9d2f2;
+  border-radius: 6px;
+}
+
+.home-chatmate-theme .iso-slab.is-active-slab .slab-top {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 58%, #a78bfa 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    0 20px 44px rgba(124, 58, 237, 0.35);
+}
+
+.home-chatmate-theme .slab-grid-mesh {
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+}
+
+.home-chatmate-theme .slab-num {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .slab-title {
+  color: #27272a;
+}
+
+.home-chatmate-theme .iso-slab.is-active-slab .slab-num,
+.home-chatmate-theme .iso-slab.is-active-slab .slab-title {
+  color: #ffffff;
+}
+
+.home-chatmate-theme .slab-front {
+  background: #ddd6fe;
+  box-shadow: inset 0 0 0 1px #c4b5fd;
+}
+
+.home-chatmate-theme .iso-slab.is-active-slab .slab-front {
+  background: #5b21b6;
+}
+
+.home-chatmate-theme .slab-right {
+  background: #c4b5fd;
+  box-shadow: inset 0 0 0 1px #a78bfa;
+}
+
+.home-chatmate-theme .iso-slab.is-active-slab .slab-right {
+  background: #3b0764;
+}
+
+.home-chatmate-theme .isometric-caption {
+  position: static;
+  align-self: flex-end;
+  margin-top: 24px;
+  color: #4c1d95;
+  background: #f3f0ff;
+  border: 1px solid #ddd6fe;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.home-chatmate-theme .caption-dot {
+  background-color: #7c3aed;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.5);
+}
+
+/* Live Self-Explanatory Flow Strip inside Services */
+.home-chatmate-theme .service-live-flow {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid #ddd6fe;
+  background: #faf9fd;
+  box-shadow: 0 16px 36px -24px rgba(76, 29, 149, 0.22);
+  overflow: hidden;
+}
+
+.home-chatmate-theme .service-flow-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #6d28d9;
+  margin-bottom: 12px;
+}
+
+.home-chatmate-theme .service-flow-nodes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.home-chatmate-theme .service-flow-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd6fe;
+  background: #ffffff;
+  color: #3f3f46;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.home-chatmate-theme .flow-node-icon-box {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #f3f0ff;
+  color: #7c3aed;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.home-chatmate-theme .service-flow-node.is-lit .flow-node-icon-box {
+  background: #7c3aed;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.home-chatmate-theme .service-flow-node.is-lit {
+  border-color: #7c3aed;
+  background: #f3f0ff;
+  color: #4c1d95;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 680px) {
+  .home-chatmate-theme .service-flow-nodes {
+    grid-template-columns: 1fr;
+  }
+  .home-chatmate-theme .service-flow-nodes .hm-seq-arrow {
+    display: none;
+  }
+}
+
+.home-chatmate-theme .flow-node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  transition: background-color 0.3s ease;
+}
+
+.home-chatmate-theme .service-flow-node.is-lit .flow-node-dot {
+  background: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.65);
+}
+
+/* ==========================================================================
+   SCREEN 5: PROCESS (SOFT #faf9fd + SEQUENTIAL 4-NODE PIPELINE)
+   ========================================================================== */
+
+.home-chatmate-theme .process-section {
+  background-color: #faf9fd;
+  color: #18181b;
+  border-top: 0;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .process-pill {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .process-live-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 36px;
+}
+
+.home-chatmate-theme .process-pipe-node {
+  all: unset;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #ddd6fe;
+  background: #ffffff;
+  color: #27272a;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-chatmate-theme .process-pipe-node:hover {
+  border-color: #a78bfa;
+  transform: translateY(-2px);
+}
+
+.home-chatmate-theme .process-pipe-node.is-active {
+  border-color: #7c3aed;
+  background: #f3f0ff;
+  color: #18181b;
+  box-shadow: 0 18px 36px -22px rgba(124, 58, 237, 0.45);
+  transform: translateY(-3px);
+}
+
+.home-chatmate-theme .process-pipe-node.is-passed {
+  border-color: #c4b5fd;
+  background: #ffffff;
+  color: #18181b;
+}
+
+.home-chatmate-theme .pipe-num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #f3f0ff;
+  color: #7c3aed;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.home-chatmate-theme .process-pipe-node.is-active .pipe-num {
+  background: #7c3aed;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.home-chatmate-theme .pipe-text-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-chatmate-theme .pipe-step-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7c3aed;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.home-chatmate-theme .pipe-label {
+  font-family: var(--font-hero);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-chatmate-theme .process-step-row {
+  grid-template-columns: 56px 1fr;
+  border-top-color: #eceaf4;
+  border-radius: 16px;
+  padding: clamp(22px, 2.8vw, 32px) 22px;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-chatmate-theme .process-step-row:last-child {
+  border-bottom-color: #eceaf4;
+}
+
+.home-chatmate-theme .process-step-row.is-active-phase {
+  background-color: #ffffff;
+  box-shadow: 0 20px 44px -26px rgba(124, 58, 237, 0.3);
+}
+
+.home-chatmate-theme .step-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-top: 2px;
+  background: #f3f0ff;
+  border: 1px solid #ddd6fe;
+  color: #7c3aed;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px -12px rgba(124, 58, 237, 0.35);
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.home-chatmate-theme .step-icon-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(124, 58, 237, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-chatmate-theme .process-step-row.is-active-phase .step-icon {
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 65%, #a78bfa 100%);
+  border-color: #7c3aed;
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.52);
+}
+
+.home-chatmate-theme .process-step-row.is-active-phase .step-icon-ring {
+  animation: phasePulseRing 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes phasePulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes discoverSpin {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(22deg); }
+}
+
+@keyframes designLayerFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.06); }
+}
+
+@keyframes buildPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes shipLaunch {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2.5px, -2.5px); }
+}
+
+.home-chatmate-theme .process-step-row.is-active-phase .step-icon.anim-discover .step-lucide-icon,
+.home-chatmate-theme .process-pipe-node.is-active .pipe-num.anim-discover svg {
+  animation: discoverSpin 2.6s ease-in-out infinite;
+}
+
+.home-chatmate-theme .process-step-row.is-active-phase .step-icon.anim-design .step-lucide-icon,
+.home-chatmate-theme .process-pipe-node.is-active .pipe-num.anim-design svg {
+  animation: designLayerFloat 2.2s ease-in-out infinite;
+}
+
+.home-chatmate-theme .process-step-row.is-active-phase .step-icon.anim-build .step-lucide-icon,
+.home-chatmate-theme .process-pipe-node.is-active .pipe-num.anim-build svg {
+  animation: buildPulse 1.8s ease-in-out infinite;
+}
+
+.home-chatmate-theme .process-step-row.is-active-phase .step-icon.anim-ship .step-lucide-icon,
+.home-chatmate-theme .process-pipe-node.is-active .pipe-num.anim-ship svg {
+  animation: shipLaunch 1.8s ease-in-out infinite;
+}
+
+.home-chatmate-theme .step-id {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .step-time {
+  color: #52525b;
+}
+
+.home-chatmate-theme .step-title {
+  color: #18181b;
+}
+
+.home-chatmate-theme .step-desc {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .step-tag-pill {
+  background: #f3f0ff;
+  border-color: #ddd6fe;
+  color: #4c1d95;
+  border-radius: 999px;
+}
+
+.home-chatmate-theme .step-tag-pill:hover {
+  border-color: #7c3aed;
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .home-chatmate-theme .process-live-pipeline {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-chatmate-theme .process-live-pipeline .hm-seq-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-chatmate-theme .process-live-pipeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SCREEN 6: IMPACT (WHITE #ffffff + ANIMATED COUNTERS & HEATMAP WAVE)
+   ========================================================================== */
+
+.home-chatmate-theme .impact-section {
+  background-color: #ffffff;
+  color: #18181b;
+  border-top: 0;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .impact-pill {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .impact-stat-col {
+  border-left-color: #eceaf4;
+}
+
+.home-chatmate-theme .impact-stat-val {
+  color: #18181b;
+}
+
+.home-chatmate-theme .impact-stat-lbl {
+  color: #52525b;
+}
+
+.home-chatmate-theme .heatmap-wrapper {
+  background-color: #faf9fd;
+  border: 1px solid #e4dff5;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -28px rgba(76, 29, 149, 0.2);
+}
+
+.home-chatmate-theme .heatmap-footer {
+  border-top-color: #eceaf4;
+  color: #52525b;
+}
+
+.home-chatmate-theme .heatmap-days,
+.home-chatmate-theme .legend-label {
+  color: #52525b;
+}
+
+@keyframes heatmapColIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.home-chatmate-theme .impact-section.home-in .heatmap-col {
+  animation: heatmapColIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--col-delay, 0ms);
+}
+
+.home-chatmate-theme .heatmap-square {
+  border-radius: 4px;
+}
+
+.home-chatmate-theme .legend-square.lvl-0 { background-color: #edeaf8; }
+.home-chatmate-theme .legend-square.lvl-1 { background-color: #ddd6fe; }
+.home-chatmate-theme .legend-square.lvl-2 { background-color: #a78bfa; }
+.home-chatmate-theme .legend-square.lvl-3 { background-color: #7c3aed; }
+.home-chatmate-theme .legend-square.lvl-4 { background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 60%, #a78bfa 100%); }
+
+.home-chatmate-theme .heatmap-square.lvl-0 {
+  background-color: #edeaf8;
+}
+
+.home-chatmate-theme .heatmap-square.lvl-1 {
+  background-color: #ddd6fe;
+}
+
+.home-chatmate-theme .heatmap-square.lvl-2 {
+  background-color: #a78bfa;
+}
+
+.home-chatmate-theme .heatmap-square.lvl-3 {
+  background-color: #7c3aed;
+}
+
+.home-chatmate-theme .heatmap-square.lvl-4 {
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 60%, #a78bfa 100%);
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.45);
+}
+
+.home-chatmate-theme .heatmap-square:hover {
+  box-shadow: 0 0 0 2px #7c3aed;
+}
+
+.home-chatmate-theme .commits-counter {
+  color: #5b21b6;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SCREEN 7: TECH STACK (SOFT #faf9fd + ROUNDED CHIPS)
+   ========================================================================== */
+
+.home-chatmate-theme .stack-section {
+  background-color: #faf9fd;
+  color: #18181b;
+  border-top: 0;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .stack-pill,
+.home-chatmate-theme .stack-counter-num {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .stack-tab-btn {
+  background: #ffffff;
+  border-color: #e4dff5;
+  border-radius: 999px;
+  color: #52525b;
+}
+
+.home-chatmate-theme .stack-tab-btn:hover {
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .stack-tab-btn.is-active-tab {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.45);
+}
+
+.home-chatmate-theme .stack-tab-btn.is-active-tab .tab-square-icon {
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.home-chatmate-theme .stack-chip {
+  border: 1px solid #eceaf4;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px -12px rgba(76, 29, 149, 0.14);
+}
+
+.home-chatmate-theme .stack-cell:not(.is-dimmed):hover .stack-chip {
+  border-color: #7c3aed;
+  box-shadow: 0 18px 34px -20px rgba(124, 58, 237, 0.32);
+}
+
+.home-chatmate-theme .stack-monogram {
+  background-color: #f5f3ff;
+  color: #7c3aed;
+  border-radius: 10px;
+}
+
+.home-chatmate-theme .stack-cell:not(.is-dimmed):hover .stack-monogram {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SCREEN 8: TEAM (WHITE #ffffff + NON-HUMAN ARCHITECTURAL CARDS)
+   ========================================================================== */
+
+.home-chatmate-theme .team-section {
+  background-color: #ffffff;
+  color: #18181b;
+  border-top: 0;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .team-pill {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .btn-team-cta {
+  border-color: #e4e4e7;
+  border-radius: 12px;
+  color: #18181b;
+}
+
+.home-chatmate-theme .btn-team-cta:hover {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .btn-team-cta:hover .btn-icon-box.box-black {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.home-chatmate-theme .team-photo-wrapper {
+  border-radius: 16px;
+  border: 1px solid #e9e5f5;
+  background-color: #faf9fd;
+  box-shadow: 0 22px 48px -24px rgba(76, 29, 149, 0.22);
+}
+
+.home-chatmate-theme .team-index-pill {
+  background: #ffffff;
+  color: #5b21b6;
+  border: 1px solid #e4dff5;
+  border-radius: 999px;
+}
+
+.home-chatmate-theme .btn-team-cta:hover .btn-title,
+.home-chatmate-theme .btn-blog-all:hover .btn-title,
+.home-chatmate-theme .btn-back-top:hover .btn-title {
+  color: #ffffff;
+}
+
+.home-chatmate-theme .member-name {
+  color: #18181b;
+}
+
+.home-chatmate-theme .role-title {
+  color: #52525b;
+}
+
+.home-chatmate-theme .role-cube {
+  background-color: #7c3aed;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   SCREEN 9: FAQ (SOFT #faf9fd + DARK OBSIDIAN VIOLET TERMINAL)
+   ========================================================================== */
+
+.home-chatmate-theme .faq-section {
+  background-color: #faf9fd;
+  color: #18181b;
+  border-top: 0;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .faq-pill {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .faq-questions-list {
+  border-top: 0;
+  gap: 8px;
+}
+
+.home-chatmate-theme .faq-question-btn {
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  border-left: 3px solid transparent;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.home-chatmate-theme .faq-num {
+  color: #71717a;
+}
+
+.home-chatmate-theme .faq-q-text {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .faq-question-btn:hover {
+  background-color: #ffffff;
+  border-color: #c4b5fd;
+}
+
+.home-chatmate-theme .faq-question-btn:hover .faq-q-text {
+  color: #18181b;
+}
+
+.home-chatmate-theme .faq-question-btn.is-active-faq {
+  background-color: #ffffff;
+  border-color: #7c3aed;
+  border-left-color: #7c3aed;
+  box-shadow: 0 16px 32px -20px rgba(124, 58, 237, 0.35);
+}
+
+.home-chatmate-theme .faq-question-btn.is-active-faq .faq-num,
+.home-chatmate-theme .faq-question-btn.is-active-faq .faq-arrow-icon {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .faq-question-btn.is-active-faq .faq-q-text {
+  color: #18181b;
+}
+
+.home-chatmate-theme .faq-terminal-window {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 18px;
+  box-shadow: 0 28px 64px -26px rgba(76, 29, 149, 0.38);
+}
+
+.home-chatmate-theme .terminal-header-bar {
+  background-color: #111115;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.home-chatmate-theme .tl-red,
+.home-chatmate-theme .prompt-dollar,
+.home-chatmate-theme .terminal-cursor-block {
+  color: #a78bfa;
+}
+
+.home-chatmate-theme .tl-red {
+  background-color: #a78bfa;
+}
+
+.home-chatmate-theme .terminal-footer-bar {
+  background-color: #131318;
+}
+
+.home-chatmate-theme .btn-faq-ask {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .btn-faq-ask .btn-title {
+  color: #ffffff;
+}
+
+.home-chatmate-theme .btn-faq-ask .btn-icon-box.box-white {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SCREEN 11: BLOG (WHITE #ffffff + SOFT LAVENDER HOVERS)
+   ========================================================================== */
+
+.home-chatmate-theme .blog-section {
+  background-color: #ffffff;
+  color: #18181b;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .blog-pill {
+  color: #5b21b6;
+}
+
+.home-chatmate-theme .btn-blog-all {
+  border-color: #e4e4e7;
+  border-radius: 12px;
+  color: #18181b;
+}
+
+.home-chatmate-theme .btn-blog-all:hover {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .btn-blog-all .box-black {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border-radius: 6px;
+}
+
+.home-chatmate-theme .btn-blog-all:hover .box-black {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.home-chatmate-theme .blog-media-wrap {
+  border-radius: 16px;
+  border: 1px solid #eceaf4;
+  background-color: #faf9fd;
+}
+
+.home-chatmate-theme .blog-chip {
+  background-color: #ffffff;
+  color: #18181b;
+  border-bottom-left-radius: 12px;
+}
+
+.home-chatmate-theme .blog-card-link:hover .blog-chip {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .blog-category,
+.home-chatmate-theme .blog-card-link:hover .blog-read-line {
+  color: #7c3aed;
+  background-color: transparent;
+}
+
+.home-chatmate-theme .blog-card-link:hover .blog-read-line {
+  background-color: #7c3aed;
+}
+
+.home-chatmate-theme .blog-card-title {
+  color: #18181b;
+}
+
+.home-chatmate-theme .blog-card-summary {
+  color: #52525b;
+}
+
+/* ==========================================================================
+   SCREEN 12: CONTACT CTA (SOFT #faf9fd + LIGHT 3D CUBESCENE)
+   ========================================================================== */
+
+.home-chatmate-theme .cta-section {
+  background:
+    radial-gradient(circle at 75% 45%, rgba(167, 139, 250, 0.2) 0%, transparent 55%),
+    #faf9fd;
+  color: #18181b;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .cta-ambient-glow {
+  background: radial-gradient(
+    circle closest-side,
+    rgba(124, 58, 237, 0.14),
+    rgba(167, 139, 250, 0.08) 45%,
+    transparent 78%
+  );
+}
+
+.home-chatmate-theme .cta-pill,
+.home-chatmate-theme .cta-pill .pill-label {
+  color: #5b21b6 !important;
+}
+
+.home-chatmate-theme .cta-input {
+  background: #ffffff;
+  border: 1.5px solid #d8d0ef;
+  border-radius: 12px;
+  color: #18181b;
+}
+
+.home-chatmate-theme .cta-input::placeholder {
+  color: #6b7280;
+}
+
+.home-chatmate-theme .cta-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+  background: #ffffff;
+}
+
+.home-chatmate-theme .btn-cta-submit {
+  background: #7c3aed;
+  border: 1px solid #7c3aed;
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(124, 58, 237, 0.48);
+}
+
+.home-chatmate-theme .btn-cta-submit:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .btn-cta-submit .btn-title {
+  color: #ffffff;
+}
+
+.home-chatmate-theme .btn-cta-submit .box-cta-arrow {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.home-chatmate-theme .btn-cta-submit:hover .box-cta-arrow {
+  background: #ffffff;
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .cta-success-message {
+  background: #f3f0ff;
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+  color: #4c1d95;
+}
+
+.home-chatmate-theme .cta-success-message .success-icon {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .cta-trust-list .trust-item {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .cta-trust-list .trust-cube {
+  background-color: #7c3aed;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   SCREEN 13: FOOTER (CLEAN WHITE ARCHITECTURAL CHATMATE FOOTER)
+   ========================================================================== */
+
+.home-chatmate-theme .footer-section {
+  background-color: #ffffff;
+  color: #18181b;
+  border-top: 1px solid #eceaf4;
+}
+
+.home-chatmate-theme .footer-top-row {
+  border-bottom-color: #eceaf4;
+}
+
+.home-chatmate-theme .footer-logo-img {
+  filter: none;
+}
+
+.home-chatmate-theme .footer-brand-name,
+.home-chatmate-theme .footer-mail-link {
+  color: #18181b;
+}
+
+.home-chatmate-theme .footer-brand-sub {
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .footer-kick,
+.home-chatmate-theme .footer-live-strip,
+.home-chatmate-theme .footer-address {
+  color: #52525b;
+}
+
+.home-chatmate-theme .footer-kick-cube {
+  background: #7c3aed;
+  border-radius: 50%;
+}
+
+.home-chatmate-theme .mail-text {
+  background: linear-gradient(#7c3aed, #6d28d9) 0 100% / 0% 3px no-repeat;
+}
+
+.home-chatmate-theme .footer-mail-link:hover .mail-text {
+  color: #18181b;
+}
+
+.home-chatmate-theme .mail-arrow-box {
+  background: #7c3aed;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.home-chatmate-theme .footer-mail-link:hover .mail-arrow-box {
+  background: #6d28d9;
+}
+
+.home-chatmate-theme .footer-whatsapp-link {
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .footer-whatsapp-link:hover {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .whatsapp-sep {
+  color: #d4d4d8;
+}
+
+.home-chatmate-theme .led-pulse {
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.home-chatmate-theme .footer-col-heading {
+  color: #7c3aed;
+}
+
+.home-chatmate-theme .footer-links-list a {
+  color: #52525b;
+}
+
+.home-chatmate-theme .footer-links-list a:hover {
+  color: #18181b;
+}
+
+.home-chatmate-theme .btn-back-top {
+  background: #faf9fd;
+  border-color: #e4dff5;
+  border-radius: 12px;
+  color: #18181b;
+}
+
+.home-chatmate-theme .btn-back-top:hover {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.home-chatmate-theme .box-top-arrow {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border-radius: 8px;
+}
+
+.home-chatmate-theme .btn-back-top:hover .box-top-arrow {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.home-chatmate-theme .footer-watermark-text {
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.22) 0%, rgba(124, 58, 237, 0.34) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.88;
+}
+
+.home-chatmate-theme .footer-section:hover .footer-watermark-text {
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.32) 0%, rgba(124, 58, 237, 0.48) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 1;
+}
+
+.home-chatmate-theme .footer-legal-row {
+  border-top-color: #eceaf4;
+  color: #71717a;
+}
+
+.home-chatmate-theme .legal-left a:hover {
+  color: #7c3aed;
+}

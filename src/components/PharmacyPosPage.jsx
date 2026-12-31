@@ -1,11 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Check, Download } from 'lucide-react';
+import { Play, Check, Download, ScanBarcode, PackageCheck, Printer, CloudUpload } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CubeScene from './CubeScene';
 import { triggerDownload } from '../constants/downloadUrls';
-import { handleVideoKeyDown, attachVideoPreviewFrame } from '../utils/videoControls';
+import { AnimatedCounter, FlowConnectorArrow } from '../utils/homeAnimations';
+import { useSequentialPipeline } from '../utils/pipelineHook';
 import './PharmacyPosPage.css';
+
+const PHARMACY_YT_ID = 'CxAddL7R7LE';
 
 const CHAPTERS = [
   { title: 'Dashboard', desc: 'Sales, low stock and expiring items.', time: 0, label: '01' },
@@ -75,11 +78,44 @@ function PixelMedicalCross() {
   );
 }
 
+const PHM_PIPELINE_NODES = [
+  {
+    step: '01',
+    title: 'Scan & Lookup',
+    caption: 'Barcode or generic salt matched instantly',
+    telemetry: 'SKU #89610 · PANADOL 500MG',
+    icon: ScanBarcode,
+  },
+  {
+    step: '02',
+    title: 'FEFO Batch Pick',
+    caption: 'Earliest expiry batch selected automatically',
+    telemetry: 'BATCH B2291 · EXP 08/2027',
+    icon: PackageCheck,
+  },
+  {
+    step: '03',
+    title: 'Local Counter Bill',
+    caption: 'Saved to local SQLite even offline',
+    telemetry: 'INV #9041 · RS 887 PRINTED',
+    icon: Printer,
+  },
+  {
+    step: '04',
+    title: 'Cloud Queue Sync',
+    caption: 'Pushes to cloud & companion app on reconnect',
+    telemetry: '14 BILLS SYNCED · 0 CONFLICTS',
+    icon: CloudUpload,
+  },
+];
+
 export default function PharmacyPosPage() {
-  const videoRef = useRef(null);
+  const pipelineRef = useRef(null);
+  const phmTimeline = useSequentialPipeline(PHM_PIPELINE_NODES.length, pipelineRef, 2000);
   const [hasStarted, setHasStarted] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(118);
+  const [startAt, setStartAt] = useState(0);
+  const [playerKey, setPlayerKey] = useState(0);
+  const [thumbSrc, setThumbSrc] = useState(`https://i.ytimg.com/vi/${PHARMACY_YT_ID}/maxresdefault.jpg`);
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
 
   // FAQ Terminal Typing Effect
@@ -121,9 +157,6 @@ export default function PharmacyPosPage() {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Initialize clean video preview frame before playback
-    attachVideoPreviewFrame(videoRef.current, 14.0);
-
     // Scroll Reveal Intersection Observer
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!isReduced) {
@@ -145,36 +178,11 @@ export default function PharmacyPosPage() {
     }
   }, []);
 
-  // Sync Video Time & Chapters
-  const handleTimeUpdate = () => {
-    if (!videoRef.current) return;
-    const curr = videoRef.current.currentTime;
-    setCurrentTime(curr);
-
-    let idx = 0;
-    for (let i = 0; i < CHAPTERS.length; i++) {
-      if (curr >= CHAPTERS[i].time) {
-        idx = i;
-      }
-    }
-    setActiveChapterIndex(idx);
-  };
-
-  const handleLoadedMetadata = () => {
-    if (videoRef.current && videoRef.current.duration) {
-      setDuration(videoRef.current.duration);
-    }
-  };
-
   const handleSeekChapter = (seekTime, idx) => {
-    if (!videoRef.current) return;
     setHasStarted(true);
-    videoRef.current.currentTime = seekTime;
-    videoRef.current.play().catch(() => {});
+    setStartAt(seekTime);
+    setPlayerKey((k) => k + 1);
     setActiveChapterIndex(idx);
-    requestAnimationFrame(() => {
-      videoRef.current?.focus({ preventScroll: true });
-    });
   };
 
   const handleStartPlayback = (e) => {
@@ -182,14 +190,10 @@ export default function PharmacyPosPage() {
       e.preventDefault?.();
       e.stopPropagation?.();
     }
-    if (!videoRef.current) return;
     setHasStarted(true);
-    videoRef.current.currentTime = 0;
-    videoRef.current.play().catch(() => {});
+    setStartAt(0);
+    setPlayerKey((k) => k + 1);
     setActiveChapterIndex(0);
-    requestAnimationFrame(() => {
-      videoRef.current?.focus({ preventScroll: true });
-    });
   };
 
   // Typing effect for FAQ terminal
@@ -252,17 +256,11 @@ export default function PharmacyPosPage() {
     }
   };
 
-  const formatSecs = (sec) => {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s < 10 ? '0' : ''}${s}`;
-  };
-
   return (
-    <div className="phm-page-root">
+    <div className="phm-page-root home-chatmate-theme">
       {/* Real Site Navbar */}
       <div className="page-container" style={{ paddingTop: '16px' }}>
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       {/* =========================================================================
@@ -312,15 +310,15 @@ export default function PharmacyPosPage() {
           {/* 3 Stats Bar with Animated Counter Shimmer */}
           <div className="phm-stats-row">
             <div className="phm-stat-box">
-              <b className="phm-stat-val">$199</b>
+              <b className="phm-stat-val"><AnimatedCounter value={199} prefix="$" /></b>
               <span className="phm-stat-label">One-time license</span>
             </div>
             <div className="phm-stat-box">
-              <b className="phm-stat-val">$20</b>
+              <b className="phm-stat-val"><AnimatedCounter value={20} prefix="$" /></b>
               <span className="phm-stat-label">Per month, cloud</span>
             </div>
             <div className="phm-stat-box">
-              <b className="phm-stat-val">0</b>
+              <b className="phm-stat-val"><AnimatedCounter value={0} /></b>
               <span className="phm-stat-label">Surprise fees</span>
             </div>
           </div>
@@ -345,49 +343,40 @@ export default function PharmacyPosPage() {
           </div>
 
           <div className="phm-demo-grid">
-            {/* Left: Real Video Player with Real Software UI Frame */}
-            <div className="phm-player-box phm-card-br phm-reveal">
-              <div
-                className="phm-video-inner-container"
-                onKeyDown={(e) => handleVideoKeyDown(e, videoRef.current)}
-              >
-                <video
-                  ref={videoRef}
-                  tabIndex={0}
-                  src="/products/PHARMACY POS DEMO VIDEO.mp4#t=14.0"
-                  controls
-                  playsInline
-                  preload="auto"
-                  className="phm-video-tag"
-                  onClick={(e) => e.currentTarget.focus({ preventScroll: true })}
-                  onTimeUpdate={handleTimeUpdate}
-                  onLoadedMetadata={handleLoadedMetadata}
-                  onPlay={() => setHasStarted(true)}
-                />
-
-                {/* Floating Interactive Play Overlay (fades out on play) */}
-                {!hasStarted && (
-                  <div className="phm-play-overlay" onClick={handleStartPlayback}>
-                    <button
-                      type="button"
-                      className="phm-play-circle"
-                      aria-label="Play video demo"
-                      onClick={handleStartPlayback}
-                    >
-                      <Play size={26} fill="currentColor" />
-                    </button>
-                    <span className="phm-play-hint">WATCH REAL SOFTWARE DEMO</span>
-                  </div>
+            {/* Left: Lightweight Click-to-Load YouTube Player */}
+            <div className="phm-player-box phm-reveal">
+              <div className="phm-video-inner-container">
+                {hasStarted ? (
+                  <iframe
+                    key={playerKey}
+                    src={`https://www.youtube.com/embed/${PHARMACY_YT_ID}?autoplay=1&start=${startAt}&rel=0`}
+                    title="MedKit Pharmacy POS Demo Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="phm-yt-iframe"
+                  />
+                ) : (
+                  <>
+                    <img
+                      src={thumbSrc}
+                      alt="MedKit Pharmacy POS Software Demo"
+                      loading="lazy"
+                      className="phm-yt-thumb"
+                      onError={() => setThumbSrc(`https://i.ytimg.com/vi/${PHARMACY_YT_ID}/hqdefault.jpg`)}
+                    />
+                    <div className="phm-play-overlay" onClick={handleStartPlayback}>
+                      <button
+                        type="button"
+                        className="phm-play-circle"
+                        aria-label="Play YouTube video demo"
+                        onClick={handleStartPlayback}
+                      >
+                        <Play size={26} fill="currentColor" />
+                      </button>
+                      <span className="phm-play-hint">WATCH YOUTUBE SOFTWARE DEMO</span>
+                    </div>
+                  </>
                 )}
-              </div>
-
-              {/* Progress Ticker Overlay Bar */}
-              <div className="phm-video-ticker">
-                <span className="phm-ticker-time">{formatSecs(currentTime)}</span>
-                <div className="phm-ticker-bar">
-                  <i style={{ width: `${(currentTime / (duration || 118)) * 100}%` }} />
-                </div>
-                <span className="phm-ticker-time">{formatSecs(duration || 118)}</span>
               </div>
             </div>
 
@@ -416,9 +405,9 @@ export default function PharmacyPosPage() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: WORKFLOW (Dark #070708 Canvas - 4 Steps Animated)
+          SECTION 3: WORKFLOW (4 Steps + Live Dispensing & Offline-Sync Flow)
           ========================================================================= */}
-      <section className="phm-sec phm-sec-dark" id="workflow">
+      <section className="phm-sec phm-sec-dark" id="workflow" ref={pipelineRef}>
         <div className="phm-wrap">
           <div className="phm-sec-head phm-reveal">
             <div>
@@ -430,6 +419,57 @@ export default function PharmacyPosPage() {
             <p className="phm-head-p">
               It follows how a pharmacy counter already works, so staff learn it in an afternoon.
             </p>
+          </div>
+
+          <div className="sys-flow-panel phm-reveal" aria-label="Live pharmacy dispensing pipeline simulation">
+            <div className="sys-flow-header">
+              <span className="sys-flow-badge">
+                <span className="sys-live-dot" aria-hidden="true" />
+                <span>LIVE COUNTER PIPELINE · FEFO + OFFLINE SYNC</span>
+              </span>
+              <span className="sys-flow-meta">
+                Active: {PHM_PIPELINE_NODES[phmTimeline.stage]?.title} — Click any stage
+              </span>
+            </div>
+
+            <div className="sys-flow-row">
+              {PHM_PIPELINE_NODES.map((node, idx) => {
+                const IconComp = node.icon;
+                const isActive = phmTimeline.stage === idx;
+                return (
+                  <React.Fragment key={node.step}>
+                    <button
+                      type="button"
+                      className={`sys-flow-node ${isActive ? 'is-active' : ''}`}
+                      onClick={() => phmTimeline.setManualStage(idx)}
+                      onMouseLeave={() => phmTimeline.setManualStage(null)}
+                    >
+                      <div className="sys-node-top">
+                        <span className="sys-node-icon" aria-hidden="true">
+                          <IconComp size={16} />
+                        </span>
+                        <span className="sys-node-step">STEP {node.step}</span>
+                      </div>
+                      <h3 className="sys-node-title">{node.title}</h3>
+                      <p className="sys-node-caption">{node.caption}</p>
+                      <div className="sys-node-telemetry">{node.telemetry}</div>
+                    </button>
+                    {idx < PHM_PIPELINE_NODES.length - 1 ? (
+                      <FlowConnectorArrow
+                        state={
+                          phmTimeline.stage > idx
+                            ? 'completed'
+                            : phmTimeline.stage === idx && phmTimeline.traveling
+                              ? 'traveling'
+                              : 'idle'
+                        }
+                        progress={phmTimeline.stage === idx ? phmTimeline.progress : 0}
+                      />
+                    ) : null}
+                  </React.Fragment>
+                );
+              })}
+            </div>
           </div>
 
           <div className="phm-flow-grid">
@@ -772,7 +812,7 @@ export default function PharmacyPosPage() {
 
           {/* Right: 3D Interactive Three.js Cube */}
           <div className="phm-cta-cube-col phm-reveal">
-            <CubeScene />
+            <CubeScene variant="light" />
           </div>
         </div>
       </section>
@@ -786,7 +826,7 @@ export default function PharmacyPosPage() {
       )}
 
       {/* Real Site Footer */}
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import CornerBracket from './CornerBracket';
+import { AnimatedCounter } from '../utils/homeAnimations';
 import './Hero.css';
 
 export default function Hero() {
@@ -16,8 +17,26 @@ export default function Hero() {
 
   return (
     <section className="hero-container" onMouseMove={handleMouseMove}>
-      {/* Ambient warm purple/violet glow */}
+      {/* Ambient layered violet glow */}
       <div className="hero-center-glow" aria-hidden="true" />
+
+      {/* Subtle architectural orbital backdrop behind hero whitespace */}
+      <div
+        className="hero-bg-architecture"
+        style={{
+          transform: `translate(${mouseOffset.x * -10}px, ${mouseOffset.y * -10}px)`,
+        }}
+        aria-hidden="true"
+      >
+        <div className="hero-orbit-ring ring-outer" />
+        <div className="hero-orbit-ring ring-inner" />
+        <div className="hero-orbit-beacon">
+          <span className="orbit-beacon-dot" />
+        </div>
+        <div className="hero-float-chip chip-top">API · 12ms</div>
+        <div className="hero-float-chip chip-mid">99.98% UPTIME</div>
+        <div className="hero-float-chip chip-low">CI/CD · ACTIVE</div>
+      </div>
 
       {/* Floating purple glowing dot accent */}
       <div
@@ -95,18 +114,24 @@ export default function Hero() {
         {/* Right Column: Clean stats strip */}
         <div className="hero-stats-row">
           <div className="stat-cell">
-            <div className="stat-number">10+</div>
+            <div className="stat-number">
+              <AnimatedCounter value={10} suffix="+" active />
+            </div>
             <div className="stat-caption">PROJECTS SHIPPED</div>
           </div>
 
           <div className="stat-cell">
-            <div className="stat-number">2 wk</div>
+            <div className="stat-number">
+              <AnimatedCounter value={2} suffix=" wk" active />
+            </div>
             <div className="stat-caption">TO THE FIRST RELEASE</div>
           </div>
 
           <div className="stat-cell">
             <div className="stat-rating-header">
-              <span className="stat-number">4.9/5</span>
+              <span className="stat-number">
+                <AnimatedCounter value={4.9} decimals={1} suffix="/5" active />
+              </span>
               <div className="vertexia-mini-badge">
                 <span className="mini-cube"></span>
                 <span className="mini-text">Get Vertexia</span>

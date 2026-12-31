@@ -1,58 +1,81 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import CornerBracket from './CornerBracket';
 import './FAQ.css';
 
+const FAQ_LIST = [
+  {
+    id: '01',
+    question: 'How much does it cost to use the software?',
+    answer: 'Pharmacy POS and Garage CRM are available for $199 as a one-time license, or $20 per month for cloud access with sync, backups and updates. Custom enterprise solutions are quoted based on your multi-branch requirements.',
+  },
+  {
+    id: '02',
+    question: 'How fast can you deploy?',
+    answer: 'Ready-to-deploy systems like MedKit POS and Garage CRM can be set up almost instantly. Custom workflows take a few days of scoping and integration.',
+  },
+  {
+    id: '03',
+    question: 'Who owns the data and system?',
+    answer: 'You have 100% ownership of your business data, local backups, and system configurations. Everything stays secure under your control.',
+  },
+  {
+    id: '04',
+    question: 'Do you work with small stores or large enterprises?',
+    answer: 'We build solutions for everyone—from single-counter local pharmacies and automotive garages to multi-branch retail stores.',
+  },
+  {
+    id: '05',
+    question: 'What tech stack do you use?',
+    answer: 'We use a robust stack including React, Next.js, Node.js, Electron for desktop apps, TypeScript, and secure local/cloud databases.',
+  },
+  {
+    id: '06',
+    question: 'How do we stay in the loop during updates?',
+    answer: 'You get direct communication channels, automated system logs, and scheduled milestone updates straight from our engineering team.',
+  },
+  {
+    id: '07',
+    question: 'Can you integrate with existing hardware?',
+    answer: 'Yes, our POS and CRM systems integrate smoothly with standard thermal receipt printers, barcode scanners, and cash drawers.',
+  },
+  {
+    id: '08',
+    question: 'What happens after launch?',
+    answer: 'We provide ongoing software updates, data backup support, and priority technical assistance whenever your business needs it.',
+  },
+];
+
 export default function FAQ() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const timerRef = useRef(null);
 
-  const faqs = [
-    {
-      id: '01',
-      question: 'How much does it cost to use the software?',
-      answer: 'Pharmacy POS and Garage CRM are available for $199 as a one-time license, or $20 per month for cloud access with sync, backups and updates. Custom enterprise solutions are quoted based on your multi-branch requirements.',
-    },
-    {
-      id: '02',
-      question: 'How fast can you deploy?',
-      answer: 'Ready-to-deploy systems like MedKit POS and Garage CRM can be set up almost instantly. Custom workflows take a few days of scoping and integration.',
-    },
-    {
-      id: '03',
-      question: 'Who owns the data and system?',
-      answer: 'You have 100% ownership of your business data, local backups, and system configurations. Everything stays secure under your control.',
-    },
-    {
-      id: '04',
-      question: 'Do you work with small stores or large enterprises?',
-      answer: 'We build solutions for everyone—from single-counter local pharmacies and automotive garages to multi-branch retail stores.',
-    },
-    {
-      id: '05',
-      question: 'What tech stack do you use?',
-      answer: 'We use a robust stack including React, Next.js, Node.js, Electron for desktop apps, TypeScript, and secure local/cloud databases.',
-    },
-    {
-      id: '06',
-      question: 'How do we stay in the loop during updates?',
-      answer: 'You get direct communication channels, automated system logs, and scheduled milestone updates straight from our engineering team.',
-    },
-    {
-      id: '07',
-      question: 'Can you integrate with existing hardware?',
-      answer: 'Yes, our POS and CRM systems integrate smoothly with standard thermal receipt printers, barcode scanners, and cash drawers.',
-    },
-    {
-      id: '08',
-      question: 'What happens after launch?',
-      answer: 'We provide ongoing software updates, data backup support, and priority technical assistance whenever your business needs it.',
-    },
-  ];
+  const current = FAQ_LIST[activeIdx];
+  const [typedAnswer, setTypedAnswer] = useState(FAQ_LIST[0].answer);
 
-  const current = faqs[activeIdx];
+  useEffect(() => {
+    const fullText = FAQ_LIST[activeIdx].answer;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      return undefined;
+    }
+
+    setTypedAnswer('');
+    let n = 0;
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      n += 3;
+      setTypedAnswer(fullText.slice(0, n));
+      if (n >= fullText.length) {
+        clearInterval(timerRef.current);
+      }
+    }, 16);
+
+    return () => clearInterval(timerRef.current);
+  }, [activeIdx]);
 
   return (
-    <section className="faq-section" id="faq" aria-label="Questions, answered">
+    <section className="faq-section home-reveal" id="faq" aria-label="Questions, answered">
       <div className="faq-container">
         {/* Section Header */}
         <div className="faq-head">
@@ -78,7 +101,7 @@ export default function FAQ() {
         <div className="faq-layout">
           {/* Left Questions List */}
           <div className="faq-questions-list" role="tablist" aria-label="Frequently Asked Questions">
-            {faqs.map((item, idx) => {
+            {FAQ_LIST.map((item, idx) => {
               const isActive = activeIdx === idx;
               return (
                 <button
@@ -123,7 +146,10 @@ export default function FAQ() {
 
               <div className="terminal-answer-box" key={current.id}>
                 <p className="terminal-answer-text">
-                  {current.answer}
+                  {typeof window !== 'undefined' &&
+                  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? current.answer
+                    : typedAnswer}
                   <span className="terminal-cursor-block" aria-hidden="true">█</span>
                 </p>
               </div>

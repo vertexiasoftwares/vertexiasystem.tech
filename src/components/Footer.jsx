@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import CornerBracket from './CornerBracket';
 import './Footer.css';
 
-export default function Footer() {
+export default function Footer({ theme = 'light' }) {
   const scrollToTop = (e) => {
     e.preventDefault();
     if (window.__lenis) {
@@ -144,7 +144,7 @@ export default function Footer() {
               aria-label="Vertexia Agency — home"
             >
               <img
-                src="/logo/vertexia-logo.png?v=3"
+                src={theme === 'light' ? '/logo/vertexia-logo-light.png?v=1' : '/logo/vertexia-logo.png?v=3'}
                 alt=""
                 className="footer-logo-img"
                 width="66"

@@ -4,7 +4,7 @@ import CornerBracket from './CornerBracket';
 import CubeScene from './CubeScene';
 import './ContactCTA.css';
 
-export default function ContactCTA() {
+export default function ContactCTA({ cubeVariant = 'light' }) {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -110,7 +110,7 @@ export default function ContactCTA() {
 
           {/* Right Column: Interactive 3D Cube Scene */}
           <div className="cta-graphic-col">
-            <CubeScene />
+            <CubeScene variant={cubeVariant} />
           </div>
         </div>
       </div>

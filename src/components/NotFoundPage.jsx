@@ -25,10 +25,10 @@ export default function NotFoundPage() {
   };
 
   return (
-    <div className="nf-page-root">
+    <div className="nf-page-root home-chatmate-theme">
       {/* Real Site Navbar */}
       <div className="page-container" style={{ paddingTop: '16px' }}>
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       <main className="nf-main-sec">
@@ -94,7 +94,7 @@ export default function NotFoundPage() {
       </main>
 
       {/* Real Site Footer */}
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

@@ -35,10 +35,10 @@ export default function LegalPage({ docKey = 'privacy' }) {
   };
 
   return (
-    <div className="legal-page-root">
+    <div className="legal-page-root home-chatmate-theme">
       {/* Top Navbar */}
       <div className="page-container" style={{ paddingTop: '16px' }}>
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       {/* SECTION 1: HERO (Dark #070708 + Cyan/Blue/Violet Glow) */}
@@ -140,8 +140,13 @@ export default function LegalPage({ docKey = 'privacy' }) {
 
             {/* Right Main Clauses */}
             <div className="lg-clauses-col">
-              {doc.sections.map((sec) => (
-                <section key={sec.id} id={sec.id} className="lg-clause-card">
+              {doc.sections.map((sec, sIdx) => (
+                <section
+                  key={sec.id}
+                  id={sec.id}
+                  className="lg-clause-card home-reveal"
+                  style={{ '--reveal-delay': `${(sIdx % 4) * 55}ms` }}
+                >
                   <div className="lg-clause-top">
                     <span className="lg-clause-num">{sec.num}</span>
                     <h2 className="lg-clause-heading">{sec.heading}</h2>
@@ -182,7 +187,7 @@ export default function LegalPage({ docKey = 'privacy' }) {
       </main>
 
       {/* Real Site Footer */}
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

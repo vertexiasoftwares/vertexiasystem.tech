@@ -463,10 +463,10 @@ export default function ChatMatePage() {
   };
 
   return (
-    <div className="cm2-root">
+    <div className="cm2-root home-chatmate-theme">
       <div className="cm2-nav-shell">
         <div className="page-container">
-          <Navbar />
+          <Navbar theme="light" />
         </div>
       </div>
 
@@ -910,7 +910,7 @@ export default function ChatMatePage() {
         </div>
       ) : null}
 
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

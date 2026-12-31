@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CornerBracket from './CornerBracket';
+import { useSequentialPipeline } from '../utils/pipelineHook';
 import './ContactPage.css';
 
 const STEPS = [
@@ -28,6 +29,8 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [localTime, setLocalTime] = useState('');
+  const stepsRef = useRef(null);
+  const contactTimeline = useSequentialPipeline(STEPS.length, stepsRef, 2000);
 
   useEffect(() => {
     if (window.__lenis) {
@@ -84,12 +87,12 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="vxc-root">
+    <div className="vxc-root home-chatmate-theme">
       <div
         className="page-container vxc-navbar-container"
         style={{ paddingTop: '20px', position: 'relative', zIndex: 1000 }}
       >
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       <main className="vxc-main">
@@ -230,10 +233,21 @@ export default function ContactPage() {
 
             <div className="vxc-divider" aria-hidden="true" />
 
-            <div className="vxc-steps">
-              <h3 className="vxc-kicker">WHAT HAPPENS NEXT</h3>
+            <div className="vxc-steps" ref={stepsRef}>
+              <div className="sys-flow-header" style={{ marginBottom: '4px' }}>
+                <h3 className="vxc-kicker">WHAT HAPPENS NEXT</h3>
+                <span className="sys-flow-badge">
+                  <span className="sys-live-dot" aria-hidden="true" />
+                  <span>LIVE INQUIRY SLA</span>
+                </span>
+              </div>
               {STEPS.map((step, i) => (
-                <div className="vxc-step" key={step.title}>
+                <div
+                  className={`vxc-step ${contactTimeline.stage === i ? 'is-active-step' : ''}`}
+                  key={step.title}
+                  onMouseEnter={() => contactTimeline.setManualStage(i)}
+                  onMouseLeave={() => contactTimeline.setManualStage(null)}
+                >
                   <span className="vxc-step-num">{String(i + 1).padStart(2, '0')}</span>
                   <div>
                     <h4 className="vxc-step-title">{step.title}</h4>
@@ -246,7 +260,7 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

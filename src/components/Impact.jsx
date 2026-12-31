@@ -1,17 +1,13 @@
 import React, { useState, useMemo } from 'react';
+import { AnimatedCounter } from '../utils/homeAnimations';
 import './Impact.css';
 
 export default function Impact() {
   const [hoveredCell, setHoveredCell] = useState(null);
 
-  // Generate 52 weeks x 7 days heatmap grid matching screenshot 1
+  // Generate 52 weeks x 7 days heatmap grid
   const heatmapData = useMemo(() => {
-    // Deterministic pseudo-random seed pattern to match the screenshot's density
     const weeks = [];
-    const baseCommitTotal = 3412;
-    let runningCommits = 0;
-
-    // Pattern seed values for 52 columns x 7 rows
     const seedPattern = [
       0, 2, 1, 3, 0, 4, 1, 2, 0, 3, 4, 1, 0, 2, 3, 1, 4, 0, 2, 1,
       3, 4, 0, 1, 2, 3, 0, 4, 1, 2, 0, 3, 4, 2, 1, 0, 3, 4, 1, 2,
@@ -24,19 +20,16 @@ export default function Impact() {
       const days = [];
       for (let d = 0; d < 7; d++) {
         const seedIndex = (w * 7 + d) % seedPattern.length;
-        // Bias higher commits on weekdays, fewer on weekends
         let level = seedPattern[seedIndex];
-        if (d === 0 || d === 6) { // Sun or Sat
+        if (d === 0 || d === 6) {
           level = level > 1 ? level - 1 : 0;
         }
 
-        // Commit count based on level
         const count = level === 4 ? Math.floor(18 + (w % 9)) :
                       level === 3 ? Math.floor(11 + (w % 6)) :
                       level === 2 ? Math.floor(6 + (w % 4)) :
                       level === 1 ? Math.floor(2 + (w % 3)) : 0;
 
-        runningCommits += count;
         days.push({
           day: d,
           week: w,
@@ -50,16 +43,16 @@ export default function Impact() {
   }, []);
 
   const stats = [
-    { value: '10+', label: 'PRODUCTS SHIPPED', isAccent: true },
-    { value: '99.98%', label: 'UPTIME ACROSS CLIENT APPS', isAccent: false },
-    { value: '2 weeks', label: 'TO THE FIRST RELEASE', isAccent: false },
-    { value: '4.9/5', label: 'AVERAGE CLIENT RATING', isAccent: false },
+    { num: 10, decimals: 0, suffix: '+', label: 'PRODUCTS SHIPPED', isAccent: true },
+    { num: 99.98, decimals: 2, suffix: '%', label: 'UPTIME ACROSS CLIENT APPS', isAccent: false },
+    { num: 2, decimals: 0, suffix: ' weeks', label: 'TO THE FIRST RELEASE', isAccent: false },
+    { num: 4.9, decimals: 1, suffix: '/5', label: 'AVERAGE CLIENT RATING', isAccent: false },
   ];
 
   const dayLabels = ['MON', '', 'WED', '', 'FRI', '', 'SUN'];
 
   return (
-    <section className="impact-section" id="impact" aria-label="A year of shipping, one square a day.">
+    <section className="impact-section home-reveal" id="impact" aria-label="A year of shipping, one square a day.">
       <div className="impact-container">
         {/* Section Header */}
         <div className="impact-head">
@@ -87,7 +80,9 @@ export default function Impact() {
         <div className="impact-stats-row">
           {stats.map((stat, idx) => (
             <div key={idx} className={`impact-stat-col ${stat.isAccent ? 'is-accent-stat' : ''}`}>
-              <span className="impact-stat-val">{stat.value}</span>
+              <span className="impact-stat-val">
+                <AnimatedCounter value={stat.num} decimals={stat.decimals} suffix={stat.suffix} />
+              </span>
               <span className="impact-stat-lbl">{stat.label}</span>
             </div>
           ))}
@@ -106,7 +101,11 @@ export default function Impact() {
             {/* 52 Columns Grid */}
             <div className="heatmap-grid" role="grid" aria-label="Commit activity calendar">
               {heatmapData.map((week, wIdx) => (
-                <div key={wIdx} className="heatmap-col">
+                <div
+                  key={wIdx}
+                  className="heatmap-col"
+                  style={{ '--col-delay': `${wIdx * 14}ms` }}
+                >
                   {week.map((cell, dIdx) => (
                     <div
                       key={dIdx}
@@ -123,7 +122,15 @@ export default function Impact() {
 
           {/* Heatmap Footer Legend & Commit Counter */}
           <div className="heatmap-footer">
-            <span className="commits-counter">3,412 COMMITS IN THE LAST YEAR</span>
+            <span className="commits-counter">
+              {hoveredCell
+                ? `WEEK ${hoveredCell.week + 1} · DAY ${hoveredCell.day + 1}: ${hoveredCell.count} COMMITS`
+                : (
+                  <>
+                    <AnimatedCounter value={3412} /> COMMITS IN THE LAST YEAR
+                  </>
+                )}
+            </span>
 
             <div className="heatmap-legend" aria-label="Heatmap scale">
               <span className="legend-label">LESS</span>

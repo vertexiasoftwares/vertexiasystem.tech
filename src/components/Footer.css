@@ -355,27 +355,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 0.75;
+  line-height: 1.04;
   user-select: none;
-  overflow: hidden;
-  padding: 24px 0 16px;
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding: 28px 0 22px;
 }
 
 .footer-watermark-text {
   display: block;
   font-family: 'Archivo', sans-serif;
   font-weight: 900;
-  font-size: clamp(30px, 7.8vw, 142px);
+  font-size: clamp(30px, 7.6vw, 136px);
+  line-height: 1.04;
   letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.14);
   white-space: nowrap;
   text-transform: uppercase;
-  transition: color 0.6s ease;
+  transition: color 0.6s ease, opacity 0.4s ease;
   pointer-events: none;
 }
 
 .footer-section:hover .footer-watermark-text {
-  color: rgba(56, 189, 248, 0.1);
+  color: rgba(56, 189, 248, 0.24);
 }
 
 /* Bottom Legal Row */

@@ -38,7 +38,7 @@ const articles = [
 
 export default function Blog() {
   return (
-    <section className="blog-section" id="blog" aria-label="Notes from the build">
+    <section className="blog-section home-reveal" id="blog" aria-label="Notes from the build">
       <div className="blog-container">
         {/* Section Header */}
         <div className="blog-head">

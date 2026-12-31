@@ -1,15 +1,30 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-const ACCENT = '#38bdf8'; // logo electric cyan-blue
-const VIOLET = '#9333ea'; // logo violet accent
-const GRAY = '#232323';   // dark cubes
+const DARK_PALETTE = {
+  accent: '#38bdf8',
+  violet: '#9333ea',
+  base: '#232323',
+  silver: 0xd9d9e0,
+  envBg: 0x030304,
+};
 
-export default function CubeScene() {
+const LIGHT_PALETTE = {
+  accent: '#7c3aed',
+  violet: '#a78bfa',
+  base: '#1e1b2e',
+  silver: 0xc4b5fd,
+  envBg: 0xf5f3ff,
+};
+
+export default function CubeScene({ variant = 'dark' }) {
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    const palette = variant === 'light' ? LIGHT_PALETTE : DARK_PALETTE;
+    const ACCENT = palette.accent;
+    const VIOLET = palette.violet;
     const stage = stageRef.current;
     const canvas = canvasRef.current;
 
@@ -30,7 +45,7 @@ export default function CubeScene() {
     // Studio reflections: bright soft panels baked into an environment map
     const pm = new THREE.PMREMGenerator(renderer);
     const env = new THREE.Scene();
-    env.background = new THREE.Color(0x030304);
+    env.background = new THREE.Color(palette.envBg);
     [
       [7, 1.6, 0xffffff, 2.6, [3, 6, 4]],
       [2, 8, 0xffffff, 2.2, [-6, 2, 3]],
@@ -78,7 +93,7 @@ export default function CubeScene() {
     }
     const geo = roundedBox(1, 0.13, 24);
 
-    const dark = new THREE.MeshPhysicalMaterial({ color: GRAY, roughness: 0.4, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.08 });
+    const dark = new THREE.MeshPhysicalMaterial({ color: palette.base, roughness: 0.35, metalness: 0.04, clearcoat: 0.8, clearcoatRoughness: 0.08 });
     const accent = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(ACCENT),
       roughness: 0.22,
@@ -86,9 +101,9 @@ export default function CubeScene() {
       clearcoat: 0.5,
       clearcoatRoughness: 0.12,
       emissive: new THREE.Color(ACCENT),
-      emissiveIntensity: 0.35,
+      emissiveIntensity: variant === 'light' ? 0.22 : 0.35,
     });
-    const silver = new THREE.MeshPhysicalMaterial({ color: 0xd9d9e0, roughness: 0.28, metalness: 0.7, clearcoat: 0.6 });
+    const silver = new THREE.MeshPhysicalMaterial({ color: palette.silver, roughness: 0.28, metalness: 0.55, clearcoat: 0.65 });
     [dark, accent, silver].forEach((m) => {
       m.color.convertSRGBToLinear();
       if (m.emissive) m.emissive.convertSRGBToLinear();
@@ -200,7 +215,7 @@ export default function CubeScene() {
       pm.dispose();
       renderer.dispose();
     };
-  }, []);
+  }, [variant]);
 
   return (
     <div ref={stageRef} style={{ position: 'relative', width: '100%', height: '100%', minHeight: 380 }}>

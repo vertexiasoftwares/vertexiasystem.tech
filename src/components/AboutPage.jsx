@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Navbar from './Navbar';
 import Team from './Team';
 import ContactCTA from './ContactCTA';
 import Footer from './Footer';
+import { AnimatedCounter } from '../utils/homeAnimations';
+import { useSequentialPipeline } from '../utils/pipelineHook';
 import './AboutPage.css';
 
 const TESTIMONIALS = [
@@ -79,6 +81,8 @@ const TIMELINE = [
 
 export default function AboutPage() {
   const [activeClient, setActiveClient] = useState(TESTIMONIALS[0].id);
+  const timelineRef = useRef(null);
+  const aboutTimeline = useSequentialPipeline(TIMELINE.length, timelineRef, 2200);
 
   // Scroll to top on mount
   useEffect(() => {
@@ -93,10 +97,10 @@ export default function AboutPage() {
     TESTIMONIALS.find((t) => t.id === activeClient) || TESTIMONIALS[0];
 
   return (
-    <div className="about-page-root">
+    <div className="about-page-root home-chatmate-theme">
       {/* Top Navbar */}
       <div className="page-container" style={{ paddingTop: '16px' }}>
-        <Navbar />
+        <Navbar theme="light" />
       </div>
 
       {/* =========================================================================
@@ -148,19 +152,19 @@ export default function AboutPage() {
         {/* 4 Stats */}
         <div className="abt-stats-row">
           <div className="abt-stat-item">
-            <span className="abt-stat-num">2024</span>
+            <span className="abt-stat-num"><AnimatedCounter value={2024} /></span>
             <span className="abt-stat-label">FOUNDED IN KARACHI</span>
           </div>
           <div className="abt-stat-item">
-            <span className="abt-stat-num">10+</span>
+            <span className="abt-stat-num"><AnimatedCounter value={10} suffix="+" /></span>
             <span className="abt-stat-label">SYSTEMS DELIVERED</span>
           </div>
           <div className="abt-stat-item">
-            <span className="abt-stat-num">140K+</span>
+            <span className="abt-stat-num"><AnimatedCounter value={140} suffix="K+" /></span>
             <span className="abt-stat-label">LINES OF CODE</span>
           </div>
           <div className="abt-stat-item">
-            <span className="abt-stat-num">4</span>
+            <span className="abt-stat-num"><AnimatedCounter value={4} /></span>
             <span className="abt-stat-label">DEVELOPERS</span>
           </div>
         </div>
@@ -171,10 +175,10 @@ export default function AboutPage() {
           ========================================================================= */}
       <section className="abt-rules-section" aria-label="Four Rules We Do Not Bend">
         <div className="abt-rules-container">
-          <div className="abt-rules-header">
+          <div className="abt-rules-header home-reveal">
             <div>
-              <div className="abt-eyebrow" style={{ color: '#070708', marginBottom: '8px' }}>
-                <span className="abt-eyebrow-dot" style={{ backgroundColor: '#070708', boxShadow: 'none' }} aria-hidden="true" />
+              <div className="abt-eyebrow" style={{ color: '#18181b', marginBottom: '8px' }}>
+                <span className="abt-eyebrow-dot" aria-hidden="true" />
                 <span className="abt-eyebrow-bracket">[</span>
                 <span>01 / PRINCIPLES</span>
                 <span className="abt-eyebrow-bracket">]</span>
@@ -206,11 +210,11 @@ export default function AboutPage() {
       {/* =========================================================================
           SECTION 3: TIMELINE / YEARS OF SHIPPING (Bone #ECE7DD Canvas)
           ========================================================================= */}
-      <section className="abt-timeline-section" aria-label="Years of Shipping Timeline">
+      <section className="abt-timeline-section" aria-label="Years of Shipping Timeline" ref={timelineRef}>
         <div className="abt-timeline-container">
-          <div className="abt-timeline-header">
-            <div className="abt-eyebrow" style={{ color: '#070708', marginBottom: '8px' }}>
-              <span className="abt-eyebrow-dot" style={{ backgroundColor: '#070708', boxShadow: 'none' }} aria-hidden="true" />
+          <div className="abt-timeline-header home-reveal">
+            <div className="abt-eyebrow" style={{ color: '#18181b', marginBottom: '8px' }}>
+              <span className="abt-eyebrow-dot" aria-hidden="true" />
               <span className="abt-eyebrow-bracket">[</span>
               <span>02 / TIMELINE</span>
               <span className="abt-eyebrow-bracket">]</span>
@@ -220,11 +224,15 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="abt-timeline-grid">
-            {TIMELINE.map((item) => (
+          <div className="abt-timeline-grid home-reveal">
+            {TIMELINE.map((item, idx) => (
               <div
                 key={item.year}
-                className={`abt-milestone ${item.isCurrent ? 'is-current' : ''}`}
+                className={`abt-milestone ${item.isCurrent ? 'is-current' : ''} ${
+                  aboutTimeline.stage === idx ? 'is-active' : ''
+                }`}
+                onMouseEnter={() => aboutTimeline.setManualStage(idx)}
+                onMouseLeave={() => aboutTimeline.setManualStage(null)}
               >
                 <div className="abt-milestone-dot" aria-hidden="true" />
                 <div className="abt-milestone-year">{item.year}</div>
@@ -300,12 +308,12 @@ export default function AboutPage() {
       {/* =========================================================================
           SECTION 6: 3D THREE.JS CUBE CALL TO ACTION
           ========================================================================= */}
-      <ContactCTA />
+      <ContactCTA cubeVariant="light" />
 
       {/* =========================================================================
           SECTION 7: FOOTER
           ========================================================================= */}
-      <Footer />
+      <Footer theme="light" />
     </div>
   );
 }

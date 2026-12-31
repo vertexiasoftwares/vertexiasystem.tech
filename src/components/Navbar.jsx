@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import CornerBracket from './CornerBracket';
 import './Navbar.css';
 
-export default function Navbar() {
+export default function Navbar({ theme = 'light' }) {
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeTimerRef = useRef(null);
@@ -156,7 +156,7 @@ export default function Navbar() {
       {/* Brand Logo */}
       <a href="/" onClick={handleGoHome} className="brand-logo" aria-label="Vertexia Agency — home">
         <img
-          src="/logo/vertexia-logo.png?v=3"
+          src={theme === 'light' ? '/logo/vertexia-logo-light.png?v=1' : '/logo/vertexia-logo.png?v=3'}
           alt=""
           className="brand-logo-img"
           width="57"

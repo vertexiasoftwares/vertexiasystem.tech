@@ -314,11 +314,11 @@ export function buildStructuredData(routePath) {
       name: 'MedKit POS — 2-Minute Pharmacy Software Walkthrough',
       description:
         'Live walkthrough of MedKit POS showing pharmacy dashboard, stock & batch entry, barcode billing, returns, profit reports, and offline mode.',
-      thumbnailUrl: [DEFAULT_OG_IMAGE],
+      thumbnailUrl: ['https://i.ytimg.com/vi/CxAddL7R7LE/maxresdefault.jpg', DEFAULT_OG_IMAGE],
       uploadDate: '2026-11-20T00:00:00+05:00',
       duration: 'PT1M58S',
-      contentUrl: `${SITE_URL}/products/PHARMACY%20POS%20DEMO%20VIDEO.mp4`,
-      embedUrl: `${SITE_URL}/products/pharmacy-pos#demo`,
+      contentUrl: 'https://youtu.be/CxAddL7R7LE',
+      embedUrl: 'https://www.youtube.com/embed/CxAddL7R7LE',
       publisher: { '@id': `${SITE_URL}/#organization` },
     });
   }
@@ -367,11 +367,11 @@ export function buildStructuredData(routePath) {
       name: 'Garage CRM Suite — 2-Minute Workshop Software Walkthrough',
       description:
         'Live walkthrough of Garage CRM Suite showing vehicle check-in, estimates, mechanic assignment, spare parts inventory, and invoicing.',
-      thumbnailUrl: [DEFAULT_OG_IMAGE],
+      thumbnailUrl: ['https://i.ytimg.com/vi/RsQPO8FWn4M/maxresdefault.jpg', DEFAULT_OG_IMAGE],
       uploadDate: '2026-12-15T00:00:00+05:00',
       duration: 'PT2M0S',
-      contentUrl: `${SITE_URL}/products/Garage%20CRM%20Demo%20Video%20New.mp4`,
-      embedUrl: `${SITE_URL}/products/garage-crm#demo`,
+      contentUrl: 'https://youtu.be/RsQPO8FWn4M',
+      embedUrl: 'https://www.youtube.com/embed/RsQPO8FWn4M',
       publisher: { '@id': `${SITE_URL}/#organization` },
     });
   }
