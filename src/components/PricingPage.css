@@ -132,7 +132,7 @@
   font-stretch: 125%;
   font-variation-settings: 'wdth' 125, 'wght' 800;
   font-weight: 800;
-  font-size: clamp(40px, 6vw, 92px);
+  font-size: clamp(30px, 7.8vw, 92px);
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -812,6 +812,11 @@
 }
 
 @media (max-width: 600px) {
+  .prc-hero-container,
+  .prc-plans-container {
+    padding: 0 16px;
+  }
+
   .prc-stats-strip {
     flex-direction: column;
     align-items: flex-start;

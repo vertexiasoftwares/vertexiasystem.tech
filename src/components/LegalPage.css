@@ -108,7 +108,7 @@
   font-stretch: 125%;
   font-variation-settings: 'wdth' 125, 'wght' 800;
   font-weight: 800;
-  font-size: clamp(38px, 5.4vw, 84px);
+  font-size: clamp(30px, 7.6vw, 84px);
   line-height: 0.96;
   letter-spacing: -0.025em;
   text-transform: uppercase;
@@ -419,7 +419,14 @@
 }
 
 @media (max-width: 560px) {
+  .lg-wrap {
+    padding: 0 16px;
+  }
   .lg-meta-strip {
     grid-template-columns: 1fr;
+  }
+  .lg-help-btn {
+    width: 100%;
+    justify-content: space-between;
   }
 }

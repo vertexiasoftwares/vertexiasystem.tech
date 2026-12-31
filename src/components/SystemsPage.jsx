@@ -12,6 +12,11 @@ import {
   ShieldCheck,
   Zap,
   CloudUpload,
+  Check,
+  Sparkles,
+  Receipt,
+  ScanBarcode,
+  Car,
 } from 'lucide-react';
 import Navbar from './Navbar';
 import PixelDigits from './PixelDigits';
@@ -63,8 +68,7 @@ const SYSTEMS_CATALOG = [
     statusTone: 'live',
     desc: 'Offline-first pharmacy billing, FEFO batch and expiry alerts, barcode checkout, thermal printing, and cloud backups for Windows counters.',
     price: '$199 once · $20/mo cloud',
-    image: '/products/pharmacy-pos.png',
-    imageAlt: 'MedKit Pharmacy POS software dashboard preview',
+    visualType: 'pharmacy',
     href: '/systems/pharmacy-pos',
     ctaLabel: 'Open Pharmacy POS',
     downloadHref: '/system/download/pharmacy-pos',
@@ -79,8 +83,7 @@ const SYSTEMS_CATALOG = [
     statusTone: 'live',
     desc: 'Vehicle check-in by plate number, mechanic job cards, spare parts inventory, estimates, thermal invoices, and service reminders.',
     price: '$199 once · $20/mo cloud',
-    image: '/products/garage-crm.png',
-    imageAlt: 'Vertexia Garage CRM Suite job board preview',
+    visualType: 'garage',
     href: '/systems/garage-crm',
     ctaLabel: 'Open Garage CRM',
     downloadHref: '/system/download/garage-crm',
@@ -95,8 +98,7 @@ const SYSTEMS_CATALOG = [
     statusTone: 'testing',
     desc: 'Official WhatsApp Cloud API shared inbox, broadcast campaigns, keyword flows, BYOK AI assistant, and automated POS invoice delivery.',
     price: 'From PKR 4,999 / month',
-    image: '/products/chatmate-hero.png',
-    imageAlt: 'ChatMate CRM WhatsApp workspace preview',
+    visualType: 'chatmate',
     href: '/systems/chatmate',
     ctaLabel: 'Explore ChatMate CRM',
     externalHref: CHATMATE_LOGIN_URL,
@@ -111,8 +113,7 @@ const SYSTEMS_CATALOG = [
     statusTone: 'soon',
     desc: 'Kitchen order ticket (KOT) routing, table management, recipe stock deductions, takeaway dispatch, and daily profit analytics.',
     price: 'Custom early access',
-    image: '/products/restaurant-erp.png',
-    imageAlt: 'Vertexia Restaurant ERP preview',
+    visualType: 'restaurant',
     href: '/contact',
     ctaLabel: 'Request Early Access',
     Icon: UtensilsCrossed,
@@ -125,8 +126,7 @@ const SYSTEMS_CATALOG = [
     statusTone: 'soon',
     desc: 'High-speed barcode checkout, multi-branch ledger sync, supplier payables, thermal receipts, and low-stock reorder warnings.',
     price: 'Custom early access',
-    image: '/products/retail-pos.jpeg',
-    imageAlt: 'Vertexia Retail POS software preview',
+    visualType: 'retail',
     href: '/contact',
     ctaLabel: 'Request Early Access',
     Icon: ShoppingBag,
@@ -139,13 +139,165 @@ const SYSTEMS_CATALOG = [
     statusTone: 'live',
     desc: 'Full-stack web applications, mobile companion apps, ERP integrations, and AI automation shipped in 2-week production sprints.',
     price: 'Fixed quote · Scoped call',
-    image: '/team/studio-floor.jpg',
-    imageAlt: 'Vertexia engineering studio workstation',
+    visualType: 'custom',
     href: '/contact',
     ctaLabel: 'Start Custom Project',
     Icon: Code2,
   },
 ];
+
+function SystemCardVisual({ type }) {
+  switch (type) {
+    case 'pharmacy':
+      return (
+        <div className="sys-anim-stage sys-stage-pharmacy" aria-hidden="true">
+          <div className="sys-stage-grid-bg" />
+          <div className="sys-mini-window">
+            <div className="sys-mini-bar">
+              <span className="sys-mini-title">
+                <ScanBarcode size={12} /> MEDKIT COUNTER
+              </span>
+              <span className="sys-mini-badge-ok">LOCAL SYNC ✓</span>
+            </div>
+            <div className="sys-phm-scan-wrap">
+              <div className="sys-phm-laser" />
+              <div className="sys-phm-row sys-row-1">
+                <span>Panadol 500mg</span>
+                <span className="sys-chip-violet">EXP 08/27</span>
+              </div>
+              <div className="sys-phm-row sys-row-2">
+                <span>Augmentin 625</span>
+                <span className="sys-chip-green">FEFO #1</span>
+              </div>
+              <div className="sys-phm-row sys-row-3">
+                <span>Thermal Receipt</span>
+                <span className="sys-chip-dark">Rs 887</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'garage':
+      return (
+        <div className="sys-anim-stage sys-stage-garage" aria-hidden="true">
+          <div className="sys-stage-grid-bg" />
+          <div className="sys-garage-board">
+            <div className="sys-garage-col">
+              <span className="sys-col-hd">CHECK IN</span>
+              <div className="sys-job-chip">
+                <Car size={11} /> KHI-4821
+              </div>
+              <div className="sys-job-chip muted">LEB-3307</div>
+            </div>
+            <div className="sys-garage-col is-active">
+              <span className="sys-col-hd">IN REPAIR</span>
+              <div className="sys-job-chip active-pulse">
+                <span>KHI-1196</span>
+                <small>Bilal · Brakes</small>
+              </div>
+            </div>
+            <div className="sys-garage-col">
+              <span className="sys-col-hd">READY</span>
+              <div className="sys-job-chip done">
+                <span>SKR-2050</span>
+                <small>Invoice ✓</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'chatmate':
+      return (
+        <div className="sys-anim-stage sys-stage-chatmate" aria-hidden="true">
+          <div className="sys-stage-grid-bg" />
+          <div className="sys-chat-thread">
+            <div className="sys-bubble sys-bubble-in">
+              <span>Order #412 ka status?</span>
+            </div>
+            <div className="sys-bubble sys-bubble-typing">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="sys-bubble sys-bubble-out">
+              <Sparkles size={11} />
+              <span>Dispatched · Invoice PDF sent ✓</span>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'restaurant':
+      return (
+        <div className="sys-anim-stage sys-stage-restaurant" aria-hidden="true">
+          <div className="sys-stage-grid-bg" />
+          <div className="sys-kot-card">
+            <div className="sys-kot-top">
+              <span>KOT #042 · TABLE 07</span>
+              <span className="sys-kot-timer">04:12</span>
+            </div>
+            <div className="sys-kot-items">
+              <div className="sys-kot-item item-1">
+                <Check size={11} /> <span>2x Smash Burger</span>
+              </div>
+              <div className="sys-kot-item item-2">
+                <Check size={11} /> <span>1x Mint Cooler</span>
+              </div>
+              <div className="sys-kot-item item-3">
+                <span className="sys-dot-prep" /> <span>Preparing Fries...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'retail':
+      return (
+        <div className="sys-anim-stage sys-stage-retail" aria-hidden="true">
+          <div className="sys-stage-grid-bg" />
+          <div className="sys-retail-dash">
+            <div className="sys-retail-bars">
+              <span className="bar b1" />
+              <span className="bar b2" />
+              <span className="bar b3" />
+              <span className="bar b4" />
+              <span className="bar b5" />
+            </div>
+            <div className="sys-retail-ticket">
+              <Receipt size={14} />
+              <div>
+                <strong>SKU-8812 · CHECKOUT</strong>
+                <span>Barcode Scanned · Ledger Updated</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'custom':
+    default:
+      return (
+        <div className="sys-anim-stage sys-stage-custom" aria-hidden="true">
+          <div className="sys-stage-grid-bg" />
+          <div className="sys-custom-pipeline">
+            <div className="sys-pipe-pill p1">
+              <span className="sys-pipe-dot" /> 01 SCOPE
+            </div>
+            <span className="sys-pipe-line" />
+            <div className="sys-pipe-pill p2">
+              <span className="sys-pipe-dot" /> 02 BUILD
+            </div>
+            <span className="sys-pipe-line" />
+            <div className="sys-pipe-pill p3">
+              <span className="sys-pipe-dot" /> 03 SHIP ✓
+            </div>
+          </div>
+        </div>
+      );
+  }
+}
 
 export default function SystemsPage() {
   const ecoRef = useRef(null);
@@ -312,12 +464,7 @@ export default function SystemsPage() {
                   style={{ '--reveal-delay': `${(idx % 3) * 65}ms` }}
                 >
                   <div className="sys-card-media">
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      loading="lazy"
-                      className="sys-card-img"
-                    />
+                    <SystemCardVisual type={item.visualType} />
                     <span className={`sys-status-pill tone-${item.statusTone}`}>
                       {item.status}
                     </span>

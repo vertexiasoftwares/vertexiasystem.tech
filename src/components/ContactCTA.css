@@ -308,6 +308,10 @@
     align-items: stretch;
   }
 
+  .cta-input {
+    height: 48px;
+  }
+
   .btn-cta-submit {
     justify-content: space-between;
     width: 100%;
@@ -316,5 +320,10 @@
   .cta-trust-list {
     flex-direction: column;
     gap: 12px;
+  }
+
+  .cta-graphic-col {
+    height: 290px;
+    min-height: 260px;
   }
 }

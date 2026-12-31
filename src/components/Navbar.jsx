@@ -296,18 +296,67 @@ export default function Navbar({ theme = 'light' }) {
       {mobileMenuOpen && (
         <div className="mobile-drawer">
           {navLinks.map((item) => (
-            <a
-              key={item.num}
-              href={item.href || '/systems'}
-              className="mobile-nav-link"
-              onClick={(e) => {
-                setMobileMenuOpen(false);
-                handleNavLinkClick(e, item.href || '/systems');
-              }}
-            >
-              <span className="nav-num">{item.num}</span>
-              <span className="nav-label">{item.label}</span>
-            </a>
+            <React.Fragment key={item.num}>
+              <a
+                href={item.href || '/systems'}
+                className="mobile-nav-link"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleNavLinkClick(e, item.href || '/systems');
+                }}
+              >
+                <span className="nav-num">{item.num}</span>
+                <span className="nav-label">{item.label}</span>
+              </a>
+              {item.hasDropdown && (
+                <div className="mobile-systems-sublist">
+                  <a
+                    href="/systems"
+                    className="mobile-sub-link"
+                    onClick={(e) => {
+                      setMobileMenuOpen(false);
+                      handleNavLinkClick(e, '/systems');
+                    }}
+                  >
+                    <span>All Systems</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href="/systems/pharmacy-pos"
+                    className="mobile-sub-link"
+                    onClick={(e) => {
+                      setMobileMenuOpen(false);
+                      handleNavLinkClick(e, '/systems/pharmacy-pos');
+                    }}
+                  >
+                    <span>MedKit Pharmacy POS</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href="/systems/garage-crm"
+                    className="mobile-sub-link"
+                    onClick={(e) => {
+                      setMobileMenuOpen(false);
+                      handleNavLinkClick(e, '/systems/garage-crm');
+                    }}
+                  >
+                    <span>Garage CRM Suite</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href="/systems/chatmate"
+                    className="mobile-sub-link"
+                    onClick={(e) => {
+                      setMobileMenuOpen(false);
+                      handleNavLinkClick(e, '/systems/chatmate');
+                    }}
+                  >
+                    <span>ChatMate CRM</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                </div>
+              )}
+            </React.Fragment>
           ))}
           <div className="mobile-cta-wrap">
             <CornerBracket offset={4}>

@@ -1056,3 +1056,32 @@
 .cm2-cta-input::placeholder {
   color: rgba(255, 255, 255, 0.72);
 }
+
+@media (max-width: 640px) {
+  .cm2-wrap {
+    padding: 0 16px;
+  }
+  .cm2-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .cm2-btn-primary,
+  .cm2-btn-secondary {
+    width: 100%;
+  }
+  .cm2-showcase-list {
+    gap: 40px;
+  }
+  .cm2-price-card {
+    padding: 24px 18px;
+  }
+  .cm2-final-cta {
+    padding: 28px 18px;
+  }
+  .cm2-cta-form button {
+    width: 100%;
+  }
+  .cm2-modal-backdrop {
+    padding: 12px;
+  }
+}

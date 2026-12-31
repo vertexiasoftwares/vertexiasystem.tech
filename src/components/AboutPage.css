@@ -68,12 +68,12 @@
   font-stretch: 125%;
   font-variation-settings: 'wdth' 125, 'wght' 850;
   font-weight: 850;
-  font-size: clamp(44px, 6.2vw, 92px);
+  font-size: clamp(30px, 7.8vw, 92px);
   line-height: 0.95;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   color: #ffffff;
-  margin: 0 0 clamp(40px, 5vw, 64px);
+  margin: 0 0 clamp(32px, 5vw, 64px);
   max-width: 1300px;
 }
 
@@ -647,11 +647,23 @@
 }
 
 @media (max-width: 580px) {
+  .abt-hero-section,
+  .abt-rules-container,
+  .abt-timeline-container,
+  .abt-proof-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
   .abt-rules-grid {
     grid-template-columns: 1fr;
   }
   .abt-timeline-grid {
     grid-template-columns: 1fr;
+  }
+  .abt-client-tab {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px;
   }
 }
 

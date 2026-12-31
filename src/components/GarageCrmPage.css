@@ -110,7 +110,7 @@
   font-stretch: 125%;
   font-variation-settings: 'wdth' 125, 'wght' 800;
   font-weight: 800;
-  font-size: clamp(42px, 5.8vw, 94px);
+  font-size: clamp(30px, 7.8vw, 94px);
   line-height: 0.96;
   letter-spacing: -0.025em;
   text-transform: uppercase;
@@ -134,7 +134,7 @@
   font-stretch: 125%;
   font-variation-settings: 'wdth' 125, 'wght' 800;
   font-weight: 800;
-  font-size: clamp(32px, 5.2vw, 62px);
+  font-size: clamp(26px, 6.6vw, 62px);
   line-height: 0.96;
   letter-spacing: -0.025em;
   text-transform: uppercase;
@@ -1396,7 +1396,18 @@
   }
 
   .crm-wrap {
-    padding: 0 20px;
+    padding: 0 16px;
+  }
+
+  .crm-cta-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .crm-cta-row .crm-btn-br,
+  .crm-cta-row .crm-btn {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .crm-cta-form {
@@ -1412,6 +1423,22 @@
   .crm-stats-row {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .crm-cta-cube-col {
+    height: 260px;
+  }
+
+  .crm-faq-btn {
+    padding: 14px 12px;
+    font-size: 14px;
+  }
+
+  .crm-download-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    font-size: 12px;
   }
 }
 

@@ -449,16 +449,19 @@
 
 @media (max-width: 640px) {
   .services-section {
-    padding: 60px 0;
+    padding: 56px 0;
   }
   .services-container {
     padding: 0 16px;
   }
+  .services-right-col {
+    min-height: 300px;
+  }
   .services-nav-index {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 10px 12px;
   }
   .isometric-stack {
-    --S: 220px;
+    --S: 190px;
   }
 }

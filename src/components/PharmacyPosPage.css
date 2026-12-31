@@ -154,7 +154,7 @@
   font-stretch: 125%;
   font-variation-settings: 'wdth' 125, 'wght' 800;
   font-weight: 800;
-  font-size: clamp(42px, 7.5vw, 108px);
+  font-size: clamp(30px, 8.2vw, 108px);
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -177,7 +177,7 @@
   font-stretch: 125%;
   font-variation-settings: 'wdth' 125, 'wght' 800;
   font-weight: 800;
-  font-size: clamp(32px, 5.2vw, 62px);
+  font-size: clamp(26px, 6.6vw, 62px);
   line-height: 0.96;
   letter-spacing: -0.025em;
   text-transform: uppercase;
@@ -1364,7 +1364,18 @@
   }
 
   .phm-wrap {
-    padding: 0 20px;
+    padding: 0 16px;
+  }
+
+  .phm-cta-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .phm-cta-row .phm-btn-br,
+  .phm-cta-row .phm-btn {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .phm-cta-form {
@@ -1380,6 +1391,22 @@
   .phm-stats-row {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .phm-cta-cube-col {
+    height: 260px;
+  }
+
+  .phm-faq-btn {
+    padding: 14px 12px;
+    font-size: 14px;
+  }
+
+  .phm-download-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    font-size: 12px;
   }
 }
 

@@ -88,7 +88,7 @@
   font-stretch: 125%;
   font-variation-settings: "wdth" 125, "wght" 850;
   font-weight: 850;
-  font-size: clamp(40px, 6.4vw, 100px);
+  font-size: clamp(30px, 8.2vw, 100px);
   line-height: 1;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -476,11 +476,18 @@ a.vxc-meta-val:hover {
 }
 
 @media (max-width: 640px) {
+  .vxc-main {
+    padding: 32px 16px 64px;
+  }
   .vxc-row,
   .vxc-meta {
     grid-template-columns: 1fr;
   }
   .vxc-meta {
     gap: 24px;
+  }
+  .vxc-submit {
+    width: 100%;
+    justify-content: space-between;
   }
 }

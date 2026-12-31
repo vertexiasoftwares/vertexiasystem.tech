@@ -1895,3 +1895,59 @@ html:has(body.is-home-light) {
 .home-chatmate-theme .legal-left a:hover {
   color: #7c3aed;
 }
+
+/* ==========================================================================
+   MOBILE & SMALL VIEWPORT POLISH (<= 640px)
+   ========================================================================== */
+
+.home-chatmate-theme .mobile-sub-link {
+  background: #faf9fd;
+  border-color: #e4dff5;
+  color: #3f3f46;
+}
+
+.home-chatmate-theme .mobile-sub-link:hover {
+  background: #f5f3ff;
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+@media (max-width: 640px) {
+  .home-chatmate-theme .isometric-stage {
+    min-height: 280px;
+    padding-bottom: 4px;
+  }
+
+  .home-chatmate-theme .isometric-caption {
+    align-self: center;
+    margin-top: 16px;
+  }
+
+  .home-chatmate-theme .service-live-flow {
+    padding: 14px;
+  }
+
+  .home-chatmate-theme .process-step-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 16px;
+  }
+
+  .home-chatmate-theme .impact-container {
+    min-width: 0;
+  }
+
+  .home-chatmate-theme .heatmap-wrapper {
+    padding: 14px;
+    max-width: 100%;
+  }
+
+  .home-chatmate-theme .faq-question-btn {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .home-chatmate-theme .faq-terminal-window {
+    min-height: 280px;
+  }
+}
