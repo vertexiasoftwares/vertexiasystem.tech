@@ -7,19 +7,25 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.vertexiaagency.com/products/pharmacy-pos</loc>
+    <loc>https://www.vertexiaagency.com/systems</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.vertexiaagency.com/products/garage-crm</loc>
+    <loc>https://www.vertexiaagency.com/systems/pharmacy-pos</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.vertexiaagency.com/products/chatmate</loc>
+    <loc>https://www.vertexiaagency.com/systems/garage-crm</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.vertexiaagency.com/systems/chatmate</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>

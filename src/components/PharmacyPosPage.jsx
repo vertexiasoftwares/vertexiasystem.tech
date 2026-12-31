@@ -270,7 +270,7 @@ export default function PharmacyPosPage() {
         <div className="phm-wrap">
           <div className="phm-hero-grid">
             <div className="phm-hero-copy">
-              <div className="phm-eb">[ Products / Pharmacy POS ]</div>
+              <div className="phm-eb">[ Systems / Pharmacy POS ]</div>
               <h1 className="phm-h1">
                 Pharmacy POS that <em>sells.</em>
               </h1>
@@ -279,7 +279,7 @@ export default function PharmacyPosPage() {
               </p>
               <div className="phm-cta-row">
                 <a
-                  href="/download/pharmacy-pos"
+                  href="/system/download/pharmacy-pos"
                   onClick={handleDownloadMedKit}
                   className="phm-btn phm-btn-br phm-hover-glow"
                   title="Try MedKit POS free for 1 month"

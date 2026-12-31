@@ -423,14 +423,96 @@
    DEMO VIDEO SECTION (16:9)
    ========================================================================== */
 
+.cm2-demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cm2-demo-grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .cm2-demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cm2-video-shell {
-  margin-top: 32px;
-  max-width: 1260px;
-  margin-left: auto;
-  margin-right: auto;
-  border-radius: 18px;
+  width: 100%;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 28px 70px -28px rgba(76, 29, 149, 0.28);
+  box-shadow: 0 24px 56px -24px rgba(24, 24, 27, 0.24);
+}
+
+.cm2-chapters-list {
+  display: grid;
+  align-content: start;
+}
+
+.cm2-chapter-btn {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding: 16px 12px;
+  border-bottom: 1px solid #eceaf4;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.cm2-chapter-btn:first-child {
+  border-top: 1px solid #eceaf4;
+}
+
+.cm2-chapter-btn:hover {
+  background: rgba(124, 58, 237, 0.04);
+}
+
+.cm2-chapter-btn.is-active {
+  background: #f5f3ff;
+  box-shadow: inset 3px 0 #7c3aed;
+  padding-left: 16px;
+}
+
+.cm2-ch-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #71717a;
+  padding-top: 2px;
+}
+
+.cm2-chapter-btn.is-active .cm2-ch-num,
+.cm2-chapter-btn:hover .cm2-ch-num {
+  color: #7c3aed;
+}
+
+.cm2-ch-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cm2-ch-title {
+  font-family: 'Archivo', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #18181b;
+}
+
+.cm2-ch-desc {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #52525b;
 }
 
 .cm2-video-aspect {

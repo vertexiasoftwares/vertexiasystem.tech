@@ -17,16 +17,60 @@ export const ROUTE_SEO = {
     ogType: 'website',
     schemaType: 'HomePage',
   },
+  '/systems': {
+    title: 'Software Systems & Platforms — POS, CRM & Custom Builds | Vertexia Agency',
+    description:
+      'Explore Vertexia software systems: MedKit Pharmacy POS, Garage CRM Suite, ChatMate WhatsApp CRM, Restaurant ERP, Retail POS, and custom enterprise engineering.',
+    keywords:
+      'Vertexia systems, Pharmacy POS, Garage CRM, ChatMate CRM, Restaurant ERP, Retail POS, custom business software Pakistan',
+    canonical: `${SITE_URL}/systems`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    ogType: 'website',
+    schemaType: 'SystemsPage',
+  },
+  '/services': {
+    title: 'Software Systems & Platforms — POS, CRM & Custom Builds | Vertexia Agency',
+    description:
+      'Explore Vertexia software systems: MedKit Pharmacy POS, Garage CRM Suite, ChatMate WhatsApp CRM, Restaurant ERP, Retail POS, and custom enterprise engineering.',
+    keywords:
+      'Vertexia systems, Pharmacy POS, Garage CRM, ChatMate CRM, Restaurant ERP, Retail POS, custom business software Pakistan',
+    canonical: `${SITE_URL}/systems`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    ogType: 'website',
+    schemaType: 'SystemsPage',
+  },
+  '/systems/pharmacy-pos': {
+    title: 'MedKit POS — Offline Pharmacy Billing & Expiry Software | Vertexia',
+    description:
+      'Offline-first Pharmacy POS for Windows. Barcode billing, batch & expiry alerts, profit reports, and cloud sync. Free 1-month trial, $20/mo or $199 lifetime.',
+    keywords:
+      'Pharmacy POS software, MedKit POS, medical store billing software, batch expiry tracking POS, offline pharmacy software Windows, pharmacy inventory management Pakistan',
+    canonical: `${SITE_URL}/systems/pharmacy-pos`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    ogType: 'product',
+    schemaType: 'PharmacyPOS',
+  },
   '/products/pharmacy-pos': {
     title: 'MedKit POS — Offline Pharmacy Billing & Expiry Software | Vertexia',
     description:
       'Offline-first Pharmacy POS for Windows. Barcode billing, batch & expiry alerts, profit reports, and cloud sync. Free 1-month trial, $20/mo or $199 lifetime.',
     keywords:
       'Pharmacy POS software, MedKit POS, medical store billing software, batch expiry tracking POS, offline pharmacy software Windows, pharmacy inventory management Pakistan',
-    canonical: `${SITE_URL}/products/pharmacy-pos`,
+    canonical: `${SITE_URL}/systems/pharmacy-pos`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1',
     ogType: 'product',
     schemaType: 'PharmacyPOS',
+  },
+  '/systems/garage-crm': {
+    title: 'Garage CRM Suite — Workshop Job Cards & Auto Shop POS | Vertexia',
+    description:
+      'Windows workshop software for auto repair shops. Track vehicle plate history, mechanic job cards, spare parts stock, and invoices. Free 1-month trial, $20/mo or $199 lifetime.',
+    keywords:
+      'Garage CRM software, auto workshop management software, car repair job card software, vehicle service history POS, garage billing software Pakistan, spare parts inventory',
+    canonical: `${SITE_URL}/systems/garage-crm`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    ogType: 'product',
+    schemaType: 'GarageCRM',
   },
   '/products/garage-crm': {
     title: 'Garage CRM Suite — Workshop Job Cards & Auto Shop POS | Vertexia',
@@ -34,10 +78,21 @@ export const ROUTE_SEO = {
       'Windows workshop software for auto repair shops. Track vehicle plate history, mechanic job cards, spare parts stock, and invoices. Free 1-month trial, $20/mo or $199 lifetime.',
     keywords:
       'Garage CRM software, auto workshop management software, car repair job card software, vehicle service history POS, garage billing software Pakistan, spare parts inventory',
-    canonical: `${SITE_URL}/products/garage-crm`,
+    canonical: `${SITE_URL}/systems/garage-crm`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1',
     ogType: 'product',
     schemaType: 'GarageCRM',
+  },
+  '/systems/chatmate': {
+    title: 'ChatMate CRM — WhatsApp Business CRM & Automation | Vertexia',
+    description:
+      'ChatMate CRM by Vertexia: shared WhatsApp Business inbox, lead pipelines, broadcasts, automated follow-ups, AI chatbot (BYOK), and POS invoice delivery. Currently in internal testing.',
+    keywords:
+      'ChatMate CRM, WhatsApp Business CRM Pakistan, shared WhatsApp inbox, POS WhatsApp receipt delivery, Vertexia ChatMate',
+    canonical: `${SITE_URL}/systems/chatmate`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    ogType: 'product',
+    schemaType: 'ChatMateCRM',
   },
   '/products/chatmate': {
     title: 'ChatMate CRM — WhatsApp Business CRM & Automation | Vertexia',
@@ -45,7 +100,7 @@ export const ROUTE_SEO = {
       'ChatMate CRM by Vertexia: shared WhatsApp Business inbox, lead pipelines, broadcasts, automated follow-ups, AI chatbot (BYOK), and POS invoice delivery. Currently in internal testing.',
     keywords:
       'ChatMate CRM, WhatsApp Business CRM Pakistan, shared WhatsApp inbox, POS WhatsApp receipt delivery, Vertexia ChatMate',
-    canonical: `${SITE_URL}/products/chatmate`,
+    canonical: `${SITE_URL}/systems/chatmate`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1',
     ogType: 'product',
     schemaType: 'ChatMateCRM',
@@ -116,12 +171,32 @@ export const ROUTE_SEO = {
     ogType: 'website',
     schemaType: 'LegalPage',
   },
+  '/system/download/pharmacy-pos': {
+    title: 'Downloading MedKit POS (v1.2.2) for Windows | Vertexia Agency',
+    description:
+      'Direct Windows setup installer download for MedKit POS (Pharmacy POS) by Vertexia Agency.',
+    keywords: 'MedKit POS download, Pharmacy POS Windows installer',
+    canonical: `${SITE_URL}/systems/pharmacy-pos`,
+    robots: 'noindex, follow',
+    ogType: 'website',
+    schemaType: 'DownloadPage',
+  },
   '/download/pharmacy-pos': {
     title: 'Downloading MedKit POS (v1.2.2) for Windows | Vertexia Agency',
     description:
       'Direct Windows setup installer download for MedKit POS (Pharmacy POS) by Vertexia Agency.',
     keywords: 'MedKit POS download, Pharmacy POS Windows installer',
-    canonical: `${SITE_URL}/products/pharmacy-pos`,
+    canonical: `${SITE_URL}/systems/pharmacy-pos`,
+    robots: 'noindex, follow',
+    ogType: 'website',
+    schemaType: 'DownloadPage',
+  },
+  '/system/download/garage-crm': {
+    title: 'Downloading Garage CRM Suite (v2.0.2) for Windows | Vertexia Agency',
+    description:
+      'Direct Windows setup installer download for Garage CRM Suite by Vertexia Agency.',
+    keywords: 'Garage CRM download, Auto workshop software Windows installer',
+    canonical: `${SITE_URL}/systems/garage-crm`,
     robots: 'noindex, follow',
     ogType: 'website',
     schemaType: 'DownloadPage',
@@ -131,7 +206,7 @@ export const ROUTE_SEO = {
     description:
       'Direct Windows setup installer download for Garage CRM Suite by Vertexia Agency.',
     keywords: 'Garage CRM download, Auto workshop software Windows installer',
-    canonical: `${SITE_URL}/products/garage-crm`,
+    canonical: `${SITE_URL}/systems/garage-crm`,
     robots: 'noindex, follow',
     ogType: 'website',
     schemaType: 'DownloadPage',
@@ -149,9 +224,10 @@ export const ROUTE_SEO = {
 
 export const INDEXABLE_ROUTES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/products/pharmacy-pos', changefreq: 'weekly', priority: '0.95' },
-  { path: '/products/garage-crm', changefreq: 'weekly', priority: '0.95' },
-  { path: '/products/chatmate', changefreq: 'weekly', priority: '0.95' },
+  { path: '/systems', changefreq: 'weekly', priority: '0.95' },
+  { path: '/systems/pharmacy-pos', changefreq: 'weekly', priority: '0.95' },
+  { path: '/systems/garage-crm', changefreq: 'weekly', priority: '0.95' },
+  { path: '/systems/chatmate', changefreq: 'weekly', priority: '0.95' },
   { path: '/pricing', changefreq: 'weekly', priority: '0.9' },
   { path: '/process', changefreq: 'monthly', priority: '0.8' },
   { path: '/about', changefreq: 'monthly', priority: '0.8' },
@@ -271,16 +347,16 @@ export function buildStructuredData(routePath) {
     });
   }
 
-  if (routePath === '/products/pharmacy-pos') {
+  if (routePath === '/systems/pharmacy-pos' || routePath === '/products/pharmacy-pos') {
     graph.push({
       '@type': 'SoftwareApplication',
-      '@id': `${SITE_URL}/products/pharmacy-pos#software`,
+      '@id': `${SITE_URL}/systems/pharmacy-pos#software`,
       name: 'MedKit POS (Pharmacy POS)',
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'Pharmacy Point of Sale',
       operatingSystem: 'Windows 10, Windows 11',
       softwareVersion: '1.2.2',
-      downloadUrl: `${SITE_URL}/download/pharmacy-pos`,
+      downloadUrl: `${SITE_URL}/system/download/pharmacy-pos`,
       description: seo.description,
       publisher: { '@id': `${SITE_URL}/#organization` },
       offers: [
@@ -290,7 +366,7 @@ export function buildStructuredData(routePath) {
           price: '199',
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/products/pharmacy-pos#pricing`,
+          url: `${SITE_URL}/systems/pharmacy-pos#pricing`,
         },
         {
           '@type': 'Offer',
@@ -298,7 +374,7 @@ export function buildStructuredData(routePath) {
           price: '20',
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/products/pharmacy-pos#pricing`,
+          url: `${SITE_URL}/systems/pharmacy-pos#pricing`,
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
             price: '20',
@@ -311,7 +387,7 @@ export function buildStructuredData(routePath) {
     });
     graph.push({
       '@type': 'VideoObject',
-      '@id': `${SITE_URL}/products/pharmacy-pos#demo-video`,
+      '@id': `${SITE_URL}/systems/pharmacy-pos#demo-video`,
       name: 'MedKit POS — 2-Minute Pharmacy Software Walkthrough',
       description:
         'Live walkthrough of MedKit POS showing pharmacy dashboard, stock & batch entry, barcode billing, returns, profit reports, and offline mode.',
@@ -324,16 +400,16 @@ export function buildStructuredData(routePath) {
     });
   }
 
-  if (routePath === '/products/garage-crm') {
+  if (routePath === '/systems/garage-crm' || routePath === '/products/garage-crm') {
     graph.push({
       '@type': 'SoftwareApplication',
-      '@id': `${SITE_URL}/products/garage-crm#software`,
+      '@id': `${SITE_URL}/systems/garage-crm#software`,
       name: 'Garage CRM Suite (Garage CRM & POS)',
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'Automotive Workshop CRM',
       operatingSystem: 'Windows 10, Windows 11',
       softwareVersion: '2.0.2',
-      downloadUrl: `${SITE_URL}/download/garage-crm`,
+      downloadUrl: `${SITE_URL}/system/download/garage-crm`,
       description: seo.description,
       publisher: { '@id': `${SITE_URL}/#organization` },
       offers: [
@@ -343,7 +419,7 @@ export function buildStructuredData(routePath) {
           price: '199',
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/products/garage-crm#pricing`,
+          url: `${SITE_URL}/systems/garage-crm#pricing`,
         },
         {
           '@type': 'Offer',
@@ -351,7 +427,7 @@ export function buildStructuredData(routePath) {
           price: '20',
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/products/garage-crm#pricing`,
+          url: `${SITE_URL}/systems/garage-crm#pricing`,
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
             price: '20',
@@ -364,7 +440,7 @@ export function buildStructuredData(routePath) {
     });
     graph.push({
       '@type': 'VideoObject',
-      '@id': `${SITE_URL}/products/garage-crm#demo-video`,
+      '@id': `${SITE_URL}/systems/garage-crm#demo-video`,
       name: 'Garage CRM Suite — 2-Minute Workshop Software Walkthrough',
       description:
         'Live walkthrough of Garage CRM Suite showing vehicle check-in, estimates, mechanic assignment, spare parts inventory, and invoicing.',
@@ -377,10 +453,10 @@ export function buildStructuredData(routePath) {
     });
   }
 
-  if (routePath === '/products/chatmate') {
+  if (routePath === '/systems/chatmate' || routePath === '/products/chatmate') {
     graph.push({
       '@type': 'VideoObject',
-      '@id': `${SITE_URL}/products/chatmate#demo-video`,
+      '@id': `${SITE_URL}/systems/chatmate#demo-video`,
       name: 'ChatMate CRM — WhatsApp Business CRM Walkthrough',
       description:
         'Live walkthrough of ChatMate CRM by Vertexia showing shared WhatsApp inbox, broadcast campaigns, keyword automations, BYOK AI assistant, and POS invoicing integration.',

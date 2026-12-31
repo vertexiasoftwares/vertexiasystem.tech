@@ -21,7 +21,7 @@ export default function Work() {
       title: 'PHARMACY POS',
       subtext: 'Complete billing, inventory management, and expiry tracking with owner mobile app sync.',
       img: '/Products section/32aaabb4-7092-4d41-b2c7-7378e46ed4fd.webp',
-      href: '/products/pharmacy-pos',
+      href: '/systems/pharmacy-pos',
     },
     {
       id: '02',
@@ -29,7 +29,7 @@ export default function Work() {
       title: 'GARAGE CRM & POS',
       subtext: 'Streamlined work orders, vehicle tracking, quotations, and mechanics management.',
       img: '/Products section/a6399e82-3731-46e4-a1db-1ea86b38e858.webp',
-      href: '/products/garage-crm',
+      href: '/systems/garage-crm',
     },
     {
       id: '03',

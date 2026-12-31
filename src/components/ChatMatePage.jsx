@@ -32,6 +32,14 @@ import './ChatMatePage.css';
 
 const CHATMATE_YT_ID = 'eeOKIl9LnVc';
 
+const CHATMATE_DEMO_CHAPTERS = [
+  { label: '01', title: 'Shared Inbox', desc: 'Assign chats, reply with templates, and track leads.', time: 0 },
+  { label: '02', title: 'Broadcasts', desc: 'Consent-safe campaigns to opted-in WhatsApp lists.', time: 20 },
+  { label: '03', title: 'Automations', desc: 'Keyword triggers, greeting rules, and follow-up flows.', time: 45 },
+  { label: '04', title: 'AI Assistant', desc: 'Draft instant customer answers using your API key.', time: 70 },
+  { label: '05', title: 'POS & Invoices', desc: 'Deliver PDF bills and status updates automatically.', time: 95 },
+];
+
 const FEATURE_ICONS = {
   inbox: MessageSquare,
   leads: Users,
@@ -377,6 +385,9 @@ export default function ChatMatePage() {
   const [submitted, setSubmitted] = useState(false);
   const [countersActive, setCountersActive] = useState(false);
   const [hasVideoStarted, setHasVideoStarted] = useState(false);
+  const [startAt, setStartAt] = useState(0);
+  const [playerKey, setPlayerKey] = useState(0);
+  const [activeChapter, setActiveChapter] = useState(0);
   const [thumbSrc, setThumbSrc] = useState(`https://i.ytimg.com/vi/${CHATMATE_YT_ID}/maxresdefault.jpg`);
   const [previewShot, setPreviewShot] = useState(null);
 
@@ -507,61 +518,103 @@ export default function ChatMatePage() {
         </div>
       </header>
 
-      {/* 2. PRODUCT DEMO VIDEO SECTION */}
+      {/* 2. PRODUCT DEMO VIDEO SECTION (Compact 2-Column Player + Interactive Chapters) */}
       <section className="cm2-section cm2-section-soft" id="demo-video">
         <div className="cm2-wrap">
-          <div className="cm2-reveal" style={{ textAlign: 'center' }}>
-            <div className="cm2-eyebrow">Product Walkthrough</div>
-            <h2 className="cm2-h2">See ChatMate in action.</h2>
+          <div className="cm2-demo-head cm2-reveal">
+            <div>
+              <div className="cm2-eyebrow">[ 01 / Demo ] · Product Walkthrough</div>
+              <h2 className="cm2-h2">See ChatMate in action.</h2>
+            </div>
+            <p className="cm2-sub" style={{ marginTop: 0, maxWidth: '400px' }}>
+              From shared WhatsApp inbox to automated invoices. Press play or jump to a chapter.
+            </p>
           </div>
 
-          <div className="cm2-video-shell cm2-reveal">
-            <div className="cm2-video-aspect">
-              {hasVideoStarted ? (
-                <iframe
-                  src={`https://www.youtube.com/embed/${CHATMATE_YT_ID}?autoplay=1&rel=0`}
-                  title="ChatMate CRM by Vertexia — Product Walkthrough"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
-                />
-              ) : (
-                <>
-                  <img
-                    src={thumbSrc}
-                    alt="ChatMate CRM Product Walkthrough Thumbnail"
-                    loading="lazy"
-                    className="cm2-video-poster"
-                    onError={() => setThumbSrc(`https://i.ytimg.com/vi/${CHATMATE_YT_ID}/hqdefault.jpg`)}
+          <div className="cm2-demo-grid">
+            <div className="cm2-video-shell cm2-reveal">
+              <div className="cm2-video-aspect">
+                {hasVideoStarted ? (
+                  <iframe
+                    key={playerKey}
+                    src={`https://www.youtube.com/embed/${CHATMATE_YT_ID}?autoplay=1&start=${startAt}&rel=0`}
+                    title="ChatMate CRM by Vertexia — Product Walkthrough"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
                   />
-                  <div
-                    className="cm2-video-overlay"
-                    onClick={() => setHasVideoStarted(true)}
-                    role="button"
-                    tabIndex={0}
-                    aria-label="Play ChatMate CRM YouTube walkthrough"
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
+                ) : (
+                  <>
+                    <img
+                      src={thumbSrc}
+                      alt="ChatMate CRM Product Walkthrough Thumbnail"
+                      loading="lazy"
+                      className="cm2-video-poster"
+                      onError={() => setThumbSrc(`https://i.ytimg.com/vi/${CHATMATE_YT_ID}/hqdefault.jpg`)}
+                    />
+                    <div
+                      className="cm2-video-overlay"
+                      onClick={() => {
                         setHasVideoStarted(true);
-                      }
-                    }}
-                  >
-                    <button
-                      type="button"
-                      className="cm2-play-circle"
-                      aria-label="Play YouTube video walkthrough"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setHasVideoStarted(true);
+                        setStartAt(0);
+                        setPlayerKey((k) => k + 1);
+                        setActiveChapter(0);
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-label="Play ChatMate CRM YouTube walkthrough"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setHasVideoStarted(true);
+                          setStartAt(0);
+                          setPlayerKey((k) => k + 1);
+                          setActiveChapter(0);
+                        }
                       }}
                     >
-                      <Play size={28} fill="currentColor" />
-                    </button>
-                    <span className="cm2-play-hint">WATCH YOUTUBE WALKTHROUGH</span>
-                  </div>
-                </>
-              )}
+                      <button
+                        type="button"
+                        className="cm2-play-circle"
+                        aria-label="Play YouTube video walkthrough"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setHasVideoStarted(true);
+                          setStartAt(0);
+                          setPlayerKey((k) => k + 1);
+                          setActiveChapter(0);
+                        }}
+                      >
+                        <Play size={26} fill="currentColor" />
+                      </button>
+                      <span className="cm2-play-hint">WATCH YOUTUBE WALKTHROUGH</span>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Right: Side Text & Interactive Chapters */}
+            <div className="cm2-chapters-list cm2-reveal">
+              {CHATMATE_DEMO_CHAPTERS.map((ch, idx) => (
+                <button
+                  key={ch.label}
+                  type="button"
+                  className={`cm2-chapter-btn ${activeChapter === idx ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setHasVideoStarted(true);
+                    setStartAt(ch.time);
+                    setPlayerKey((k) => k + 1);
+                    setActiveChapter(idx);
+                  }}
+                >
+                  <span className="cm2-ch-num">{ch.label}</span>
+                  <span className="cm2-ch-info">
+                    <b className="cm2-ch-title">{ch.title}</b>
+                    <span className="cm2-ch-desc">{ch.desc}</span>
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </div>

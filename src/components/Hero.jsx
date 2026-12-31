@@ -101,8 +101,18 @@ export default function Hero() {
 
             {/* Button 2: Dark Outlined */}
             <CornerBracket offset={4} cornerColor="rgba(255, 255, 255, 0.35)">
-              <a href="#services" className="action-button btn-secondary-dark">
-                <span className="btn-title">EXPLORE SERVICES</span>
+              <a
+                href="/systems"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState({}, '', '/systems');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+                  else window.scrollTo({ top: 0, behavior: 'instant' });
+                }}
+                className="action-button btn-secondary-dark"
+              >
+                <span className="btn-title">EXPLORE SYSTEMS</span>
                 <span className="btn-icon-box box-white">
                   <ArrowUpRight size={14} strokeWidth={2.8} />
                 </span>

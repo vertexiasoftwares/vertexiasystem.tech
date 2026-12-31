@@ -10,7 +10,7 @@ export const DOWNLOAD_CONFIG = {
     fullName: 'MedKit POS — Pharmacy POS & Inventory',
     version: 'v1.2.2',
     fileName: 'MedKit.POS.Setup.exe',
-    customUrl: '/download/pharmacy-pos',
+    customUrl: '/system/download/pharmacy-pos',
     directUrl:
       'https://github.com/vertexiasoftwares/Vertexia-pharmacy-pos/releases/download/v1.2.2/MedKit.POS.Setup.exe',
     fileSize: '~65 MB',
@@ -23,7 +23,7 @@ export const DOWNLOAD_CONFIG = {
     fullName: 'Garage CRM Suite & Workshop POS',
     version: 'v2.0.2',
     fileName: 'Vertexia-Garage-CRM-Suite-2.0.2-Setup.exe',
-    customUrl: '/download/garage-crm',
+    customUrl: '/system/download/garage-crm',
     directUrl:
       'https://github.com/vertexiasoftwares/Garage-CRM/releases/download/v2.0.2new/Vertexia-Garage-CRM-Suite-2.0.2-Setup.exe',
     fileSize: '~68 MB',

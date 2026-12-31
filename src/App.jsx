@@ -21,6 +21,7 @@ import PricingPage from './components/PricingPage';
 import PharmacyPosPage from './components/PharmacyPosPage';
 import GarageCrmPage from './components/GarageCrmPage';
 import ChatMatePage from './components/ChatMatePage';
+import SystemsPage from './components/SystemsPage';
 import NotFoundPage from './components/NotFoundPage';
 import LegalPage from './components/LegalPage';
 import DownloadRedirectPage from './components/DownloadRedirectPage';
@@ -40,11 +41,12 @@ export default function App() {
       if (p.startsWith('/about') || h === '#about-page') return '/about';
       if (p.startsWith('/process') || p.startsWith('/work') || h === '#process-page' || h === '#work-page') return '/process';
       if (p.startsWith('/pricing') || h === '#pricing-page') return '/pricing';
-      if (p.startsWith('/products/pharmacy-pos') || p.startsWith('/pharmacy-pos') || h === '#pharmacy-pos-page') return '/products/pharmacy-pos';
-      if (p.startsWith('/products/garage-crm') || p.startsWith('/garage-crm') || h === '#garage-crm-page') return '/products/garage-crm';
-      if (p.startsWith('/products/chatmate') || p.startsWith('/chatmate') || h === '#chatmate-page') return '/products/chatmate';
-      if (p.startsWith('/download/pharmacy-pos') || p.startsWith('/download/medkit-pos')) return '/download/pharmacy-pos';
-      if (p.startsWith('/download/garage-crm') || p.startsWith('/download/garage-crm-setup')) return '/download/garage-crm';
+      if (p === '/systems' || p === '/systems/' || p.startsWith('/services') || h === '#systems-page') return '/systems';
+      if (p.startsWith('/systems/pharmacy-pos') || p.startsWith('/products/pharmacy-pos') || p.startsWith('/pharmacy-pos') || h === '#pharmacy-pos-page') return '/systems/pharmacy-pos';
+      if (p.startsWith('/systems/garage-crm') || p.startsWith('/products/garage-crm') || p.startsWith('/garage-crm') || h === '#garage-crm-page') return '/systems/garage-crm';
+      if (p.startsWith('/systems/chatmate') || p.startsWith('/products/chatmate') || p.startsWith('/chatmate') || h === '#chatmate-page') return '/systems/chatmate';
+      if (p.startsWith('/system/download/pharmacy-pos') || p.startsWith('/system/download/medkit-pos') || p.startsWith('/systems/download/pharmacy-pos') || p.startsWith('/download/pharmacy-pos') || p.startsWith('/download/medkit-pos')) return '/system/download/pharmacy-pos';
+      if (p.startsWith('/system/download/garage-crm') || p.startsWith('/system/download/garage-crm-setup') || p.startsWith('/systems/download/garage-crm') || p.startsWith('/download/garage-crm') || p.startsWith('/download/garage-crm-setup')) return '/system/download/garage-crm';
       if (p.startsWith('/privacy-policy') || p === '/privacy') return '/privacy-policy';
       if (p.startsWith('/terms-and-conditions') || p === '/terms' || p.startsWith('/terms-of-service')) return '/terms-and-conditions';
       if (p === '/' || p === '' || p.startsWith('/#')) return '/';
@@ -102,24 +104,28 @@ export default function App() {
         setCurrentPath('/pricing');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
-      } else if (p.startsWith('/products/pharmacy-pos') || p.startsWith('/pharmacy-pos') || h === '#pharmacy-pos-page') {
-        setCurrentPath('/products/pharmacy-pos');
+      } else if (p === '/systems' || p === '/systems/' || p.startsWith('/services') || h === '#systems-page') {
+        setCurrentPath('/systems');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
-      } else if (p.startsWith('/products/garage-crm') || p.startsWith('/garage-crm') || h === '#garage-crm-page') {
-        setCurrentPath('/products/garage-crm');
+      } else if (p.startsWith('/systems/pharmacy-pos') || p.startsWith('/products/pharmacy-pos') || p.startsWith('/pharmacy-pos') || h === '#pharmacy-pos-page') {
+        setCurrentPath('/systems/pharmacy-pos');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
-      } else if (p.startsWith('/products/chatmate') || p.startsWith('/chatmate') || h === '#chatmate-page') {
-        setCurrentPath('/products/chatmate');
+      } else if (p.startsWith('/systems/garage-crm') || p.startsWith('/products/garage-crm') || p.startsWith('/garage-crm') || h === '#garage-crm-page') {
+        setCurrentPath('/systems/garage-crm');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
-      } else if (p.startsWith('/download/pharmacy-pos') || p.startsWith('/download/medkit-pos')) {
-        setCurrentPath('/download/pharmacy-pos');
+      } else if (p.startsWith('/systems/chatmate') || p.startsWith('/products/chatmate') || p.startsWith('/chatmate') || h === '#chatmate-page') {
+        setCurrentPath('/systems/chatmate');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
-      } else if (p.startsWith('/download/garage-crm') || p.startsWith('/download/garage-crm-setup')) {
-        setCurrentPath('/download/garage-crm');
+      } else if (p.startsWith('/system/download/pharmacy-pos') || p.startsWith('/system/download/medkit-pos') || p.startsWith('/systems/download/pharmacy-pos') || p.startsWith('/download/pharmacy-pos') || p.startsWith('/download/medkit-pos')) {
+        setCurrentPath('/system/download/pharmacy-pos');
+        if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (p.startsWith('/system/download/garage-crm') || p.startsWith('/system/download/garage-crm-setup') || p.startsWith('/systems/download/garage-crm') || p.startsWith('/download/garage-crm') || p.startsWith('/download/garage-crm-setup')) {
+        setCurrentPath('/system/download/garage-crm');
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
         else window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (p.startsWith('/privacy-policy') || p === '/privacy') {
@@ -200,18 +206,23 @@ export default function App() {
     return <PricingPage />;
   }
 
+  // Dedicated Systems Catalog Page View
+  if (currentPath === '/systems') {
+    return <SystemsPage />;
+  }
+
   // Dedicated Pharmacy POS Product Page View
-  if (currentPath === '/products/pharmacy-pos' || currentPath === '/pharmacy-pos') {
+  if (currentPath === '/systems/pharmacy-pos' || currentPath === '/products/pharmacy-pos' || currentPath === '/pharmacy-pos') {
     return <PharmacyPosPage />;
   }
 
   // Dedicated Garage CRM Product Page View
-  if (currentPath === '/products/garage-crm' || currentPath === '/garage-crm') {
+  if (currentPath === '/systems/garage-crm' || currentPath === '/products/garage-crm' || currentPath === '/garage-crm') {
     return <GarageCrmPage />;
   }
 
   // Dedicated ChatMate CRM Product Page View
-  if (currentPath === '/products/chatmate' || currentPath === '/chatmate') {
+  if (currentPath === '/systems/chatmate' || currentPath === '/products/chatmate' || currentPath === '/chatmate') {
     return <ChatMatePage />;
   }
 
@@ -230,7 +241,7 @@ export default function App() {
   }
 
   // Dedicated Clean Download Redirects
-  if (currentPath === '/download/pharmacy-pos') {
+  if (currentPath === '/system/download/pharmacy-pos' || currentPath === '/download/pharmacy-pos') {
     const cfg = DOWNLOAD_CONFIG.pharmacyPos;
     return (
       <DownloadRedirectPage
@@ -238,13 +249,13 @@ export default function App() {
         fileName={cfg.fileName}
         version={cfg.version}
         downloadUrl={cfg.directUrl}
-        backUrl="/products/pharmacy-pos"
+        backUrl="/systems/pharmacy-pos"
         backLabel="Pharmacy POS Page"
       />
     );
   }
 
-  if (currentPath === '/download/garage-crm') {
+  if (currentPath === '/system/download/garage-crm' || currentPath === '/download/garage-crm') {
     const cfg = DOWNLOAD_CONFIG.garageCrm;
     return (
       <DownloadRedirectPage
@@ -252,7 +263,7 @@ export default function App() {
         fileName={cfg.fileName}
         version={cfg.version}
         downloadUrl={cfg.directUrl}
-        backUrl="/products/garage-crm"
+        backUrl="/systems/garage-crm"
         backLabel="Garage CRM Page"
       />
     );

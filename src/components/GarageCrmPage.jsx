@@ -217,7 +217,7 @@ export default function GarageCrmPage() {
         <div className="crm-wrap">
           <div className="crm-hero-grid">
             <div className="crm-hero-copy">
-              <div className="crm-eb">[ Products / Garage CRM &amp; POS ]</div>
+              <div className="crm-eb">[ Systems / Garage CRM &amp; POS ]</div>
               <h1 className="crm-h1">
                 Garage CRM that keeps jobs <em>moving.</em>
               </h1>
@@ -226,7 +226,7 @@ export default function GarageCrmPage() {
               </p>
               <div className="crm-cta-row">
                 <a
-                  href="/download/garage-crm"
+                  href="/system/download/garage-crm"
                   onClick={handleDownloadGarage}
                   className="crm-btn crm-btn-br"
                   title="Try Garage CRM free for 1 month"

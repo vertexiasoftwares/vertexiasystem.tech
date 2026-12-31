@@ -1,0 +1,399 @@
+/* ==========================================================================
+   SYSTEMS CATALOG PAGE (/systems) — VERTEXIA LIGHT & ROYAL VIOLET THEME
+   ========================================================================== */
+
+.sys-page-root {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #18181b;
+  overflow-x: hidden;
+}
+
+.sys-wrap {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.2vw, 48px);
+}
+
+/* Hero Section */
+.sys-hero-sec {
+  padding: clamp(44px, 5.5vw, 88px) 0 clamp(56px, 7vw, 96px);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(167, 139, 250, 0.2), transparent 46%),
+    radial-gradient(circle at 12% 84%, rgba(124, 58, 237, 0.08), transparent 44%),
+    #ffffff;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.sys-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.sys-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #71717a;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.sys-breadcrumb a {
+  color: #52525b;
+  text-decoration: none;
+}
+
+.sys-breadcrumb a:hover {
+  color: #7c3aed;
+}
+
+.sys-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #52525b;
+  margin-bottom: 18px;
+}
+
+.sys-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #7c3aed;
+}
+
+.sys-hero-title {
+  font-family: var(--font-hero, 'Archivo', sans-serif);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125, 'wght' 850;
+  font-weight: 850;
+  font-size: clamp(40px, 5.8vw, 86px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #18181b;
+  margin: 0 0 22px;
+}
+
+.sys-hero-title em,
+.sys-h2 em {
+  font-style: normal;
+  background: linear-gradient(120deg, #7c3aed 0%, #6d28d9 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sys-hero-sub {
+  font-family: var(--font-sans, 'Instrument Sans', sans-serif);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: #52525b;
+  max-width: 640px;
+  margin: 0 0 38px;
+}
+
+.sys-stats-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(20px, 3.2vw, 44px);
+  padding-top: 24px;
+  border-top: 1px solid #eceaf4;
+}
+
+.sys-stat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sys-stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+.sys-stat-num {
+  font-family: var(--font-hero, 'Archivo', sans-serif);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 850;
+  line-height: 1;
+  color: #18181b;
+}
+
+.sys-stat-accent {
+  color: #7c3aed;
+}
+
+.sys-stat-divider {
+  width: 1px;
+  height: 42px;
+  background: #eceaf4;
+}
+
+.sys-hero-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Catalog Section */
+.sys-catalog-sec {
+  padding: clamp(64px, 7.5vw, 112px) 0;
+  background: #faf9fd;
+}
+
+.sys-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+
+.sys-h2 {
+  font-family: var(--font-hero, 'Archivo', sans-serif);
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125, 'wght' 850;
+  font-weight: 850;
+  font-size: clamp(32px, 4.4vw, 58px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #18181b;
+  margin: 0;
+}
+
+.sys-head-p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+/* Systems Product Grid */
+.sys-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sys-product-card {
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.sys-product-card:hover {
+  transform: translateY(-4px);
+  border-color: #c4b5fd;
+  box-shadow: 0 22px 48px -24px rgba(124, 58, 237, 0.28);
+}
+
+.sys-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #f5f3ff;
+  overflow: hidden;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.sys-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.sys-product-card:hover .sys-card-img {
+  transform: scale(1.03);
+}
+
+.sys-status-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sys-status-pill.tone-live {
+  background: rgba(24, 24, 27, 0.86);
+  color: #ffffff;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+}
+
+.sys-status-pill.tone-testing {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+}
+
+.sys-status-pill.tone-soon {
+  background: #ffffff;
+  color: #52525b;
+  border: 1px solid #e4e4e7;
+}
+
+.sys-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sys-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sys-card-cat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7c3aed;
+}
+
+.sys-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f5f3ff;
+  color: #7c3aed;
+  display: grid;
+  place-items: center;
+}
+
+.sys-card-title {
+  font-family: var(--font-hero, 'Archivo', sans-serif);
+  font-size: 21px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0 0 10px;
+  letter-spacing: -0.015em;
+}
+
+.sys-card-desc {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #52525b;
+  margin: 0 0 18px;
+}
+
+.sys-card-price {
+  margin-top: auto;
+  padding: 12px 0;
+  border-top: 1px solid #f1eff7;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #18181b;
+  letter-spacing: 0.04em;
+}
+
+.sys-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sys-btn-primary,
+.sys-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sys-btn-primary {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.sys-btn-primary:hover {
+  background: #6d28d9;
+  box-shadow: 0 10px 22px -10px rgba(124, 58, 237, 0.6);
+}
+
+.sys-btn-secondary {
+  background: #faf9fd;
+  color: #18181b;
+  border: 1px solid #e4dff5;
+}
+
+.sys-btn-secondary:hover {
+  background: #f5f3ff;
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+
+@media (max-width: 1120px) {
+  .sys-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sys-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .sys-hero-right {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .sys-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .sys-stats-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .sys-stat-divider {
+    display: none;
+  }
+}

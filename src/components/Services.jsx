@@ -139,14 +139,14 @@ export default function Services() {
   const ActiveServiceIcon = current.Icon;
 
   return (
-    <section className="services-section home-reveal" id="services" aria-label="Everything a product needs.">
+    <section className="services-section home-reveal" id="systems" aria-label="Everything a product needs.">
       <div className="services-container">
         {/* Top Header */}
         <div className="services-header">
           <div className="services-badge">
             <span className="badge-cube" aria-hidden="true"></span>
             <span className="badge-bracket">[</span>
-            <span className="badge-text">SERVICES</span>
+            <span className="badge-text">SYSTEMS</span>
             <span className="badge-bracket">]</span>
           </div>
 
@@ -200,8 +200,18 @@ export default function Services() {
               {/* CTA Button */}
               <div className="service-btn-wrap">
                 <CornerBracket offset={4} cornerColor="rgba(56, 189, 248, 0.8)">
-                  <a href="#contact" className="action-button btn-primary-accent">
-                    <span className="btn-title">EXPLORE THE SERVICE</span>
+                  <a
+                    href="/systems"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.history.pushState({}, '', '/systems');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+                      else window.scrollTo({ top: 0, behavior: 'instant' });
+                    }}
+                    className="action-button btn-primary-accent"
+                  >
+                    <span className="btn-title">EXPLORE OUR SYSTEMS</span>
                     <span className="btn-icon-box box-black">
                       <ArrowUpRight size={14} strokeWidth={2.8} />
                     </span>

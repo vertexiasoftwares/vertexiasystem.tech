@@ -44,27 +44,36 @@ export default function Footer({ theme = 'light' }) {
       return;
     }
 
-    if (href === '#pharmacy-pos' || href === '/pharmacy-pos' || href === '/products/pharmacy-pos') {
+    if (href === '#systems' || href === '/systems' || href === '#services' || href === '/services') {
       e.preventDefault();
-      window.history.pushState({}, '', '/products/pharmacy-pos');
+      window.history.pushState({}, '', '/systems');
       window.dispatchEvent(new PopStateEvent('popstate'));
       if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
       else window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
 
-    if (href === '#garage-crm' || href === '/garage-crm' || href === '/products/garage-crm') {
+    if (href === '#pharmacy-pos' || href === '/pharmacy-pos' || href === '/products/pharmacy-pos' || href === '/systems/pharmacy-pos') {
       e.preventDefault();
-      window.history.pushState({}, '', '/products/garage-crm');
+      window.history.pushState({}, '', '/systems/pharmacy-pos');
       window.dispatchEvent(new PopStateEvent('popstate'));
       if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
       else window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
 
-    if (href === '#chatmate' || href === '/chatmate' || href === '/products/chatmate') {
+    if (href === '#garage-crm' || href === '/garage-crm' || href === '/products/garage-crm' || href === '/systems/garage-crm') {
       e.preventDefault();
-      window.history.pushState({}, '', '/products/chatmate');
+      window.history.pushState({}, '', '/systems/garage-crm');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    if (href === '#chatmate' || href === '/chatmate' || href === '/products/chatmate' || href === '/systems/chatmate') {
+      e.preventDefault();
+      window.history.pushState({}, '', '/systems/chatmate');
       window.dispatchEvent(new PopStateEvent('popstate'));
       if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
       else window.scrollTo({ top: 0, behavior: 'instant' });
@@ -90,21 +99,7 @@ export default function Footer({ theme = 'light' }) {
     }
 
     const current = window.location.pathname.toLowerCase();
-    if (
-      current === '/contact' ||
-      current === '/about' ||
-      current === '/process' ||
-      current === '/pricing' ||
-      current === '/products/pharmacy-pos' ||
-      current === '/pharmacy-pos' ||
-      current === '/products/garage-crm' ||
-      current === '/garage-crm' ||
-      current === '/products/chatmate' ||
-      current === '/chatmate' ||
-      current === '/privacy-policy' ||
-      current === '/terms-and-conditions' ||
-      current === '/work'
-    ) {
+    if (current !== '/' && href && href.startsWith('#')) {
       e.preventDefault();
       window.history.pushState({}, '', '/' + href);
       window.dispatchEvent(new PopStateEvent('popstate'));
@@ -208,17 +203,17 @@ export default function Footer({ theme = 'light' }) {
 
           {/* Right: 3 Nav Columns */}
           <nav className="footer-nav-cols" aria-label="Footer navigation">
-            {/* Column 1: Products */}
+            {/* Column 1: Systems */}
             <div className="footer-col">
-              <h4 className="footer-col-heading">Products</h4>
+              <h4 className="footer-col-heading">Systems</h4>
               <ul className="footer-links-list">
-                <li><a href="/products/pharmacy-pos" onClick={(e) => handleNavClick(e, '/products/pharmacy-pos')}>Pharmacy POS</a></li>
-                <li><a href="#services">Restaurant ERP</a></li>
-                <li><a href="/products/garage-crm" onClick={(e) => handleNavClick(e, '/products/garage-crm')}>Garage CRM</a></li>
-                <li><a href="/products/chatmate" onClick={(e) => handleNavClick(e, '/products/chatmate')}>ChatMate CRM</a></li>
-                <li><a href="#services">Retail POS</a></li>
-                <li><a href="#services">Custom Software</a></li>
-                <li><a href="#services">Cloud &amp; Support</a></li>
+                <li><a href="/systems" onClick={(e) => handleNavClick(e, '/systems')}>All Systems</a></li>
+                <li><a href="/systems/pharmacy-pos" onClick={(e) => handleNavClick(e, '/systems/pharmacy-pos')}>Pharmacy POS</a></li>
+                <li><a href="/systems/garage-crm" onClick={(e) => handleNavClick(e, '/systems/garage-crm')}>Garage CRM</a></li>
+                <li><a href="/systems/chatmate" onClick={(e) => handleNavClick(e, '/systems/chatmate')}>ChatMate CRM</a></li>
+                <li><a href="/systems" onClick={(e) => handleNavClick(e, '/systems')}>Restaurant ERP</a></li>
+                <li><a href="/systems" onClick={(e) => handleNavClick(e, '/systems')}>Retail POS</a></li>
+                <li><a href="/systems" onClick={(e) => handleNavClick(e, '/systems')}>Custom Software</a></li>
               </ul>
             </div>
 

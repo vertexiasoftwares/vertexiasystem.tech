@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/system/download/pharmacy-pos",
+      "destination": "https://github.com/vertexiasoftwares/Vertexia-pharmacy-pos/releases/download/v1.2.2/MedKit.POS.Setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/system/download/medkit-pos",
+      "destination": "https://github.com/vertexiasoftwares/Vertexia-pharmacy-pos/releases/download/v1.2.2/MedKit.POS.Setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/system/download/garage-crm",
+      "destination": "https://github.com/vertexiasoftwares/Garage-CRM/releases/download/v2.0.2new/Vertexia-Garage-CRM-Suite-2.0.2-Setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/system/download/garage-crm-setup",
+      "destination": "https://github.com/vertexiasoftwares/Garage-CRM/releases/download/v2.0.2new/Vertexia-Garage-CRM-Suite-2.0.2-Setup.exe",
+      "permanent": false
+    },
+    {
       "source": "/download/pharmacy-pos",
       "destination": "https://github.com/vertexiasoftwares/Vertexia-pharmacy-pos/releases/download/v1.2.2/MedKit.POS.Setup.exe",
       "permanent": false

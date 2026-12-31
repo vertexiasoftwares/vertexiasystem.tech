@@ -73,11 +73,17 @@ export default function NotFoundPage() {
           <div className="nf-directory-card nf-card-br">
             <span className="nf-dir-tag">QUICK DIRECTORY</span>
             <div className="nf-dir-links">
-              <a href="/products/pharmacy-pos" onClick={(e) => handleNavigate(e, '/products/pharmacy-pos')}>
+              <a href="/systems" onClick={(e) => handleNavigate(e, '/systems')}>
+                All Systems ↗
+              </a>
+              <a href="/systems/pharmacy-pos" onClick={(e) => handleNavigate(e, '/systems/pharmacy-pos')}>
                 Pharmacy POS ↗
               </a>
-              <a href="/products/garage-crm" onClick={(e) => handleNavigate(e, '/products/garage-crm')}>
+              <a href="/systems/garage-crm" onClick={(e) => handleNavigate(e, '/systems/garage-crm')}>
                 Garage CRM ↗
+              </a>
+              <a href="/systems/chatmate" onClick={(e) => handleNavigate(e, '/systems/chatmate')}>
+                ChatMate CRM ↗
               </a>
               <a href="/process" onClick={(e) => handleNavigate(e, '/process')}>
                 Process ↗
