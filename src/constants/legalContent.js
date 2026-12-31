@@ -16,7 +16,7 @@ export const LEGAL_DOCUMENTS = {
         num: '01',
         heading: 'Information We Collect',
         paragraphs: [
-          'When you submit a project inquiry, quote request, or support message on vertexiasystem.tech, we collect only the details you provide: your name, phone or WhatsApp number, email address, and project or software requirements.',
+          'When you submit a project inquiry, quote request, or support message on www.vertexiaagency.com, we collect only the details you provide: your name, phone or WhatsApp number, email address, and project or software requirements.',
           'When you download or activate our desktop software products, we do not harvest personal customer files, patient records, vehicle service ledgers, or point-of-sale sales databases from your counter computer unless you explicitly enable optional cloud sync or offsite backup services.',
         ],
       },
@@ -82,7 +82,7 @@ export const LEGAL_DOCUMENTS = {
         num: '01',
         heading: 'Acceptance of Terms',
         paragraphs: [
-          'By accessing vertexiasystem.tech, downloading any software installer, or commissioning custom engineering work from Vertexia Agency, you agree to these Terms and Conditions on behalf of yourself or the business you represent.',
+          'By accessing www.vertexiaagency.com, downloading any software installer, or commissioning custom engineering work from Vertexia Agency, you agree to these Terms and Conditions on behalf of yourself or the business you represent.',
         ],
       },
       {

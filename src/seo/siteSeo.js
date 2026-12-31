@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://vertexiasystem.tech';
+export const SITE_URL = 'https://www.vertexiaagency.com';
 export const SITE_NAME = 'Vertexia Agency';
 export const CONTACT_EMAIL = 'support@vertexiaagency.com';
 export const CONTACT_PHONE = '+92-317-2981931';
@@ -46,7 +46,7 @@ export const ROUTE_SEO = {
     keywords:
       'ChatMate CRM, WhatsApp Business CRM Pakistan, shared WhatsApp inbox, POS WhatsApp receipt delivery, Vertexia ChatMate',
     canonical: `${SITE_URL}/products/chatmate`,
-    robots: 'noindex, follow',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
     ogType: 'product',
     schemaType: 'ChatMateCRM',
   },
@@ -151,6 +151,7 @@ export const INDEXABLE_ROUTES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/products/pharmacy-pos', changefreq: 'weekly', priority: '0.95' },
   { path: '/products/garage-crm', changefreq: 'weekly', priority: '0.95' },
+  { path: '/products/chatmate', changefreq: 'weekly', priority: '0.95' },
   { path: '/pricing', changefreq: 'weekly', priority: '0.9' },
   { path: '/process', changefreq: 'monthly', priority: '0.8' },
   { path: '/about', changefreq: 'monthly', priority: '0.8' },

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /download/
 Disallow: /404
 
-Sitemap: https://vertexiasystem.tech/sitemap.xml
+Sitemap: https://www.vertexiaagency.com/sitemap.xml
